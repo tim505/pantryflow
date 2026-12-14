@@ -1030,21 +1030,33 @@ export default function App() {
                           </h3>
                         </button>
 
-                        <button
-                          onClick={() => updateSlot(slot.id, { locked: !slot.locked })}
-                          className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition active:scale-90 ${
-                            slot.locked
-                              ? 'bg-emerald-100 text-emerald-800'
-                              : 'bg-stone-100 text-stone-400 hover:text-stone-700'
-                          }`}
-                          aria-label={slot.locked ? 'Unlock meal' : 'Lock meal'}
-                        >
-                          {slot.locked ? (
-                            <Lock className="w-4 h-4" />
-                          ) : (
-                            <Unlock className="w-4 h-4" />
+<div className="flex items-center gap-1.5 shrink-0">
+                          <button
+                            onClick={() => updateSlot(slot.id, { locked: !slot.locked })}
+                            className={`w-9 h-9 rounded-xl flex items-center justify-center transition active:scale-90 ${
+                              slot.locked
+                                ? 'bg-emerald-100 text-emerald-800'
+                                : 'bg-stone-100 text-stone-400 hover:text-stone-700'
+                            }`}
+                            aria-label={slot.locked ? 'Unlock meal' : 'Lock meal'}
+                          >
+                            {slot.locked ? (
+                              <Lock className="w-4 h-4" />
+                            ) : (
+                              <Unlock className="w-4 h-4" />
+                            )}
+                          </button>
+
+                          {slots.length > 1 && (
+                            <button
+                              onClick={() => removeCookSlot(slot.id)}
+                              className="w-9 h-9 rounded-xl flex items-center justify-center bg-stone-100 text-stone-400 hover:bg-rose-50 hover:text-rose-600 active:bg-rose-100 active:text-rose-700 transition active:scale-90"
+                              aria-label="Remove meal"
+                            >
+                              <Trash2 className="w-4 h-4" />
+                            </button>
                           )}
-                        </button>
+                        </div>
                       </div>
 
                       {/* Subtle Metadata + Per-Night Portion Yield */}
