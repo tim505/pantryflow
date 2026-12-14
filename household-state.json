@@ -1,0 +1,40 @@
+{
+  "updatedAt": "2026-12-14T21:27:42.663Z",
+  "slots": [
+    {
+      "id": "slot-1",
+      "label": "Cook 1",
+      "recipeName": "Fettuccine with Spiced Cherry Tomato Sauce",
+      "batchMult": 1,
+      "nights": 2,
+      "locked": false
+    },
+    {
+      "id": "slot-2",
+      "label": "Cook 2",
+      "recipeName": "Vegetarian Bean And Rice Burrito Recipe",
+      "batchMult": 1.5,
+      "nights": 2,
+      "locked": false
+    },
+    {
+      "id": "slot-3",
+      "label": "Cook 3",
+      "recipeName": "Speedy Miso Rice Bowl",
+      "batchMult": 1.5,
+      "nights": 2,
+      "locked": false
+    },
+    {
+      "id": "slot-4",
+      "label": "Cook 4 (BBQ / Flex)",
+      "recipeName": "Family BBQ (Sausages & Grilled Veg)",
+      "batchMult": 1,
+      "nights": 1,
+      "locked": true
+    }
+  ],
+  "inPantryMap": {},
+  "customRecipes": [],
+  "customBom": []
+}
