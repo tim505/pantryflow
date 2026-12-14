@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-14T21:35:02.754Z",
+  "updatedAt": "2026-12-14T21:35:42.527Z",
   "slots": [
     {
       "id": "slot-1",
       "label": "Cook 1",
-      "recipeName": "Vegetarian Bean And Rice Burrito Recipe",
+      "recipeName": "Fettuccine with Spiced Cherry Tomato Sauce",
       "batchMult": 1,
       "nights": 2,
-      "locked": true
+      "locked": false
     },
     {
       "id": "slot-4",
@@ -20,7 +20,7 @@
     {
       "id": "slot-1797283985889",
       "label": "Cook 3",
-      "recipeName": "One Pot Pumpkin Pasta",
+      "recipeName": "Family BBQ (Sausages & Grilled Veg)",
       "batchMult": 1,
       "nights": 2,
       "locked": false
