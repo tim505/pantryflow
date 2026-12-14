@@ -1,0 +1,21 @@
+name: Push Grocery List to Bring!
+
+on:
+  repository_dispatch:
+    types: [push_to_bring]
+
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install bring-api aiohttp
+      - name: Send items to Bring!
+        env:
+          BRING_EMAIL: ${{ secrets.BRING_EMAIL }}
+          BRING_PASSWORD: ${{ secrets.BRING_PASSWORD }}
+          CLIENT_PAYLOAD: ${{ toJson(github.event.client_payload) }}
+        run: python scripts/push_to_bring.py
