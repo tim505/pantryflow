@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-14T21:33:07.397Z",
+  "updatedAt": "2026-12-14T21:33:12.992Z",
   "slots": [
     {
       "id": "slot-1",
       "label": "Cook 1",
-      "recipeName": "Pasta Alla Norma Eggplant Pasta",
+      "recipeName": "Hoisin Glazed Salmon With Broccoli And Sesame Rice Recipe",
       "batchMult": 1,
       "nights": 2,
       "locked": false
@@ -20,9 +20,9 @@
     {
       "id": "slot-1797283985889",
       "label": "Cook 3",
-      "recipeName": "Speedy Miso Rice Bowl",
+      "recipeName": "Easy Vegetarian Tacos",
       "batchMult": 1,
-      "nights": 1,
+      "nights": 2,
       "locked": false
     }
   ],
