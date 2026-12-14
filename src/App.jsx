@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useRef, useCallback } from 'react';
 import {
   Calendar,
   ShoppingBag,
@@ -14,7 +14,6 @@ import {
   Check,
   AlertTriangle,
   Send,
-  Copy,
   Search,
   X,
   ExternalLink,
@@ -24,6 +23,8 @@ import {
   Share2,
   Minus,
   ChevronRight,
+  Cloud,
+  CloudOff,
 } from 'lucide-react';
 import { INITIAL_RECIPES, INITIAL_BOM } from './seedData';
 
@@ -138,6 +139,24 @@ const DEFAULT_SLOTS = [
   { id: 'slot-4', label: 'Cook 4', recipeName: 'Family BBQ (Sausages & Grilled Veg)', batchMult: 1.0, nights: 1, locked: true },
 ];
 
+// UTF-8 safe base64 helpers for GitHub Contents API
+function encodeUtf8Base64(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = '';
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin);
+}
+
+function decodeUtf8Base64(b64) {
+  const bin = atob(b64.replace(/\n/g, ''));
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+
+const SYNC_BRANCH = 'sync-data';
+const SYNC_PATH = 'household-state.json';
+
 export default function App() {
   const [activeTab, setActiveTab] = useState('plan');
   const [recipes, setRecipes] = useState(() => {
@@ -154,7 +173,10 @@ export default function App() {
   });
 
   // Kitchen & Shop state
-  const [inPantryMap, setInPantryMap] = useState({});
+  const [inPantryMap, setInPantryMap] = useState(() => {
+    const saved = localStorage.getItem('pf_pantry_v2');
+    return saved ? JSON.parse(saved) : {};
+  });
   const [showPantryDrawer, setShowPantryDrawer] = useState(false);
   const [showBringPreview, setShowBringPreview] = useState(false);
   const [bringStatus, setBringStatus] = useState(null);
@@ -186,6 +208,14 @@ export default function App() {
   });
   const [copiedKey, setCopiedKey] = useState('');
 
+  // Household Cloud Sync state (via GitHub sync-data branch)
+  const [syncState, setSyncState] = useState('idle'); // 'idle' | 'syncing' | 'synced' | 'error'
+  const [lastSyncedAt, setLastSyncedAt] = useState(null);
+  const remoteShaRef = useRef(null);
+  const isApplyingRemoteRef = useRef(false);
+  const initialPullDoneRef = useRef(false);
+  const saveTimerRef = useRef(null);
+
   // Parse Magic Setup Link (?setup=...) on load so Naomi's phone configures in 1 tap
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -205,7 +235,7 @@ export default function App() {
           window.history.replaceState({}, '', window.location.pathname);
           setBringStatus({
             type: 'success',
-            msg: `Bring! setup imported for "${merged.listName}"! Ready to push groceries.`,
+            msg: `Setup imported for "${merged.listName}"! Syncing household plan...`,
           });
         }
       } catch (e) {
@@ -214,6 +244,212 @@ export default function App() {
     }
   }, []);
 
+  // Ensure sync-data branch exists in repo (creates from main SHA if missing)
+  const ensureSyncBranch = useCallback(async (owner, repo, token) => {
+    const headers = {
+      Accept: 'application/vnd.github+json',
+      Authorization: `Bearer ${token}`,
+    };
+    const refResp = await fetch(
+      `https://api.github.com/repos/${owner}/${repo}/git/ref/heads/${SYNC_BRANCH}`,
+      { headers }
+    );
+    if (refResp.ok) return true;
+
+    // Get main branch SHA
+    const mainResp = await fetch(
+      `https://api.github.com/repos/${owner}/${repo}/git/ref/heads/main`,
+      { headers }
+    );
+    if (!mainResp.ok) return false;
+    const mainData = await mainResp.json();
+    const mainSha = mainData?.object?.sha;
+    if (!mainSha) return false;
+
+    const createResp = await fetch(
+      `https://api.github.com/repos/${owner}/${repo}/git/refs`,
+      {
+        method: 'POST',
+        headers: { ...headers, 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          ref: `refs/heads/${SYNC_BRANCH}`,
+          sha: mainSha,
+        }),
+      }
+    );
+    return createResp.ok || createResp.status === 422;
+  }, []);
+
+  // Pull latest shared household state from GitHub
+  const pullHouseholdState = useCallback(
+    async (silent = false) => {
+      const owner = ghConfig.owner?.trim();
+      const repo = ghConfig.repo?.trim();
+      const token = ghConfig.token?.trim();
+      if (!owner || !repo || !token) return;
+
+      if (!silent) setSyncState('syncing');
+      try {
+        const resp = await fetch(
+          `https://api.github.com/repos/${owner}/${repo}/contents/${SYNC_PATH}?ref=${SYNC_BRANCH}&t=${Date.now()}`,
+          {
+            headers: {
+              Accept: 'application/vnd.github+json',
+              Authorization: `Bearer ${token}`,
+            },
+          }
+        );
+
+        if (resp.status === 404) {
+          // Branch or file doesn't exist yet; mark initial pull done so first save initializes it
+          initialPullDoneRef.current = true;
+          setSyncState('synced');
+          return;
+        }
+
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+
+        const fileData = await resp.json();
+        const incomingSha = fileData.sha;
+
+        if (incomingSha && incomingSha !== remoteShaRef.current) {
+          remoteShaRef.current = incomingSha;
+          const rawJson = decodeUtf8Base64(fileData.content || '');
+          const parsed = JSON.parse(rawJson);
+
+          if (parsed && Array.isArray(parsed.slots) && parsed.slots.length > 0) {
+            isApplyingRemoteRef.current = true;
+            setSlots(parsed.slots);
+            if (parsed.inPantryMap && typeof parsed.inPantryMap === 'object') {
+              setInPantryMap(parsed.inPantryMap);
+            }
+            if (Array.isArray(parsed.customRecipes) && parsed.customRecipes.length > 0) {
+              setRecipes((prev) => {
+                const existingNames = new Set(prev.map((r) => r.name));
+                const merged = [...prev];
+                parsed.customRecipes.forEach((cr) => {
+                  if (!existingNames.has(cr.name)) merged.unshift(cr);
+                });
+                return merged;
+              });
+            }
+            if (Array.isArray(parsed.customBom) && parsed.customBom.length > 0) {
+              setBom((prev) => {
+                const existingKeys = new Set(prev.map((b) => `${b.recipe}|||${b.ingredient}`));
+                const merged = [...prev];
+                parsed.customBom.forEach((cb) => {
+                  if (!existingKeys.has(`${cb.recipe}|||${cb.ingredient}`)) merged.unshift(cb);
+                });
+                return merged;
+              });
+            }
+            // Allow state setters to flush before re-enabling auto-push
+            setTimeout(() => {
+              isApplyingRemoteRef.current = false;
+            }, 300);
+          }
+        }
+
+        initialPullDoneRef.current = true;
+        setSyncState('synced');
+        setLastSyncedAt(new Date());
+      } catch (err) {
+        console.error('Household pull failed:', err);
+        initialPullDoneRef.current = true;
+        setSyncState('error');
+      }
+    },
+    [ghConfig.owner, ghConfig.repo, ghConfig.token]
+  );
+
+  // Push local household state to GitHub (with 409 conflict SHA retry)
+  const pushHouseholdState = useCallback(
+    async (snapshot, retryCount = 0) => {
+      const owner = ghConfig.owner?.trim();
+      const repo = ghConfig.repo?.trim();
+      const token = ghConfig.token?.trim();
+      if (!owner || !repo || !token) return;
+
+      setSyncState('syncing');
+      try {
+        await ensureSyncBranch(owner, repo, token);
+
+        // If we don't know the remote SHA yet, fetch it first so we don't hit 422/409
+        if (!remoteShaRef.current) {
+          const checkResp = await fetch(
+            `https://api.github.com/repos/${owner}/${repo}/contents/${SYNC_PATH}?ref=${SYNC_BRANCH}&t=${Date.now()}`,
+            {
+              headers: {
+                Accept: 'application/vnd.github+json',
+                Authorization: `Bearer ${token}`,
+              },
+            }
+          );
+          if (checkResp.ok) {
+            const checkData = await checkResp.json();
+            remoteShaRef.current = checkData.sha;
+          }
+        }
+
+        const body = {
+          message: `Sync household meal plan (${new Date().toISOString()})`,
+          content: encodeUtf8Base64(JSON.stringify(snapshot, null, 2)),
+          branch: SYNC_BRANCH,
+        };
+        if (remoteShaRef.current) {
+          body.sha = remoteShaRef.current;
+        }
+
+        const putResp = await fetch(
+          `https://api.github.com/repos/${owner}/${repo}/contents/${SYNC_PATH}`,
+          {
+            method: 'PUT',
+            headers: {
+              Accept: 'application/vnd.github+json',
+              Authorization: `Bearer ${token}`,
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(body),
+          }
+        );
+
+        if (putResp.status === 409 && retryCount < 2) {
+          // Concurrent edit happened on the other phone; grab latest SHA and retry
+          remoteShaRef.current = null;
+          return pushHouseholdState(snapshot, retryCount + 1);
+        }
+
+        if (!putResp.ok) throw new Error(`HTTP ${putResp.status}`);
+
+        const putData = await putResp.json();
+        if (putData?.content?.sha) {
+          remoteShaRef.current = putData.content.sha;
+        }
+        setSyncState('synced');
+        setLastSyncedAt(new Date());
+      } catch (err) {
+        console.error('Household push failed:', err);
+        setSyncState('error');
+      }
+    },
+    [ghConfig.owner, ghConfig.repo, ghConfig.token, ensureSyncBranch]
+  );
+
+  // Pull on mount, when token changes, and whenever the app comes back into focus on a phone
+  useEffect(() => {
+    if (!ghConfig.token) return;
+    pullHouseholdState(false);
+
+    const handleVisibility = () => {
+      if (document.visibilityState === 'visible') {
+        pullHouseholdState(true);
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibility);
+    return () => document.removeEventListener('visibilitychange', handleVisibility);
+  }, [ghConfig.token, pullHouseholdState]);
+
+  // Persist to localStorage + debounced push to shared GitHub file
   useEffect(() => {
     localStorage.setItem('pf_recipes_v2', JSON.stringify(recipes));
   }, [recipes]);
@@ -227,8 +463,37 @@ export default function App() {
   }, [slots]);
 
   useEffect(() => {
+    localStorage.setItem('pf_pantry_v2', JSON.stringify(inPantryMap));
+  }, [inPantryMap]);
+
+  useEffect(() => {
     localStorage.setItem('pf_gh_config', JSON.stringify(ghConfig));
   }, [ghConfig]);
+
+  // Auto-save shared changes 1.5s after user stops tapping
+  useEffect(() => {
+    if (!ghConfig.token || !initialPullDoneRef.current || isApplyingRemoteRef.current) return;
+
+    if (saveTimerRef.current) clearTimeout(saveTimerRef.current);
+    saveTimerRef.current = setTimeout(() => {
+      const initialNames = new Set(INITIAL_RECIPES.map((r) => r.name));
+      const customRecipes = recipes.filter((r) => !initialNames.has(r.name));
+      const customRecipeNames = new Set(customRecipes.map((r) => r.name));
+      const customBom = bom.filter((b) => customRecipeNames.has(b.recipe));
+
+      pushHouseholdState({
+        updatedAt: new Date().toISOString(),
+        slots,
+        inPantryMap,
+        customRecipes,
+        customBom,
+      });
+    }, 1500);
+
+    return () => {
+      if (saveTimerRef.current) clearTimeout(saveTimerRef.current);
+    };
+  }, [slots, inPantryMap, recipes, bom, ghConfig.token, pushHouseholdState]);
 
   const recipeMap = useMemo(() => {
     const map = {};
@@ -615,9 +880,9 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-stone-100/80 text-stone-900 pb-36 font-sans select-none sm:select-auto">
-      {/* Compact Top App Header */}
+      {/* Compact Top App Header with Household Sync Indicator */}
       <header className="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-stone-200 px-3.5 py-2.5">
-        <div className="max-w-xl mx-auto flex items-center justify-between">
+        <div className="max-w-xl mx-auto flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <div className="w-8 h-8 rounded-xl bg-emerald-800 text-white flex items-center justify-center shadow-xs">
               <Utensils className="w-4 h-4" />
@@ -627,18 +892,52 @@ export default function App() {
             </span>
           </div>
 
-          <button
-            onClick={() => setShowSettings(true)}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-stone-100 active:bg-stone-200 text-stone-700 transition"
-          >
-            <Settings className="w-3.5 h-3.5" />
-            <span>Bring! Setup</span>
-            <span
-              className={`w-2 h-2 rounded-full ${
-                ghConfig.token ? 'bg-emerald-500' : 'bg-amber-400'
-              }`}
-            />
-          </button>
+          <div className="flex items-center gap-1.5">
+            {/* Household Sync Status / Manual Refresh Button */}
+            {ghConfig.token && (
+              <button
+                onClick={() => pullHouseholdState(false)}
+                title={
+                  lastSyncedAt
+                    ? `Synced at ${lastSyncedAt.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} — Tap to refresh`
+                    : 'Tap to sync household plan'
+                }
+                className={`flex items-center gap-1 px-2.5 py-1.5 rounded-full text-[11px] font-bold transition ${
+                  syncState === 'error'
+                    ? 'bg-rose-50 text-rose-700'
+                    : syncState === 'syncing'
+                    ? 'bg-amber-50 text-amber-800'
+                    : 'bg-emerald-50 text-emerald-800 active:bg-emerald-100'
+                }`}
+              >
+                {syncState === 'error' ? (
+                  <CloudOff className="w-3.5 h-3.5" />
+                ) : (
+                  <Cloud className={`w-3.5 h-3.5 ${syncState === 'syncing' ? 'animate-pulse' : ''}`} />
+                )}
+                <span>
+                  {syncState === 'syncing'
+                    ? 'Syncing...'
+                    : syncState === 'error'
+                    ? 'Retry'
+                    : 'Synced'}
+                </span>
+              </button>
+            )}
+
+            <button
+              onClick={() => setShowSettings(true)}
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-stone-100 active:bg-stone-200 text-stone-700 transition"
+            >
+              <Settings className="w-3.5 h-3.5" />
+              <span>Setup</span>
+              <span
+                className={`w-2 h-2 rounded-full ${
+                  ghConfig.token ? 'bg-emerald-500' : 'bg-amber-400'
+                }`}
+              />
+            </button>
+          </div>
         </div>
       </header>
 
@@ -1385,7 +1684,7 @@ export default function App() {
           <div className="bg-white w-full max-w-xl rounded-t-3xl sm:rounded-2xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
             <div className="px-4 py-3 border-b border-stone-200 flex items-center justify-between">
               <h3 className="text-sm font-extrabold text-stone-900">
-                Bring! Sync & Multi-Phone Setup
+                Bring! & Household Sync Setup
               </h3>
               <button
                 onClick={() => setShowSettings(false)}
@@ -1449,7 +1748,7 @@ export default function App() {
                     Share Setup With Naomi's Phone (1-Tap)
                   </div>
                   <p className="text-[11px] text-emerald-800">
-                    Copy this link and text it to your wife—opening it on her phone auto-configures her Bring! sync instantly.
+                    Copy this link and text it to your wife—opening it on her phone auto-configures both Bring! push and shared household meal plan sync.
                   </p>
                   <button
                     onClick={handleCopyMagicSetupLink}
