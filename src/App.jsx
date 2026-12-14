@@ -9,7 +9,6 @@ import {
   Unlock,
   RefreshCw,
   Shuffle,
-  ArrowLeftRight,
   Plus,
   Trash2,
   Check,
@@ -22,6 +21,9 @@ import {
   ChevronDown,
   ChevronUp,
   Utensils,
+  Share2,
+  Minus,
+  ChevronRight,
 } from 'lucide-react';
 import { INITIAL_RECIPES, INITIAL_BOM } from './seedData';
 
@@ -35,155 +37,105 @@ const AISLE_ORDER = [
 ];
 
 const SLOT_COLORS = [
-  { bg: 'bg-emerald-700', light: 'bg-emerald-50 text-emerald-800 border-emerald-200', pill: 'bg-emerald-600 text-white' },
-  { bg: 'bg-amber-600', light: 'bg-amber-50 text-amber-900 border-amber-200', pill: 'bg-amber-600 text-white' },
-  { bg: 'bg-teal-700', light: 'bg-teal-50 text-teal-800 border-teal-200', pill: 'bg-teal-600 text-white' },
-  { bg: 'bg-orange-700', light: 'bg-orange-50 text-orange-900 border-orange-200', pill: 'bg-orange-600 text-white' },
-  { bg: 'bg-indigo-700', light: 'bg-indigo-50 text-indigo-800 border-indigo-200', pill: 'bg-indigo-600 text-white' },
+  { bg: 'bg-emerald-700', pill: 'bg-emerald-700 text-white' },
+  { bg: 'bg-amber-600', pill: 'bg-amber-600 text-white' },
+  { bg: 'bg-teal-700', pill: 'bg-teal-700 text-white' },
+  { bg: 'bg-orange-700', pill: 'bg-orange-700 text-white' },
+  { bg: 'bg-indigo-700', pill: 'bg-indigo-700 text-white' },
+  { bg: 'bg-rose-700', pill: 'bg-rose-700 text-white' },
 ];
 
 const DISCOVER_FEED = [
   {
     id: 'disc-1',
-    name: 'Crispy Miso Glazed Tofu & Broccoli Bowl',
+    name: 'Sesame Crusted Tofu Steaks with Teriyaki Sauce',
     source: 'recipetineats.com',
-    url: 'https://www.recipetineats.com/',
+    url: 'https://www.recipetineats.com/sesame-crusted-tofu-steaks/',
     category: 'Asian Stir-Fries, Rice & Bowls',
     protein: 'Tofu',
     dairyFree: 'Naturally Dairy-Free',
     baseServings: 4,
-    prepTime: '25 mins',
+    prepTime: '20 mins',
     matchScore: 97,
-    matchReason: 'Matches your 2026 miso, tofu & broccoli bowl trend',
+    matchReason: 'Crispy sesame tofu with quick Japanese soy & mirin glaze',
     ingredients: [
-      { aisle: 'Dairy, Eggs & Fridge', ingredient: 'Firm tofu', qty: 500, unit: 'g' },
-      { aisle: 'Dairy, Eggs & Fridge', ingredient: 'White miso paste', qty: 2, unit: 'tbsp' },
-      { aisle: 'Produce', ingredient: 'Broccoli', qty: 2, unit: 'head' },
+      { aisle: 'Dairy, Eggs & Fridge', ingredient: 'Firm tofu', qty: 400, unit: 'g' },
+      { aisle: 'Dairy, Eggs & Fridge', ingredient: 'Eggs', qty: 1, unit: 'whole' },
+      { aisle: 'Pantry & Tins', ingredient: 'Sesame seeds', qty: 60, unit: 'g' },
       { aisle: 'Pantry & Tins', ingredient: 'Brown or white rice', qty: 300, unit: 'g' },
-      { aisle: 'Condiments, Oils & Spices', ingredient: 'Sesame oil', qty: 2, unit: 'tsp' },
-      { aisle: 'Condiments, Oils & Spices', ingredient: 'Japanese soy sauce', qty: 2, unit: 'tbsp' },
+      { aisle: 'Produce', ingredient: 'Broccoli', qty: 1, unit: 'head' },
+      { aisle: 'Condiments, Oils & Spices', ingredient: 'Japanese soy sauce', qty: 3, unit: 'tbsp' },
     ],
   },
   {
     id: 'disc-2',
-    name: 'Roasted Pumpkin, Chickpea & Tahini Traybake',
-    source: 'cookieandkate.com',
-    url: 'https://cookieandkate.com/',
+    name: 'Tuscan Stewed White Beans & Tomatoes',
+    source: 'rainbowplantlife.com',
+    url: 'https://rainbowplantlife.com/livornese-stewed-beans/',
     category: 'Middle Eastern & Mediterranean',
     protein: 'Legumes (Beans / Lentils / Chickpeas)',
     dairyFree: 'Naturally Dairy-Free',
     baseServings: 4,
-    prepTime: '35 mins',
+    prepTime: '30 mins',
     matchScore: 94,
-    matchReason: 'High overlap with pumpkin, chickpeas & Mediterranean bowls',
+    matchReason: 'Pantry white beans, crushed tomatoes & garlic with crusty bread',
     ingredients: [
-      { aisle: 'Produce', ingredient: 'Pumpkin (diced)', qty: 700, unit: 'g' },
-      { aisle: 'Pantry & Tins', ingredient: 'Chickpeas (400g tin)', qty: 2, unit: 'tin' },
-      { aisle: 'Produce', ingredient: 'Baby spinach', qty: 120, unit: 'g' },
-      { aisle: 'Condiments, Oils & Spices', ingredient: 'Tahini', qty: 3, unit: 'tbsp' },
-      { aisle: 'Produce', ingredient: 'Lemon', qty: 1, unit: 'whole' },
+      { aisle: 'Pantry & Tins', ingredient: 'White beans (400g tin)', qty: 2, unit: 'tin' },
+      { aisle: 'Pantry & Tins', ingredient: 'Crushed tomatoes (400g tin)', qty: 2, unit: 'tin' },
+      { aisle: 'Produce', ingredient: 'Brown onions', qty: 1, unit: 'whole' },
+      { aisle: 'Produce', ingredient: 'Carrots', qty: 2, unit: 'whole' },
+      { aisle: 'Produce', ingredient: 'Garlic cloves', qty: 4, unit: 'clove' },
+      { aisle: 'Bakery', ingredient: 'Turkish bread', qty: 1, unit: 'loaf' },
     ],
   },
   {
     id: 'disc-3',
-    name: 'Creamy Sun-Dried Tomato & White Bean Gnocchi',
+    name: 'Caramelized Onion & Sun-Dried Tomato Pasta',
     source: 'rainbowplantlife.com',
-    url: 'https://rainbowplantlife.com/',
+    url: 'https://rainbowplantlife.com/vegan-caramelized-onion-pasta/',
     category: 'Pasta & Gnocchi',
-    protein: 'Legumes (Beans / Lentils / Chickpeas)',
+    protein: 'Veggie / Grain / Pasta',
     dairyFree: 'Easy Dairy-Free Base (Toppings on Side)',
     baseServings: 4,
-    prepTime: '20 mins',
+    prepTime: '35 mins',
     matchScore: 92,
-    matchReason: 'Fast 20-min pasta/gnocchi with dairy-free base',
+    matchReason: '9-ingredient dairy-free umami pasta with optional parmesan on side',
     ingredients: [
-      { aisle: 'Pantry & Tins', ingredient: 'Shelf-stable potato gnocchi', qty: 500, unit: 'g' },
-      { aisle: 'Pantry & Tins', ingredient: 'White beans (400g tin)', qty: 1, unit: 'tin' },
+      { aisle: 'Pantry & Tins', ingredient: 'Fettuccine / spaghetti', qty: 400, unit: 'g' },
       { aisle: 'Pantry & Tins', ingredient: 'Sundried tomatoes in oil', qty: 100, unit: 'g' },
-      { aisle: 'Produce', ingredient: 'Baby spinach', qty: 100, unit: 'g' },
-      { aisle: 'Produce', ingredient: 'Garlic cloves', qty: 3, unit: 'clove' },
+      { aisle: 'Pantry & Tins', ingredient: 'Tomato paste', qty: 150, unit: 'g' },
+      { aisle: 'Produce', ingredient: 'Brown onions', qty: 2, unit: 'whole' },
+      { aisle: 'Produce', ingredient: 'Garlic cloves', qty: 4, unit: 'clove' },
+      { aisle: 'Condiments, Oils & Spices', ingredient: 'Nutritional yeast / parmesan (side)', qty: 3, unit: 'tbsp' },
     ],
   },
   {
     id: 'disc-4',
-    name: 'Sheet Pan Teriyaki Salmon & Sesame Green Beans',
+    name: '15-Minute Teriyaki Salmon Noodles',
     source: 'recipetineats.com',
-    url: 'https://www.recipetineats.com/',
-    category: 'Traybakes, Rice & Mains',
+    url: 'https://www.recipetineats.com/teriyaki-salmon-noodles/',
+    category: 'Asian Stir-Fries, Rice & Bowls',
     protein: 'Seafood (Salmon / Fish / Prawns)',
     dairyFree: 'Naturally Dairy-Free',
     baseServings: 4,
-    prepTime: '25 mins',
-    matchScore: 90,
-    matchReason: 'Fits your quick weeknight salmon traybake rotation',
+    prepTime: '15 mins',
+    matchScore: 91,
+    matchReason: 'Fast weeknight salmon & Asian greens stir-fried with noodles',
     ingredients: [
       { aisle: 'Meat & Seafood', ingredient: 'Salmon fillets', qty: 4, unit: 'fillet' },
-      { aisle: 'Produce', ingredient: 'Green beans', qty: 300, unit: 'g' },
-      { aisle: 'Pantry & Tins', ingredient: 'Brown or white rice', qty: 300, unit: 'g' },
+      { aisle: 'Produce', ingredient: 'Broccoli or Asian greens', qty: 2, unit: 'head' },
+      { aisle: 'Pantry & Tins', ingredient: 'Ramen or udon noodles', qty: 400, unit: 'g' },
       { aisle: 'Condiments, Oils & Spices', ingredient: 'Japanese soy sauce', qty: 3, unit: 'tbsp' },
-      { aisle: 'Condiments, Oils & Spices', ingredient: 'Honey', qty: 1, unit: 'tbsp' },
+      { aisle: 'Condiments, Oils & Spices', ingredient: 'Sesame oil', qty: 1, unit: 'tsp' },
     ],
   },
 ];
-
-const WORKFLOW_YAML = `name: Push Grocery List to Bring!
-
-on:
-  repository_dispatch:
-    types: [push_to_bring]
-
-jobs:
-  push:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-      - run: pip install bring-api aiohttp
-      - name: Send items to Bring!
-        env:
-          BRING_EMAIL: \${{ secrets.BRING_EMAIL }}
-          BRING_PASSWORD: \${{ secrets.BRING_PASSWORD }}
-          CLIENT_PAYLOAD: \${{ toJson(github.event.client_payload) }}
-        run: python scripts/push_to_bring.py`;
-
-const PYTHON_SCRIPT = `import asyncio, json, os, aiohttp
-from bring_api import Bring
-
-async def main():
-    email = os.environ["BRING_EMAIL"]
-    password = os.environ["BRING_PASSWORD"]
-    payload = json.loads(os.environ.get("CLIENT_PAYLOAD", "{}"))
-    target_list_name = payload.get("list_name", "Groceries")
-    items = payload.get("items", [])
-    if not items:
-        return
-
-    async with aiohttp.ClientSession() as session:
-        bring = Bring(session, email, password)
-        await bring.login()
-        lists = (await bring.load_lists()).get("lists", [])
-        target = next((l for l in lists if l["name"].lower() == target_list_name.lower()), lists[0])
-        for item in items:
-            name = str(item.get("ingredient", "")).strip()
-            qty = item.get("qty", "")
-            unit = str(item.get("unit", "")).strip()
-            meals = item.get("meals", [])
-            if not name:
-                continue
-            qty_str = f"{qty:g} {unit}".strip() if isinstance(qty, (int, float)) else f"{qty} {unit}".strip()
-            spec = f"{qty_str} ({', '.join(meals)})".strip() if meals else qty_str
-            await bring.save_item(target["listUuid"], name, spec)
-
-if __name__ == "__main__":
-    asyncio.run(main())`;
 
 const DEFAULT_SLOTS = [
   { id: 'slot-1', label: 'Cook 1', recipeName: 'Fettuccine with Spiced Cherry Tomato Sauce', batchMult: 1.5, nights: 2, locked: false },
   { id: 'slot-2', label: 'Cook 2', recipeName: 'Vegetarian Bean And Rice Burrito Recipe', batchMult: 1.5, nights: 2, locked: false },
   { id: 'slot-3', label: 'Cook 3', recipeName: 'Speedy Miso Rice Bowl', batchMult: 1.5, nights: 2, locked: false },
-  { id: 'slot-4', label: 'Cook 4 (BBQ / Flex)', recipeName: 'Family BBQ (Sausages & Grilled Veg)', batchMult: 1.0, nights: 1, locked: true },
+  { id: 'slot-4', label: 'Cook 4', recipeName: 'Family BBQ (Sausages & Grilled Veg)', batchMult: 1.0, nights: 1, locked: true },
 ];
 
 export default function App() {
@@ -203,10 +155,9 @@ export default function App() {
 
   // Kitchen & Shop state
   const [inPantryMap, setInPantryMap] = useState({});
-  const [inTrolleyMap, setInTrolleyMap] = useState({});
-  const [listMode, setListMode] = useState('kitchen'); // 'kitchen' | 'shop'
+  const [showPantryDrawer, setShowPantryDrawer] = useState(false);
   const [showBringPreview, setShowBringPreview] = useState(false);
-  const [bringStatus, setBringStatus] = useState(null); // { type: 'loading' | 'success' | 'error', msg }
+  const [bringStatus, setBringStatus] = useState(null);
 
   // Swap modal state
   const [swapSlotId, setSwapSlotId] = useState(null);
@@ -231,9 +182,37 @@ export default function App() {
     const saved = localStorage.getItem('pf_gh_config');
     return saved
       ? JSON.parse(saved)
-      : { owner: '', repo: 'pantryflow', token: '', listName: 'Groceries' };
+      : { owner: 'tim505', repo: 'pantryflow', token: '', listName: 'Groceries' };
   });
-  const [copiedSnippet, setCopiedSnippet] = useState('');
+  const [copiedKey, setCopiedKey] = useState('');
+
+  // Parse Magic Setup Link (?setup=...) on load so Naomi's phone configures in 1 tap
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const setupParam = params.get('setup');
+    if (setupParam) {
+      try {
+        const decoded = JSON.parse(atob(setupParam));
+        if (decoded && decoded.token) {
+          const merged = {
+            owner: decoded.owner || 'tim505',
+            repo: decoded.repo || 'pantryflow',
+            token: decoded.token,
+            listName: decoded.listName || 'Groceries',
+          };
+          setGhConfig(merged);
+          localStorage.setItem('pf_gh_config', JSON.stringify(merged));
+          window.history.replaceState({}, '', window.location.pathname);
+          setBringStatus({
+            type: 'success',
+            msg: `Bring! setup imported for "${merged.listName}"! Ready to push groceries.`,
+          });
+        }
+      } catch (e) {
+        console.error('Invalid setup link', e);
+      }
+    }
+  }, []);
 
   useEffect(() => {
     localStorage.setItem('pf_recipes_v2', JSON.stringify(recipes));
@@ -345,9 +324,24 @@ export default function App() {
     [groceryItems, inPantryMap]
   );
 
+  const pantryCheckedItems = useMemo(
+    () => groceryItems.filter((item) => !!inPantryMap[item.key]),
+    [groceryItems, inPantryMap]
+  );
+
   // Slot manipulation helpers
   const updateSlot = (id, patch) => {
     setSlots((prev) => prev.map((s) => (s.id === id ? { ...s, ...patch } : s)));
+  };
+
+  const stepBatchMult = (slot, delta) => {
+    const next = Math.max(0.5, Math.min(4.0, Math.round((slot.batchMult + delta) * 2) / 2));
+    updateSlot(slot.id, { batchMult: next });
+  };
+
+  const stepNights = (slot, delta) => {
+    const next = Math.max(1, Math.min(4, slot.nights + delta));
+    updateSlot(slot.id, { nights: next });
   };
 
   const pickWeightedRecipe = (excludeNames, lockedIngredients) => {
@@ -357,7 +351,10 @@ export default function App() {
         !excludeNames.has(r.name) &&
         (bomCountByRecipe[r.name] || 0) > 0
     );
-    const pool = eligible.length > 0 ? eligible : recipes.filter((r) => r.dinnerEligible && !excludeNames.has(r.name));
+    const pool =
+      eligible.length > 0
+        ? eligible
+        : recipes.filter((r) => r.dinnerEligible && !excludeNames.has(r.name));
     if (pool.length === 0) return null;
 
     const scored = pool.map((r) => {
@@ -382,7 +379,9 @@ export default function App() {
     slots
       .filter((s) => s.locked)
       .forEach((s) => {
-        bom.filter((b) => b.recipe === s.recipeName).forEach((b) => lockedIngs.add(b.ingredient.toLowerCase()));
+        bom
+          .filter((b) => b.recipe === s.recipeName)
+          .forEach((b) => lockedIngs.add(b.ingredient.toLowerCase()));
       });
 
     const used = new Set(lockedNames);
@@ -405,7 +404,9 @@ export default function App() {
     slots
       .filter((s) => s.id !== slotId)
       .forEach((s) => {
-        bom.filter((b) => b.recipe === s.recipeName).forEach((b) => lockedIngs.add(b.ingredient.toLowerCase()));
+        bom
+          .filter((b) => b.recipe === s.recipeName)
+          .forEach((b) => lockedIngs.add(b.ingredient.toLowerCase()));
       });
 
     const nextName = pickWeightedRecipe(used, lockedIngs);
@@ -434,6 +435,7 @@ export default function App() {
   const removeCookSlot = (id) => {
     if (slots.length <= 1) return;
     setSlots((prev) => prev.filter((s) => s.id !== id));
+    if (swapSlotId === id) setSwapSlotId(null);
   };
 
   const updateRecipeServings = (recipeName, delta) => {
@@ -460,12 +462,12 @@ export default function App() {
     if (!ghConfig.owner || !ghConfig.token) {
       setBringStatus({
         type: 'success',
-        msg: `Demo Mode: Prepared ${payloadItems.length} items for Bring! (${ghConfig.listName}). Tap the Gear icon in the top-right to link your GitHub Token for live pushes.`,
+        msg: `Demo Mode: Prepared ${payloadItems.length} items for Bring! (${ghConfig.listName}). Tap Setup in the top-right to paste your GitHub Token.`,
       });
       return;
     }
 
-    setBringStatus({ type: 'loading', msg: 'Dispatching grocery list to GitHub Actions → Bring!...' });
+    setBringStatus({ type: 'loading', msg: 'Sending grocery list to Bring!...' });
     try {
       const resp = await fetch(
         `https://api.github.com/repos/${ghConfig.owner.trim()}/${ghConfig.repo.trim()}/dispatches`,
@@ -489,7 +491,7 @@ export default function App() {
       if (resp.status === 204 || resp.ok) {
         setBringStatus({
           type: 'success',
-          msg: `Sent ${payloadItems.length} items to GitHub Actions! They will appear in your "${ghConfig.listName}" Bring! list in ~20 seconds.`,
+          msg: `Sent ${payloadItems.length} items! Check "${ghConfig.listName}" in Bring! in ~20 seconds.`,
         });
       } else {
         const errText = await resp.text();
@@ -498,18 +500,17 @@ export default function App() {
     } catch (err) {
       setBringStatus({
         type: 'error',
-        msg: `Push failed: ${err.message}. Check your GitHub repo & token in Settings.`,
+        msg: `Push failed: ${err.message}. Check your token in Setup.`,
       });
     }
   };
 
-  const handleCopyPlainList = () => {
-    const lines = toBuyItems.map((i) => {
-      const q = Math.round(i.totalQty * 100) / 100;
-      return `${i.ingredient} — ${q} ${i.unit}`;
-    });
-    navigator.clipboard.writeText(lines.join('\n'));
-    setBringStatus({ type: 'success', msg: `Copied ${lines.length} items to clipboard!` });
+  const handleCopyMagicSetupLink = () => {
+    const encoded = btoa(JSON.stringify(ghConfig));
+    const url = `${window.location.origin}${window.location.pathname}?setup=${encoded}`;
+    navigator.clipboard.writeText(url);
+    setCopiedKey('magic');
+    setTimeout(() => setCopiedKey(''), 2500);
   };
 
   const handlePromoteDiscover = (item) => {
@@ -540,7 +541,6 @@ export default function App() {
       setBom((prev) => [...newBomEntries, ...prev]);
     }
 
-    // Put into first unlocked slot (or slot 0)
     const targetSlot = slots.find((s) => !s.locked) || slots[0];
     if (targetSlot) {
       updateSlot(targetSlot.id, { recipeName: item.name });
@@ -610,95 +610,78 @@ export default function App() {
     setImportTitle('');
     setImportUrl('');
     setImportRawIngredients('');
-    setImportFeedback(`Added "${cleanName}" (${importServings} servings, ${parsedBom.length} BOM items) to your Vault!`);
-  };
-
-  const copySnippet = (key, text) => {
-    navigator.clipboard.writeText(text);
-    setCopiedSnippet(key);
-    setTimeout(() => setCopiedSnippet(''), 2000);
+    setImportFeedback(`Added "${cleanName}" (${importServings} servings) to your Vault!`);
   };
 
   return (
-    <div className="min-h-screen bg-stone-50 text-stone-900 pb-24 font-sans">
-      {/* Top Header */}
-      <header className="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-stone-200 px-4 py-3">
-        <div className="max-w-2xl mx-auto flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-emerald-800 text-white flex items-center justify-center shadow-sm">
-              <Utensils className="w-5 h-5" />
+    <div className="min-h-screen bg-stone-100/80 text-stone-900 pb-36 font-sans select-none sm:select-auto">
+      {/* Compact Top App Header */}
+      <header className="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-stone-200 px-3.5 py-2.5">
+        <div className="max-w-xl mx-auto flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <div className="w-8 h-8 rounded-xl bg-emerald-800 text-white flex items-center justify-center shadow-xs">
+              <Utensils className="w-4 h-4" />
             </div>
-            <div>
-              <h1 className="text-lg font-bold tracking-tight text-stone-900 leading-none">
-                PantryFlow
-              </h1>
-              <p className="text-xs text-stone-500 mt-0.5">
-                Batch-Cook Planner & Bring! Sync
-              </p>
-            </div>
+            <span className="text-base font-extrabold tracking-tight text-stone-900">
+              PantryFlow
+            </span>
           </div>
 
           <button
             onClick={() => setShowSettings(true)}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-stone-100 hover:bg-stone-200 text-stone-700 transition"
-            title="GitHub & Bring! Settings"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-stone-100 active:bg-stone-200 text-stone-700 transition"
           >
-            <Settings className="w-4 h-4" />
-            <span className="hidden sm:inline">Bring! Setup</span>
-            {ghConfig.token && <span className="w-2 h-2 rounded-full bg-emerald-500" />}
+            <Settings className="w-3.5 h-3.5" />
+            <span>Bring! Setup</span>
+            <span
+              className={`w-2 h-2 rounded-full ${
+                ghConfig.token ? 'bg-emerald-500' : 'bg-amber-400'
+              }`}
+            />
           </button>
         </div>
       </header>
 
-      {/* Main Content Container */}
-      <main className="max-w-2xl mx-auto px-4 pt-4">
+      {/* Main Content */}
+      <main className="max-w-xl mx-auto px-3.5 pt-3">
         {/* ================================================================= */}
-        {/* TAB 1: PLAN (4-SLOT BATCH COOKER + SERVINGS & NIGHTS COVERAGE)    */}
+        {/* TAB 1: PLAN (STICKY COVERAGE BAR + INDEPENDENT STEPPER CARDS)     */}
         {/* ================================================================= */}
         {activeTab === 'plan' && (
-          <div className="space-y-4">
-            {/* 7-Night Coverage Tracker Card */}
-            <div className="bg-white rounded-2xl border border-stone-200 p-4 shadow-sm">
-              <div className="flex items-center justify-between mb-3">
-                <div>
-                  <span className="text-xs font-semibold uppercase tracking-wider text-emerald-800">
-                    Weekly Dinner Coverage
+          <div className="space-y-3">
+            {/* Slim Sticky Weekly Coverage & Shuffle Bar */}
+            <div className="sticky top-[53px] z-20 bg-white/95 backdrop-blur rounded-2xl border border-stone-200 p-3 shadow-xs">
+              <div className="flex items-center justify-between gap-2 mb-2">
+                <div className="flex items-baseline gap-2">
+                  <span className="text-base font-extrabold text-stone-900">
+                    {coverageSummary.totalNights}/7 Nights
                   </span>
-                  <div className="flex items-baseline gap-2 mt-0.5">
-                    <span className="text-2xl font-bold text-stone-900">
-                      {coverageSummary.totalNights} / 7 Nights
-                    </span>
-                    <span className="text-xs text-stone-500">
-                      ({coverageSummary.totalServings} total portions cooked)
-                    </span>
-                  </div>
+                  <span className="text-xs font-medium text-stone-500">
+                    • {coverageSummary.totalServings} portions
+                  </span>
                 </div>
 
                 <button
                   onClick={shuffleUnlocked}
-                  className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-semibold shadow-sm transition active:scale-95"
+                  className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-800 active:bg-emerald-950 text-white text-xs font-bold shadow-xs transition active:scale-95"
                 >
                   <Shuffle className="w-3.5 h-3.5" />
-                  Shuffle Unlocked
+                  Shuffle
                 </button>
               </div>
 
-              {/* Mon-Sun Visual Pills */}
-              <div className="grid grid-cols-7 gap-1.5">
+              <div className="grid grid-cols-7 gap-1">
                 {coverageSummary.dayPills.map((pill, i) => {
                   const color =
                     pill.slotIdx >= 0
                       ? SLOT_COLORS[pill.slotIdx % SLOT_COLORS.length].pill
                       : 'bg-stone-100 text-stone-400 border border-dashed border-stone-300';
                   return (
-                    <div
-                      key={i}
-                      className={`rounded-lg p-1.5 text-center transition ${color}`}
-                    >
-                      <div className="text-[10px] font-bold uppercase opacity-90">
+                    <div key={i} className={`rounded-lg py-1 px-1 text-center ${color}`}>
+                      <div className="text-[9px] font-extrabold uppercase opacity-90">
                         {pill.day}
                       </div>
-                      <div className="text-[10px] truncate mt-0.5 font-medium">
+                      <div className="text-[9px] truncate font-medium">
                         {pill.isLeftover ? 'L/O' : pill.shortName}
                       </div>
                     </div>
@@ -707,8 +690,8 @@ export default function App() {
               </div>
             </div>
 
-            {/* Cook Slot Cards */}
-            <div className="space-y-3">
+            {/* Compact Cook Slot Cards */}
+            <div className="space-y-2.5">
               {slots.map((slot, idx) => {
                 const rec = recipeMap[slot.recipeName];
                 const baseServings = rec ? rec.baseServings : 4;
@@ -720,157 +703,146 @@ export default function App() {
                 return (
                   <div
                     key={slot.id}
-                    className={`bg-white rounded-2xl border transition shadow-sm overflow-hidden ${
-                      slot.locked ? 'border-emerald-300 ring-1 ring-emerald-100' : 'border-stone-200'
+                    className={`bg-white rounded-2xl border transition shadow-xs overflow-hidden ${
+                      slot.locked
+                        ? 'border-emerald-400 ring-1 ring-emerald-100'
+                        : 'border-stone-200'
                     }`}
                   >
-                    {/* Card Header Bar */}
-                    <div className="flex items-center justify-between px-4 py-2.5 bg-stone-50/80 border-b border-stone-100">
-                      <div className="flex items-center gap-2">
-                        <span className={`w-2.5 h-2.5 rounded-full ${colorObj.bg}`} />
-                        <span className="text-xs font-bold text-stone-700 uppercase tracking-wide">
-                          {slot.label}
-                        </span>
-                        <span className="text-[11px] px-2 py-0.5 rounded-full bg-white border border-stone-200 text-stone-600 font-medium">
-                          Recipe makes {baseServings} servings
-                        </span>
-                      </div>
-
-                      <div className="flex items-center gap-1">
-                        <button
-                          onClick={() => rerollSingleSlot(slot.id)}
-                          className="p-1.5 rounded-lg text-stone-500 hover:text-stone-800 hover:bg-stone-200/60 transition"
-                          title="Re-roll just this meal"
-                        >
-                          <RefreshCw className="w-3.5 h-3.5" />
-                        </button>
-                        <button
-                          onClick={() => updateSlot(slot.id, { locked: !slot.locked })}
-                          className={`p-1.5 rounded-lg transition ${
-                            slot.locked
-                              ? 'bg-emerald-100 text-emerald-800'
-                              : 'text-stone-400 hover:text-stone-700 hover:bg-stone-200/60'
-                          }`}
-                          title={slot.locked ? 'Unlock meal' : 'Lock meal'}
-                        >
-                          {slot.locked ? <Lock className="w-3.5 h-3.5" /> : <Unlock className="w-3.5 h-3.5" />}
-                        </button>
-                        {slots.length > 1 && (
-                          <button
-                            onClick={() => removeCookSlot(slot.id)}
-                            className="p-1.5 rounded-lg text-stone-400 hover:text-rose-600 hover:bg-rose-50 transition"
-                            title="Remove cook slot"
-                          >
-                            <Trash2 className="w-3.5 h-3.5" />
-                          </button>
-                        )}
-                      </div>
-                    </div>
-
-                    {/* Card Body */}
-                    <div className="p-4">
-                      <div className="flex items-start justify-between gap-3">
-                        <div className="min-w-0 flex-1">
-                          <h3 className="text-base font-bold text-stone-900 leading-snug">
-                            {slot.recipeName}
-                          </h3>
-                          <div className="flex flex-wrap items-center gap-1.5 mt-1.5">
-                            {rec && (
-                              <>
-                                <span className="text-[11px] px-2 py-0.5 rounded-md bg-stone-100 text-stone-600">
-                                  {rec.dairyFree.includes('Naturally')
-                                    ? 'Dairy-Free'
-                                    : rec.dairyFree.includes('Side')
-                                    ? 'DF Base (Toppings Side)'
-                                    : 'Contains Dairy'}
-                                </span>
-                                <span className="text-[11px] px-2 py-0.5 rounded-md bg-stone-100 text-stone-600">
-                                  {rec.source}
-                                </span>
-                              </>
-                            )}
-                            <span
-                              className={`text-[11px] px-2 py-0.5 rounded-md font-medium ${
-                                bomCount > 0
-                                  ? 'bg-emerald-50 text-emerald-700'
-                                  : 'bg-amber-50 text-amber-700'
-                              }`}
-                            >
-                              {bomCount > 0 ? `${bomCount} BOM items` : 'No BOM yet'}
-                            </span>
-                          </div>
-                        </div>
-
+                    <div className="p-3.5">
+                      {/* Top Row: Tap-to-Swap Title + Big Pin/Lock Button */}
+                      <div className="flex items-start justify-between gap-2.5">
                         <button
                           onClick={() => {
                             setSwapSlotId(slot.id);
                             setSwapSearch('');
                           }}
-                          className="shrink-0 flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-stone-200 hover:border-emerald-600 hover:text-emerald-800 text-xs font-semibold text-stone-700 bg-white transition"
+                          className="min-w-0 flex-1 text-left group"
                         >
-                          <ArrowLeftRight className="w-3.5 h-3.5" />
-                          Swap
+                          <div className="flex items-center gap-1.5 mb-1">
+                            <span className={`w-2 h-2 rounded-full ${colorObj.bg}`} />
+                            <span className="text-[11px] font-bold uppercase tracking-wider text-stone-400">
+                              {slot.label} • Tap to swap
+                            </span>
+                          </div>
+                          <h3 className="text-[15px] font-bold text-stone-900 leading-snug group-active:text-emerald-800 flex items-center gap-1">
+                            <span className="line-clamp-2">{slot.recipeName}</span>
+                            <ChevronRight className="w-4 h-4 text-stone-400 shrink-0" />
+                          </h3>
+                        </button>
+
+                        <button
+                          onClick={() => updateSlot(slot.id, { locked: !slot.locked })}
+                          className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition active:scale-90 ${
+                            slot.locked
+                              ? 'bg-emerald-100 text-emerald-800'
+                              : 'bg-stone-100 text-stone-400 hover:text-stone-700'
+                          }`}
+                          aria-label={slot.locked ? 'Unlock meal' : 'Lock meal'}
+                        >
+                          {slot.locked ? (
+                            <Lock className="w-4 h-4" />
+                          ) : (
+                            <Unlock className="w-4 h-4" />
+                          )}
                         </button>
                       </div>
 
-                      {/* Dual Controls: Batches Made vs. Dinner Nights Covered */}
-                      <div className="grid grid-cols-2 gap-3 mt-4 pt-3 border-t border-stone-100">
-                        <div>
-                          <label className="block text-[11px] font-semibold text-stone-500 uppercase tracking-wider mb-1">
-                            Batches / Copies
-                          </label>
-                          <div className="grid grid-cols-4 gap-1 bg-stone-100 p-1 rounded-xl">
-                            {[1, 1.5, 2, 3].map((m) => (
-                              <button
-                                key={m}
-                                onClick={() => updateSlot(slot.id, { batchMult: m })}
-                                className={`py-1 rounded-lg text-xs font-bold transition ${
-                                  slot.batchMult === m
-                                    ? 'bg-white text-emerald-800 shadow-sm'
-                                    : 'text-stone-500 hover:text-stone-800'
-                                }`}
-                              >
-                                {m}x
-                              </button>
-                            ))}
-                          </div>
-                        </div>
-
-                        <div>
-                          <label className="block text-[11px] font-semibold text-stone-500 uppercase tracking-wider mb-1">
-                            Dinner Nights
-                          </label>
-                          <div className="grid grid-cols-3 gap-1 bg-stone-100 p-1 rounded-xl">
-                            {[1, 2, 3].map((n) => (
-                              <button
-                                key={n}
-                                onClick={() => updateSlot(slot.id, { nights: n })}
-                                className={`py-1 rounded-lg text-xs font-bold transition ${
-                                  slot.nights === n
-                                    ? 'bg-white text-emerald-800 shadow-sm'
-                                    : 'text-stone-500 hover:text-stone-800'
-                                }`}
-                              >
-                                {n}n
-                              </button>
-                            ))}
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Live Portion Yield Summary */}
-                      <div className="mt-3 flex items-center justify-between text-xs bg-stone-50 rounded-xl px-3 py-2 border border-stone-100">
-                        <span className="text-stone-600">
-                          Makes <strong className="text-stone-900">{totalMade} servings</strong> total →{' '}
-                          <strong className="text-emerald-800">{perNight} servings/night</strong> across{' '}
-                          {slot.nights} {slot.nights === 1 ? 'night' : 'nights'}
+                      {/* Subtle Metadata + Per-Night Portion Yield */}
+                      <div className="flex flex-wrap items-center gap-1.5 mt-2 text-[11px]">
+                        <span
+                          className={`px-2 py-0.5 rounded-md font-semibold ${
+                            perNight < 2
+                              ? 'bg-amber-100 text-amber-800'
+                              : 'bg-emerald-50 text-emerald-800'
+                          }`}
+                        >
+                          {perNight} srv/night
                         </span>
-                        {perNight < 2 && (
-                          <span className="flex items-center gap-1 text-[11px] font-semibold text-amber-700 bg-amber-100 px-2 py-0.5 rounded-full">
-                            <AlertTriangle className="w-3 h-3" />
-                            Light portions
+                        {rec && (
+                          <span className="px-2 py-0.5 rounded-md bg-stone-100 text-stone-600">
+                            {rec.dairyFree.includes('Naturally')
+                              ? 'Dairy-Free'
+                              : rec.dairyFree.includes('Side')
+                              ? 'DF Base'
+                              : 'Dairy'}
                           </span>
                         )}
+                        <span
+                          className={`px-2 py-0.5 rounded-md ${
+                            bomCount > 0
+                              ? 'bg-stone-100 text-stone-600'
+                              : 'bg-amber-50 text-amber-700'
+                          }`}
+                        >
+                          {bomCount > 0 ? `${bomCount} items` : 'No BOM'}
+                        </span>
+                        {perNight < 2 && (
+                          <span className="inline-flex items-center gap-0.5 text-amber-700 font-semibold">
+                            <AlertTriangle className="w-3 h-3" />
+                            Light
+                          </span>
+                        )}
+                      </div>
+
+                      {/* Side-by-Side Thumb Steppers: Dinner Nights vs. Servings to Make */}
+                      <div className="grid grid-cols-2 gap-2 mt-3 pt-2.5 border-t border-stone-100">
+                        {/* Left: Dinner Nights */}
+                        <div className="bg-stone-50 rounded-xl p-1.5 border border-stone-200/70">
+                          <div className="text-[10px] font-bold uppercase tracking-wider text-stone-400 text-center mb-1">
+                            Dinner Nights
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <button
+                              onClick={() => stepNights(slot, -1)}
+                              disabled={slot.nights <= 1}
+                              className="w-8 h-8 rounded-lg bg-white border border-stone-200 flex items-center justify-center text-stone-700 disabled:opacity-35 active:scale-90"
+                            >
+                              <Minus className="w-3.5 h-3.5" />
+                            </button>
+                            <span className="text-xs font-extrabold text-stone-900">
+                              {slot.nights} {slot.nights === 1 ? 'night' : 'nights'}
+                            </span>
+                            <button
+                              onClick={() => stepNights(slot, 1)}
+                              disabled={slot.nights >= 4}
+                              className="w-8 h-8 rounded-lg bg-white border border-stone-200 flex items-center justify-center text-stone-700 disabled:opacity-35 active:scale-90"
+                            >
+                              <Plus className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
+                        </div>
+
+                        {/* Right: Servings / Batch Multiplier */}
+                        <div className="bg-stone-50 rounded-xl p-1.5 border border-stone-200/70">
+                          <div className="text-[10px] font-bold uppercase tracking-wider text-stone-400 text-center mb-1">
+                            Servings to Make
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <button
+                              onClick={() => stepBatchMult(slot, -0.5)}
+                              disabled={slot.batchMult <= 0.5}
+                              className="w-8 h-8 rounded-lg bg-white border border-stone-200 flex items-center justify-center text-stone-700 disabled:opacity-35 active:scale-90"
+                            >
+                              <Minus className="w-3.5 h-3.5" />
+                            </button>
+                            <div className="text-center leading-tight">
+                              <div className="text-xs font-extrabold text-emerald-900">
+                                {totalMade} srv
+                              </div>
+                              <div className="text-[10px] font-semibold text-stone-500">
+                                {slot.batchMult}x batch
+                              </div>
+                            </div>
+                            <button
+                              onClick={() => stepBatchMult(slot, 0.5)}
+                              disabled={slot.batchMult >= 4.0}
+                              className="w-8 h-8 rounded-lg bg-white border border-stone-200 flex items-center justify-center text-stone-700 disabled:opacity-35 active:scale-90"
+                            >
+                              <Plus className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -881,7 +853,7 @@ export default function App() {
             {slots.length < 6 && (
               <button
                 onClick={addCookSlot}
-                className="w-full py-3 rounded-2xl border-2 border-dashed border-stone-300 hover:border-emerald-600 text-stone-600 hover:text-emerald-800 text-xs font-semibold flex items-center justify-center gap-1.5 transition"
+                className="w-full py-3 rounded-2xl border-2 border-dashed border-stone-300 active:border-emerald-700 text-stone-600 text-xs font-bold flex items-center justify-center gap-1.5 transition"
               >
                 <Plus className="w-4 h-4" />
                 Add Another Cook Slot
@@ -891,259 +863,181 @@ export default function App() {
         )}
 
         {/* ================================================================= */}
-        {/* TAB 2: KITCHEN CHECK & BRING! EXPORT                              */}
+        {/* TAB 2: SHOP (UNIFIED PANTRY CHECK + FLOATING BRING! ACTION BAR)   */}
         {/* ================================================================= */}
         {activeTab === 'shop' && (
-          <div className="space-y-4">
-            {/* Bring! One-Tap Push Banner */}
-            <div className="bg-emerald-900 text-white rounded-2xl p-4 shadow-md">
-              <div className="flex items-center justify-between gap-3">
-                <div>
-                  <span className="text-[11px] uppercase tracking-wider text-emerald-300 font-semibold">
-                    Bring! Integration ({ghConfig.listName})
-                  </span>
-                  <h2 className="text-xl font-bold mt-0.5">
-                    {toBuyItems.length} Items to Buy
-                  </h2>
-                  <p className="text-xs text-emerald-200 mt-0.5">
-                    {groceryItems.length - toBuyItems.length} pantry items excluded
-                  </p>
-                </div>
-
-                <div className="flex flex-col gap-1.5">
-                  <button
-                    onClick={handlePushToBring}
-                    disabled={toBuyItems.length === 0 || bringStatus?.type === 'loading'}
-                    className="flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 disabled:opacity-50 text-stone-950 font-bold text-xs shadow transition active:scale-95"
-                  >
-                    <Send className="w-3.5 h-3.5" />
-                    Push to Bring!
-                  </button>
-                  <button
-                    onClick={handleCopyPlainList}
-                    className="flex items-center justify-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-emerald-100 text-[11px] font-medium transition"
-                  >
-                    <Copy className="w-3 h-3" />
-                    Copy Text List
-                  </button>
-                </div>
+          <div className="space-y-3">
+            <div className="bg-white rounded-2xl border border-stone-200 px-3.5 py-2.5 flex items-center justify-between">
+              <div>
+                <h2 className="text-sm font-extrabold text-stone-900">
+                  Kitchen Pantry Check
+                </h2>
+                <p className="text-[11px] text-stone-500">
+                  Tap items you already have in stock to exclude them
+                </p>
               </div>
+              <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800">
+                {toBuyItems.length} to buy
+              </span>
+            </div>
 
-              {/* Expandable Bring! Tile Preview */}
-              <div className="mt-3 pt-3 border-t border-emerald-800">
-                <button
-                  onClick={() => setShowBringPreview(!showBringPreview)}
-                  className="flex items-center justify-between w-full text-xs text-emerald-200 hover:text-white"
+            {/* Items Still Needed (Grouped by Supermarket Aisle) */}
+            {AISLE_ORDER.map((aisle) => {
+              const itemsInAisle = toBuyItems.filter((i) => i.aisle === aisle);
+              if (itemsInAisle.length === 0) return null;
+
+              return (
+                <div
+                  key={aisle}
+                  className="bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-xs"
                 >
-                  <span>Preview exact Bring! tiles & quantities</span>
-                  {showBringPreview ? (
+                  <div className="px-3.5 py-2 bg-stone-50 border-b border-stone-200/80 flex items-center justify-between">
+                    <span className="text-[11px] font-extrabold uppercase tracking-wider text-stone-600">
+                      {aisle}
+                    </span>
+                    <span className="text-[11px] text-stone-400 font-semibold">
+                      {itemsInAisle.length}
+                    </span>
+                  </div>
+
+                  <div className="divide-y divide-stone-100">
+                    {itemsInAisle.map((item) => (
+                      <button
+                        key={item.key}
+                        onClick={() =>
+                          setInPantryMap((prev) => ({ ...prev, [item.key]: true }))
+                        }
+                        className="w-full px-3.5 py-3 flex items-center justify-between gap-3 text-left active:bg-stone-50 transition"
+                      >
+                        <div className="flex items-center gap-3 min-w-0">
+                          <div className="w-5 h-5 rounded-md border-2 border-stone-300 bg-white shrink-0" />
+                          <div className="min-w-0">
+                            <div className="text-sm font-bold text-stone-900 truncate">
+                              {item.ingredient}
+                            </div>
+                            <div className="text-[11px] text-stone-500 truncate">
+                              {item.meals.join(', ')}
+                            </div>
+                          </div>
+                        </div>
+
+                        <span className="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-900 shrink-0">
+                          {Math.round(item.totalQty * 100) / 100} {item.unit}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
+
+            {/* Collapsible "Already in Pantry" Section */}
+            {pantryCheckedItems.length > 0 && (
+              <div className="bg-white rounded-2xl border border-stone-200 overflow-hidden">
+                <button
+                  onClick={() => setShowPantryDrawer(!showPantryDrawer)}
+                  className="w-full px-3.5 py-3 flex items-center justify-between text-xs font-bold text-stone-600 bg-stone-50"
+                >
+                  <span>Already in Pantry ({pantryCheckedItems.length} excluded)</span>
+                  {showPantryDrawer ? (
                     <ChevronUp className="w-4 h-4" />
                   ) : (
                     <ChevronDown className="w-4 h-4" />
                   )}
                 </button>
 
-                {showBringPreview && (
-                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 mt-2.5 max-h-48 overflow-y-auto pr-1">
-                    {toBuyItems.map((item) => (
-                      <div
+                {showPantryDrawer && (
+                  <div className="divide-y divide-stone-100">
+                    {pantryCheckedItems.map((item) => (
+                      <button
                         key={item.key}
-                        className="bg-emerald-800/90 border border-emerald-700 rounded-xl p-2 text-left"
+                        onClick={() =>
+                          setInPantryMap((prev) => ({ ...prev, [item.key]: false }))
+                        }
+                        className="w-full px-3.5 py-2.5 flex items-center justify-between gap-3 text-left bg-stone-50/40"
                       >
-                        <div className="text-xs font-bold text-white truncate">
-                          {item.ingredient}
+                        <div className="flex items-center gap-3 min-w-0">
+                          <div className="w-5 h-5 rounded-md bg-emerald-700 text-white flex items-center justify-center shrink-0">
+                            <Check className="w-3.5 h-3.5" />
+                          </div>
+                          <span className="text-xs font-semibold line-through text-stone-400 truncate">
+                            {item.ingredient}
+                          </span>
                         </div>
-                        <div className="text-[11px] text-amber-300 font-medium mt-0.5">
-                          {Math.round(item.totalQty * 100) / 100} {item.unit}
-                        </div>
-                        <div className="text-[10px] text-emerald-300 truncate">
-                          {item.meals.join(', ')}
-                        </div>
-                      </div>
+                        <span className="text-[11px] text-stone-400 font-semibold shrink-0">
+                          Tap to restore
+                        </span>
+                      </button>
                     ))}
                   </div>
                 )}
               </div>
-
-              {bringStatus && (
-                <div
-                  className={`mt-3 p-2.5 rounded-xl text-xs font-medium ${
-                    bringStatus.type === 'error'
-                      ? 'bg-rose-900/90 text-rose-100 border border-rose-700'
-                      : 'bg-emerald-950/80 text-emerald-100 border border-emerald-700'
-                  }`}
-                >
-                  {bringStatus.msg}
-                </div>
-              )}
-            </div>
-
-            {/* Mode Switcher: Kitchen Check vs Supermarket Walk */}
-            <div className="grid grid-cols-2 gap-1.5 bg-stone-200/80 p-1 rounded-xl">
-              <button
-                onClick={() => setListMode('kitchen')}
-                className={`py-2 rounded-lg text-xs font-bold transition ${
-                  listMode === 'kitchen'
-                    ? 'bg-white text-stone-900 shadow-sm'
-                    : 'text-stone-600 hover:text-stone-900'
-                }`}
-              >
-                1. Kitchen Pantry Check ({groceryItems.length})
-              </button>
-              <button
-                onClick={() => setListMode('shop')}
-                className={`py-2 rounded-lg text-xs font-bold transition ${
-                  listMode === 'shop'
-                    ? 'bg-white text-stone-900 shadow-sm'
-                    : 'text-stone-600 hover:text-stone-900'
-                }`}
-              >
-                2. Supermarket List ({toBuyItems.length})
-              </button>
-            </div>
-
-            {/* Aisle-Grouped Ingredient Checklist */}
-            {AISLE_ORDER.map((aisle) => {
-              const itemsInAisle = (listMode === 'kitchen' ? groceryItems : toBuyItems).filter(
-                (i) => i.aisle === aisle
-              );
-              if (itemsInAisle.length === 0) return null;
-
-              return (
-                <div
-                  key={aisle}
-                  className="bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-sm"
-                >
-                  <div className="px-4 py-2 bg-stone-100 border-b border-stone-200 flex items-center justify-between">
-                    <span className="text-xs font-bold uppercase tracking-wider text-stone-700">
-                      {aisle}
-                    </span>
-                    <span className="text-xs text-stone-500 font-medium">
-                      {itemsInAisle.length}
-                    </span>
-                  </div>
-
-                  <div className="divide-y divide-stone-100">
-                    {itemsInAisle.map((item) => {
-                      const isChecked =
-                        listMode === 'kitchen'
-                          ? !!inPantryMap[item.key]
-                          : !!inTrolleyMap[item.key];
-
-                      const toggleItem = () => {
-                        if (listMode === 'kitchen') {
-                          setInPantryMap((prev) => ({ ...prev, [item.key]: !prev[item.key] }));
-                        } else {
-                          setInTrolleyMap((prev) => ({ ...prev, [item.key]: !prev[item.key] }));
-                        }
-                      };
-
-                      return (
-                        <button
-                          key={item.key}
-                          onClick={toggleItem}
-                          className="w-full px-4 py-3 flex items-center justify-between gap-3 text-left hover:bg-stone-50 transition"
-                        >
-                          <div className="flex items-center gap-3 min-w-0">
-                            <div
-                              className={`w-5 h-5 rounded-md flex items-center justify-center border transition shrink-0 ${
-                                isChecked
-                                  ? 'bg-emerald-700 border-emerald-700 text-white'
-                                  : 'border-stone-300 bg-white'
-                              }`}
-                            >
-                              {isChecked && <Check className="w-3.5 h-3.5" />}
-                            </div>
-                            <div className="min-w-0">
-                              <div
-                                className={`text-sm font-semibold truncate ${
-                                  isChecked ? 'line-through text-stone-400' : 'text-stone-900'
-                                }`}
-                              >
-                                {item.ingredient}
-                              </div>
-                              <div className="text-[11px] text-stone-500 truncate">
-                                For: {item.meals.join(', ')}
-                              </div>
-                            </div>
-                          </div>
-
-                          <div className="text-right shrink-0">
-                            <span
-                              className={`text-xs font-bold px-2.5 py-1 rounded-lg ${
-                                isChecked
-                                  ? 'bg-stone-100 text-stone-400'
-                                  : 'bg-emerald-50 text-emerald-900'
-                              }`}
-                            >
-                              {Math.round(item.totalQty * 100) / 100} {item.unit}
-                            </span>
-                            {listMode === 'kitchen' && isChecked && (
-                              <div className="text-[10px] text-emerald-700 font-semibold mt-0.5">
-                                In Pantry
-                              </div>
-                            )}
-                          </div>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              );
-            })}
+            )}
           </div>
         )}
 
         {/* ================================================================= */}
-        {/* TAB 3: DISCOVER & URL IMPORTER                                    */}
+        {/* TAB 3: DISCOVER (REAL VERIFIED RECIPE URLS + QUICK-ADD IMPORTER)   */}
         {/* ================================================================= */}
         {activeTab === 'discover' && (
-          <div className="space-y-4">
-            <div className="bg-white rounded-2xl border border-stone-200 p-4 shadow-sm">
-              <div className="flex items-center gap-2 text-emerald-800 font-bold text-sm">
+          <div className="space-y-3.5">
+            <div className="bg-white rounded-2xl border border-stone-200 p-3.5 shadow-xs">
+              <div className="flex items-center gap-1.5 text-emerald-800 font-extrabold text-sm">
                 <Sparkles className="w-4 h-4" />
-                Trend-Matched Recommendations
+                Trend-Matched Recipes
               </div>
-              <p className="text-xs text-stone-500 mt-1">
-                Ranked from your top domains (RecipeTin Eats, Cookie & Kate, Rainbow Plant Life) using your 2026 dairy-free base & ingredient profile.
+              <p className="text-xs text-stone-500 mt-0.5">
+                Tap any recipe title to open the full instructions on the original blog.
               </p>
 
-              <div className="space-y-3 mt-4">
+              <div className="space-y-2.5 mt-3">
                 {DISCOVER_FEED.filter((d) => !dismissedIds.includes(d.id)).map((item) => (
                   <div
                     key={item.id}
-                    className="rounded-xl border border-stone-200 p-3.5 bg-stone-50/50 space-y-2.5"
+                    className="rounded-xl border border-stone-200 p-3 bg-stone-50/60 space-y-2"
                   >
                     <div className="flex items-start justify-between gap-2">
-                      <div>
+                      <div className="min-w-0">
                         <div className="flex items-center gap-2">
-                          <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
+                          <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
                             {item.matchScore}% Match
                           </span>
-                          <span className="text-[11px] text-stone-500">{item.source}</span>
+                          <a
+                            href={item.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-[11px] text-emerald-700 underline font-medium truncate"
+                          >
+                            {item.source}
+                          </a>
                         </div>
-                        <h3 className="text-sm font-bold text-stone-900 mt-1">{item.name}</h3>
+                        <a
+                          href={item.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-1 inline-flex items-center gap-1.5 text-sm font-bold text-stone-900 hover:text-emerald-800"
+                        >
+                          <span>{item.name}</span>
+                          <ExternalLink className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
+                        </a>
                         <p className="text-xs text-stone-600 mt-0.5">{item.matchReason}</p>
                       </div>
-                      <span className="text-[11px] font-semibold px-2 py-1 rounded-lg bg-white border border-stone-200 text-stone-700 shrink-0">
-                        {item.baseServings} servings
-                      </span>
                     </div>
 
                     <div className="flex items-center justify-between pt-2 border-t border-stone-200/70">
                       <span className="text-[11px] text-stone-500">
-                        {item.prepTime} • {item.ingredients.length} ingredients ready
+                        {item.prepTime} • {item.baseServings} srv
                       </span>
                       <div className="flex items-center gap-2">
                         <button
                           onClick={() => setDismissedIds((prev) => [...prev, item.id])}
-                          className="px-2.5 py-1.5 rounded-lg text-xs text-stone-500 hover:bg-stone-200 transition"
+                          className="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-stone-500 active:bg-stone-200"
                         >
                           Dismiss
                         </button>
                         <button
                           onClick={() => handlePromoteDiscover(item)}
-                          className="px-3 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-semibold transition"
+                          className="px-3 py-1.5 rounded-lg bg-emerald-800 active:bg-emerald-950 text-white text-xs font-bold"
                         >
                           + Add to Plan
                         </button>
@@ -1157,22 +1051,22 @@ export default function App() {
             {/* Quick URL / Recipe Importer */}
             <form
               onSubmit={handleManualImport}
-              className="bg-white rounded-2xl border border-stone-200 p-4 shadow-sm space-y-3"
+              className="bg-white rounded-2xl border border-stone-200 p-3.5 shadow-xs space-y-2.5"
             >
-              <h3 className="text-sm font-bold text-stone-900">
-                Quick-Add Recipe & Ingredients to Vault
+              <h3 className="text-sm font-extrabold text-stone-900">
+                Quick-Add Recipe to Vault
               </h3>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <div className="grid grid-cols-3 gap-2">
                 <input
                   type="text"
-                  placeholder="Recipe title (e.g. Miso Glazed Eggplant)"
+                  placeholder="Recipe title..."
                   value={importTitle}
                   onChange={(e) => setImportTitle(e.target.value)}
-                  className="sm:col-span-2 px-3 py-2 rounded-xl border border-stone-300 text-xs focus:outline-none focus:border-emerald-700"
+                  className="col-span-2 px-3 py-2 rounded-xl border border-stone-300 text-xs focus:outline-none focus:border-emerald-700"
                   required
                 />
-                <div className="flex items-center gap-2 px-3 py-2 rounded-xl border border-stone-300 bg-stone-50">
-                  <span className="text-xs text-stone-500">Servings:</span>
+                <div className="flex items-center gap-1 px-2.5 py-2 rounded-xl border border-stone-300 bg-stone-50">
+                  <span className="text-[11px] text-stone-500">Srv:</span>
                   <input
                     type="number"
                     min="1"
@@ -1199,23 +1093,23 @@ export default function App() {
               />
               <button
                 type="submit"
-                className="w-full py-2.5 rounded-xl bg-stone-900 hover:bg-stone-800 text-white text-xs font-semibold transition"
+                className="w-full py-2.5 rounded-xl bg-stone-900 active:bg-stone-800 text-white text-xs font-bold"
               >
-                Save Recipe & BOM to Vault
+                Save to Vault
               </button>
               {importFeedback && (
-                <p className="text-xs text-emerald-700 font-medium">{importFeedback}</p>
+                <p className="text-xs text-emerald-700 font-semibold">{importFeedback}</p>
               )}
             </form>
           </div>
         )}
 
         {/* ================================================================= */}
-        {/* TAB 4: RECIPE VAULT (ALL 150 RECIPES + INLINE SERVINGS STEPPER)   */}
+        {/* TAB 4: VAULT (150 RECIPES WITH CLICKABLE TITLES & SERVING STEPPER) */}
         {/* ================================================================= */}
         {activeTab === 'vault' && (
           <div className="space-y-3">
-            <div className="bg-white rounded-2xl border border-stone-200 p-3 shadow-sm space-y-2.5">
+            <div className="bg-white rounded-2xl border border-stone-200 p-3 shadow-xs space-y-2">
               <div className="relative">
                 <Search className="w-4 h-4 text-stone-400 absolute left-3 top-2.5" />
                 <input
@@ -1227,15 +1121,15 @@ export default function App() {
                 />
               </div>
 
-              <div className="flex gap-1.5 overflow-x-auto pb-1">
+              <div className="flex gap-1.5 overflow-x-auto pb-0.5">
                 {['All', 'BOM Ready', 'Naturally Dairy-Free', 'Easy Dairy-Free Base'].map((f) => (
                   <button
                     key={f}
                     onClick={() => setVaultFilter(f)}
-                    className={`px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition ${
+                    className={`px-3 py-1 rounded-full text-[11px] font-bold whitespace-nowrap transition ${
                       vaultFilter === f
                         ? 'bg-emerald-800 text-white'
-                        : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
+                        : 'bg-stone-100 text-stone-600'
                     }`}
                   >
                     {f}
@@ -1261,54 +1155,55 @@ export default function App() {
                 })
                 .map((r) => {
                   const bCount = bomCountByRecipe[r.name] || 0;
+                  const hasUrl = r.url?.startsWith('http');
                   return (
                     <div
                       key={r.id}
-                      className="bg-white rounded-xl border border-stone-200 p-3 flex items-center justify-between gap-3"
+                      className="bg-white rounded-xl border border-stone-200 p-3 flex items-center justify-between gap-2.5"
                     >
                       <div className="min-w-0 flex-1">
-                        <div className="flex items-center gap-1.5">
+                        {hasUrl ? (
+                          <a
+                            href={r.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 text-sm font-bold text-stone-900 hover:text-emerald-800 max-w-full"
+                          >
+                            <span className="truncate">{r.name}</span>
+                            <ExternalLink className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
+                          </a>
+                        ) : (
                           <h4 className="text-sm font-bold text-stone-900 truncate">{r.name}</h4>
-                          {r.url?.startsWith('http') && (
-                            <a
-                              href={r.url}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="text-stone-400 hover:text-emerald-700 shrink-0"
-                            >
-                              <ExternalLink className="w-3.5 h-3.5" />
-                            </a>
-                          )}
-                        </div>
-                        <div className="flex flex-wrap items-center gap-1.5 mt-1 text-[11px] text-stone-500">
-                          <span>{r.category}</span>
+                        )}
+                        <div className="flex flex-wrap items-center gap-1.5 mt-0.5 text-[11px] text-stone-500">
+                          <span>{r.source}</span>
                           <span>•</span>
-                          <span>Shared {r.shares}x</span>
+                          <span>{r.shares}x</span>
                           {bCount > 0 && (
-                            <span className="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 font-semibold">
-                              {bCount} BOM items
+                            <span className="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 font-bold">
+                              {bCount} BOM
                             </span>
                           )}
                         </div>
                       </div>
 
-                   {/* Inline Base Servings Stepper */}
-                      <div className="flex items-center gap-1.5 bg-stone-100 px-2 py-1 rounded-xl shrink-0">
+                      {/* Base Servings Stepper */}
+                      <div className="flex items-center gap-1 bg-stone-100 px-1.5 py-1 rounded-xl shrink-0">
                         <button
                           onClick={() => updateRecipeServings(r.name, -1)}
-                          className="w-6 h-6 rounded-lg bg-white text-stone-700 font-bold text-xs shadow-sm"
+                          className="w-7 h-7 rounded-lg bg-white text-stone-700 font-bold text-xs shadow-2xs"
                         >
                           -
                         </button>
                         <div className="text-center px-1">
-                          <div className="text-xs font-bold text-stone-900 leading-none">
+                          <div className="text-xs font-extrabold text-stone-900 leading-none">
                             {r.baseServings || 4}
                           </div>
-                          <div className="text-[9px] text-stone-500">servings</div>
+                          <div className="text-[9px] text-stone-500">srv</div>
                         </div>
                         <button
                           onClick={() => updateRecipeServings(r.name, 1)}
-                          className="w-6 h-6 rounded-lg bg-white text-stone-700 font-bold text-xs shadow-sm"
+                          className="w-7 h-7 rounded-lg bg-white text-stone-700 font-bold text-xs shadow-2xs"
                         >
                           +
                         </button>
@@ -1322,29 +1217,117 @@ export default function App() {
       </main>
 
       {/* =================================================================== */}
-      {/* SWAP RECIPE MODAL                                                   */}
+      {/* FLOATING PUSH TO BRING! BAR (ANCHORED ABOVE NAV ON SHOP TAB)        */}
+      {/* =================================================================== */}
+      {activeTab === 'shop' && (
+        <div className="fixed bottom-[62px] inset-x-0 z-20 px-3.5 pb-2 pointer-events-none">
+          <div className="max-w-xl mx-auto bg-emerald-950 text-white rounded-2xl p-3 shadow-xl border border-emerald-800 pointer-events-auto">
+            {showBringPreview && toBuyItems.length > 0 && (
+              <div className="grid grid-cols-2 gap-1.5 mb-2.5 max-h-40 overflow-y-auto pb-2 border-b border-emerald-800">
+                {toBuyItems.map((item) => (
+                  <div
+                    key={item.key}
+                    className="bg-emerald-900/90 border border-emerald-800 rounded-xl p-2"
+                  >
+                    <div className="text-[11px] font-bold truncate">{item.ingredient}</div>
+                    <div className="text-[10px] text-amber-300 font-semibold">
+                      {Math.round(item.totalQty * 100) / 100} {item.unit}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {bringStatus && (
+              <div
+                className={`mb-2 px-2.5 py-1.5 rounded-xl text-[11px] font-semibold ${
+                  bringStatus.type === 'error'
+                    ? 'bg-rose-900 text-rose-100'
+                    : 'bg-emerald-900 text-emerald-100'
+                }`}
+              >
+                {bringStatus.msg}
+              </div>
+            )}
+
+            <div className="flex items-center justify-between gap-2">
+              <button
+                onClick={() => setShowBringPreview(!showBringPreview)}
+                className="text-left min-w-0"
+              >
+                <div className="text-xs font-extrabold text-white flex items-center gap-1">
+                  <span>{toBuyItems.length} items ready</span>
+                  <ChevronUp
+                    className={`w-3.5 h-3.5 text-emerald-300 transition-transform ${
+                      showBringPreview ? 'rotate-180' : ''
+                    }`}
+                  />
+                </div>
+                <div className="text-[10px] text-emerald-300 truncate">
+                  List: {ghConfig.listName} • Tap to preview
+                </div>
+              </button>
+
+              <button
+                onClick={handlePushToBring}
+                disabled={toBuyItems.length === 0 || bringStatus?.type === 'loading'}
+                className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-amber-500 active:bg-amber-400 disabled:opacity-50 text-stone-950 font-extrabold text-xs shadow transition active:scale-95 shrink-0"
+              >
+                <Send className="w-3.5 h-3.5" />
+                Push to Bring!
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* =================================================================== */}
+      {/* BOTTOM-SHEET SWAP & SLOT ACTIONS DRAWER                             */}
       {/* =================================================================== */}
       {swapSlotId && (
-        <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
-          <div className="bg-white w-full max-w-lg rounded-2xl shadow-xl overflow-hidden max-h-[85vh] flex flex-col">
+        <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-end sm:items-center justify-center">
+          <div className="bg-white w-full max-w-xl rounded-t-3xl sm:rounded-2xl shadow-2xl overflow-hidden max-h-[85vh] flex flex-col">
             <div className="px-4 py-3 border-b border-stone-200 flex items-center justify-between">
-              <h3 className="text-sm font-bold text-stone-900">Choose Replacement Meal</h3>
+              <h3 className="text-sm font-extrabold text-stone-900">Swap or Edit Meal</h3>
               <button
                 onClick={() => setSwapSlotId(null)}
-                className="p-1 rounded-lg text-stone-400 hover:text-stone-700"
+                className="p-1.5 rounded-full bg-stone-100 text-stone-600"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" />
               </button>
+            </div>
+
+            {/* Quick Slot Actions */}
+            <div className="px-3.5 py-2.5 bg-stone-50 border-b border-stone-200/80 flex items-center gap-2">
+              <button
+                onClick={() => {
+                  rerollSingleSlot(swapSlotId);
+                  setSwapSlotId(null);
+                }}
+                className="flex-1 py-2 px-3 rounded-xl bg-white border border-stone-200 text-xs font-bold text-stone-800 flex items-center justify-center gap-1.5 active:bg-stone-100"
+              >
+                <RefreshCw className="w-3.5 h-3.5 text-emerald-700" />
+                Surprise Me (Re-roll)
+              </button>
+              {slots.length > 1 && (
+                <button
+                  onClick={() => removeCookSlot(swapSlotId)}
+                  className="py-2 px-3 rounded-xl bg-rose-50 border border-rose-200 text-xs font-bold text-rose-700 flex items-center justify-center gap-1 active:bg-rose-100"
+                >
+                  <Trash2 className="w-3.5 h-3.5" />
+                  Remove
+                </button>
+              )}
             </div>
 
             <div className="p-3 border-b border-stone-100 space-y-2">
               <input
                 type="text"
                 autoFocus
-                placeholder="Search recipes by name or ingredient..."
+                placeholder="Search recipes by name or category..."
                 value={swapSearch}
                 onChange={(e) => setSwapSearch(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl bg-stone-100 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-700"
+                className="w-full px-3 py-2.5 rounded-xl bg-stone-100 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-700"
               />
               <label className="flex items-center gap-2 text-xs text-stone-600 cursor-pointer">
                 <input
@@ -1353,7 +1336,7 @@ export default function App() {
                   onChange={(e) => setBomOnlyFilter(e.target.checked)}
                   className="rounded text-emerald-700"
                 />
-                Show BOM-ready recipes only (with extracted groceries)
+                Show BOM-ready recipes only (with grocery list)
               </label>
             </div>
 
@@ -1374,16 +1357,16 @@ export default function App() {
                       updateSlot(swapSlotId, { recipeName: r.name });
                       setSwapSlotId(null);
                     }}
-                    className="w-full px-4 py-3 text-left hover:bg-emerald-50/60 flex items-center justify-between gap-2 transition"
+                    className="w-full px-4 py-3 text-left active:bg-emerald-50 flex items-center justify-between gap-2"
                   >
                     <div className="min-w-0">
                       <div className="text-xs font-bold text-stone-900 truncate">{r.name}</div>
                       <div className="text-[11px] text-stone-500">
-                        {r.category} • {r.baseServings || 4} servings
+                        {r.category} • {r.baseServings || 4} srv
                       </div>
                     </div>
                     {bomCountByRecipe[r.name] > 0 && (
-                      <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 shrink-0">
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 shrink-0">
                         {bomCountByRecipe[r.name]} items
                       </span>
                     )}
@@ -1395,40 +1378,38 @@ export default function App() {
       )}
 
       {/* =================================================================== */}
-      {/* GITHUB ACTIONS & BRING! SETTINGS MODAL                              */}
+      {/* BRING! SETUP & 1-TAP MAGIC LINK MODAL                               */}
       {/* =================================================================== */}
       {showSettings && (
-        <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
-          <div className="bg-white w-full max-w-lg rounded-2xl shadow-xl overflow-hidden max-h-[90vh] flex flex-col">
+        <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-end sm:items-center justify-center">
+          <div className="bg-white w-full max-w-xl rounded-t-3xl sm:rounded-2xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
             <div className="px-4 py-3 border-b border-stone-200 flex items-center justify-between">
-              <h3 className="text-sm font-bold text-stone-900">
-                GitHub Actions → Bring! Setup
+              <h3 className="text-sm font-extrabold text-stone-900">
+                Bring! Sync & Multi-Phone Setup
               </h3>
               <button
                 onClick={() => setShowSettings(false)}
-                className="p-1 rounded-lg text-stone-400 hover:text-stone-700"
+                className="p-1.5 rounded-full bg-stone-100 text-stone-600"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="p-4 overflow-y-auto space-y-4 text-xs">
+            <div className="p-4 overflow-y-auto space-y-3.5 text-xs">
               <div className="grid grid-cols-2 gap-2.5">
                 <div>
-                  <label className="block font-semibold text-stone-700 mb-1">GitHub Username</label>
+                  <label className="block font-bold text-stone-700 mb-1">GitHub Username</label>
                   <input
                     type="text"
-                    placeholder="e.g. timfagan"
                     value={ghConfig.owner}
                     onChange={(e) => setGhConfig({ ...ghConfig, owner: e.target.value })}
                     className="w-full px-3 py-2 rounded-xl border border-stone-300"
                   />
                 </div>
                 <div>
-                  <label className="block font-semibold text-stone-700 mb-1">Repository Name</label>
+                  <label className="block font-bold text-stone-700 mb-1">Repository</label>
                   <input
                     type="text"
-                    placeholder="pantryflow"
                     value={ghConfig.repo}
                     onChange={(e) => setGhConfig({ ...ghConfig, repo: e.target.value })}
                     className="w-full px-3 py-2 rounded-xl border border-stone-300"
@@ -1437,8 +1418,8 @@ export default function App() {
               </div>
 
               <div>
-                <label className="block font-semibold text-stone-700 mb-1">
-                  Fine-Grained GitHub Personal Access Token (stored locally on this phone)
+                <label className="block font-bold text-stone-700 mb-1">
+                  Fine-Grained GitHub Token
                 </label>
                 <input
                   type="password"
@@ -1450,7 +1431,7 @@ export default function App() {
               </div>
 
               <div>
-                <label className="block font-semibold text-stone-700 mb-1">
+                <label className="block font-bold text-stone-700 mb-1">
                   Target Bring! List Name
                 </label>
                 <input
@@ -1462,39 +1443,31 @@ export default function App() {
                 />
               </div>
 
-              <div className="pt-3 border-t border-stone-200 space-y-2">
-                <div className="font-bold text-stone-800">
-                  Repo Files for Phase 2 (Bring! Push Automation)
-                </div>
-                <div className="flex gap-2">
+              {ghConfig.token && (
+                <div className="p-3 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-2">
+                  <div className="font-bold text-emerald-950">
+                    Share Setup With Naomi's Phone (1-Tap)
+                  </div>
+                  <p className="text-[11px] text-emerald-800">
+                    Copy this link and text it to your wife—opening it on her phone auto-configures her Bring! sync instantly.
+                  </p>
                   <button
-                    onClick={() => copySnippet('yaml', WORKFLOW_YAML)}
-                    className="flex-1 py-2 px-3 rounded-xl bg-stone-100 hover:bg-stone-200 font-semibold text-stone-800 flex items-center justify-center gap-1.5"
+                    onClick={handleCopyMagicSetupLink}
+                    className="w-full py-2.5 px-3 rounded-xl bg-emerald-800 text-white font-bold flex items-center justify-center gap-1.5"
                   >
-                    <Copy className="w-3.5 h-3.5" />
-                    {copiedSnippet === 'yaml'
-                      ? 'Copied YAML!'
-                      : 'Copy push-to-bring.yml'}
-                  </button>
-                  <button
-                    onClick={() => copySnippet('py', PYTHON_SCRIPT)}
-                    className="flex-1 py-2 px-3 rounded-xl bg-stone-100 hover:bg-stone-200 font-semibold text-stone-800 flex items-center justify-center gap-1.5"
-                  >
-                    <Copy className="w-3.5 h-3.5" />
-                    {copiedSnippet === 'py'
-                      ? 'Copied Python!'
-                      : 'Copy push_to_bring.py'}
+                    <Share2 className="w-3.5 h-3.5" />
+                    {copiedKey === 'magic' ? 'Magic Setup Link Copied!' : 'Copy Magic Setup Link'}
                   </button>
                 </div>
-              </div>
+              )}
             </div>
 
-            <div className="p-3 border-t border-stone-200 bg-stone-50">
+            <div className="p-3.5 border-t border-stone-200 bg-stone-50">
               <button
                 onClick={() => setShowSettings(false)}
-                className="w-full py-2.5 rounded-xl bg-emerald-800 text-white font-bold text-xs"
+                className="w-full py-2.5 rounded-xl bg-stone-900 text-white font-bold text-xs"
               >
-                Done
+                Save & Close
               </button>
             </div>
           </div>
@@ -1502,13 +1475,13 @@ export default function App() {
       )}
 
       {/* =================================================================== */}
-      {/* BOTTOM NAVIGATION BAR                                               */}
+      {/* 4-TAB MOBILE BOTTOM NAVIGATION BAR                                  */}
       {/* =================================================================== */}
-      <nav className="fixed bottom-0 inset-x-0 z-30 bg-white border-t border-stone-200 px-2 py-1.5">
-        <div className="max-w-2xl mx-auto grid grid-cols-4 gap-1">
+      <nav className="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur border-t border-stone-200 px-2 py-1">
+        <div className="max-w-xl mx-auto grid grid-cols-4 gap-1">
           {[
             { id: 'plan', label: 'Plan', icon: Calendar },
-            { id: 'shop', label: 'Kitchen & Bring!', icon: ShoppingBag },
+            { id: 'shop', label: 'Shop', icon: ShoppingBag, badge: toBuyItems.length },
             { id: 'discover', label: 'Discover', icon: Sparkles },
             { id: 'vault', label: 'Vault', icon: BookOpen },
           ].map((tab) => {
@@ -1518,13 +1491,20 @@ export default function App() {
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                className={`flex flex-col items-center justify-center py-1.5 rounded-xl transition ${
+                className={`relative flex flex-col items-center justify-center py-1.5 rounded-xl transition ${
                   active
-                    ? 'bg-emerald-50 text-emerald-800 font-bold'
-                    : 'text-stone-500 hover:text-stone-800'
+                    ? 'bg-emerald-50 text-emerald-800 font-extrabold'
+                    : 'text-stone-500 hover:text-stone-800 font-medium'
                 }`}
               >
-                <Icon className="w-5 h-5" />
+                <div className="relative">
+                  <Icon className="w-5 h-5" />
+                  {tab.badge > 0 && (
+                    <span className="absolute -top-1.5 -right-2.5 min-w-[16px] h-4 px-1 rounded-full bg-amber-500 text-stone-950 text-[10px] font-extrabold flex items-center justify-center">
+                      {tab.badge}
+                    </span>
+                  )}
+                </div>
                 <span className="text-[11px] mt-0.5">{tab.label}</span>
               </button>
             );
