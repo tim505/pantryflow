@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T21:34:55.701Z",
+  "updatedAt": "2026-12-14T21:34:57.246Z",
   "slots": [
     {
       "id": "slot-1",
@@ -31,7 +31,8 @@
     "Pantry & Tins|||olive oil|||ml": true,
     "Pantry & Tins|||penne or rigatoni pasta|||g": true,
     "Pantry & Tins|||salsa / crushed tomatoes|||jar": true,
-    "Pantry & Tins|||vegetable or chicken stock|||l": true
+    "Pantry & Tins|||vegetable or chicken stock|||l": true,
+    "Pantry & Tins|||white beans (400g tin)|||tin": true
   },
   "customRecipes": [],
   "customBom": []
