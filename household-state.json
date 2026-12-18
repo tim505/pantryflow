@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T20:47:21.847Z",
+  "updatedAt": "2026-12-18T20:54:17.312Z",
   "slots": [
     {
       "id": "slot-4",
@@ -24,7 +24,9 @@
     "Pantry & Tins|||penne or rigatoni pasta|||g": false,
     "Pantry & Tins|||salsa / crushed tomatoes|||jar": true,
     "Pantry & Tins|||vegetable or chicken stock|||l": true,
-    "Pantry & Tins|||white beans (400g tin)|||tin": true
+    "Pantry & Tins|||white beans (400g tin)|||tin": true,
+    "Dairy, Eggs & Fridge|||swiss cheese slices (side)|||slice": true,
+    "Dairy, Eggs & Fridge|||ricotta salata or feta (side)|||g": true
   },
   "customRecipes": [],
   "customBom": []
