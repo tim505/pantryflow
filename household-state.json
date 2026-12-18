@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-18T20:17:42.664Z",
+  "updatedAt": "2026-12-18T20:19:25.674Z",
   "slots": [
     {
       "id": "slot-4",
       "label": "Cook 4 (BBQ / Flex)",
-      "recipeName": "Fettuccine with Spiced Cherry Tomato Sauce",
+      "recipeName": "Swiss Mushroom Burger",
       "batchMult": 1,
       "nights": 2,
       "locked": false
@@ -12,7 +12,7 @@
     {
       "id": "slot-1797283985889",
       "label": "Cook 3",
-      "recipeName": "Hoisin Glazed Salmon With Broccoli And Sesame Rice Recipe",
+      "recipeName": "Bánh Mì with Peanut Butter",
       "batchMult": 1,
       "nights": 2,
       "locked": false
