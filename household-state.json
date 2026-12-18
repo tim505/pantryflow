@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T20:19:25.674Z",
+  "updatedAt": "2026-12-18T20:43:26.487Z",
   "slots": [
     {
       "id": "slot-4",
@@ -7,12 +7,12 @@
       "recipeName": "Swiss Mushroom Burger",
       "batchMult": 1,
       "nights": 2,
-      "locked": false
+      "locked": true
     },
     {
       "id": "slot-1797283985889",
       "label": "Cook 3",
-      "recipeName": "Bánh Mì with Peanut Butter",
+      "recipeName": "Vegetarian Bean And Rice Burrito Recipe",
       "batchMult": 1,
       "nights": 2,
       "locked": false
