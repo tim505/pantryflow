@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T20:45:12.997Z",
+  "updatedAt": "2026-12-18T20:45:18.738Z",
   "slots": [
     {
       "id": "slot-4",
@@ -15,7 +15,7 @@
       "recipeName": "Pasta Alla Norma Eggplant Pasta",
       "batchMult": 1,
       "nights": 2,
-      "locked": false
+      "locked": true
     }
   ],
   "inPantryMap": {
