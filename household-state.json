@@ -1,18 +1,18 @@
 {
-  "updatedAt": "2026-12-18T20:17:33.254Z",
+  "updatedAt": "2026-12-18T20:17:42.664Z",
   "slots": [
     {
       "id": "slot-4",
       "label": "Cook 4 (BBQ / Flex)",
-      "recipeName": "Pumpkin & White Bean Soup",
+      "recipeName": "Fettuccine with Spiced Cherry Tomato Sauce",
       "batchMult": 1,
-      "nights": 1,
-      "locked": true
+      "nights": 2,
+      "locked": false
     },
     {
       "id": "slot-1797283985889",
       "label": "Cook 3",
-      "recipeName": "Family BBQ (Sausages & Grilled Veg)",
+      "recipeName": "Hoisin Glazed Salmon With Broccoli And Sesame Rice Recipe",
       "batchMult": 1,
       "nights": 2,
       "locked": false
