@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-18T20:45:18.738Z",
+  "updatedAt": "2026-12-18T20:47:14.080Z",
   "slots": [
     {
       "id": "slot-4",
       "label": "Cook 4 (BBQ / Flex)",
       "recipeName": "Swiss Mushroom Burger",
-      "batchMult": 1,
+      "batchMult": 1.5,
       "nights": 2,
       "locked": true
     },
