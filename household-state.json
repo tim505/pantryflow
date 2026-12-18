@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T20:54:17.312Z",
+  "updatedAt": "2026-12-18T20:54:32.891Z",
   "slots": [
     {
       "id": "slot-4",
@@ -20,7 +20,7 @@
   ],
   "inPantryMap": {
     "Pantry & Tins|||coconut milk (400ml tin)|||tin": false,
-    "Pantry & Tins|||olive oil|||ml": false,
+    "Pantry & Tins|||olive oil|||ml": true,
     "Pantry & Tins|||penne or rigatoni pasta|||g": false,
     "Pantry & Tins|||salsa / crushed tomatoes|||jar": true,
     "Pantry & Tins|||vegetable or chicken stock|||l": true,
