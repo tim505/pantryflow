@@ -1,14 +1,6 @@
 {
-  "updatedAt": "2026-12-14T21:35:42.527Z",
+  "updatedAt": "2026-12-18T20:17:33.254Z",
   "slots": [
-    {
-      "id": "slot-1",
-      "label": "Cook 1",
-      "recipeName": "Fettuccine with Spiced Cherry Tomato Sauce",
-      "batchMult": 1,
-      "nights": 2,
-      "locked": false
-    },
     {
       "id": "slot-4",
       "label": "Cook 4 (BBQ / Flex)",
