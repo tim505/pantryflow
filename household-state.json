@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T20:55:04.389Z",
+  "updatedAt": "2026-12-19T07:03:08.335Z",
   "slots": [
     {
       "id": "slot-4",
@@ -30,5 +30,13 @@
     "Condiments, Oils & Spices|||mayonnaise|||tbsp": true
   },
   "customRecipes": [],
-  "customBom": []
+  "customBom": [
+    {
+      "recipe": "Swiss Mushroom Burger",
+      "aisle": "Dairy, Eggs & Fridge",
+      "ingredient": "Sweet Potato Fries",
+      "qty": 1,
+      "unit": "Packet"
+    }
+  ]
 }
