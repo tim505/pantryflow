@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T07:03:52.702Z",
+  "updatedAt": "2026-12-19T07:22:24.456Z",
   "slots": [
     {
       "id": "slot-4",
@@ -31,6 +31,13 @@
   },
   "customRecipes": [],
   "customBom": [
+    {
+      "recipe": "Swiss Mushroom Burger",
+      "aisle": "Produce",
+      "ingredient": "Onion",
+      "qty": 3,
+      "unit": "whole"
+    },
     {
       "recipe": "Pasta Alla Norma Eggplant Pasta",
       "aisle": "Produce",
