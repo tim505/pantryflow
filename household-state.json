@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T07:23:16.349Z",
+  "updatedAt": "2026-12-19T07:24:15.813Z",
   "slots": [
     {
       "id": "slot-4",
@@ -31,6 +31,13 @@
   },
   "customRecipes": [],
   "customBom": [
+    {
+      "recipe": "Swiss Mushroom Burger",
+      "aisle": "Produce",
+      "ingredient": "Unsalted Butter",
+      "qty": 30,
+      "unit": "grams"
+    },
     {
       "recipe": "Swiss Mushroom Burger",
       "aisle": "Produce",
