@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T07:03:08.335Z",
+  "updatedAt": "2026-12-19T07:03:52.702Z",
   "slots": [
     {
       "id": "slot-4",
@@ -31,6 +31,13 @@
   },
   "customRecipes": [],
   "customBom": [
+    {
+      "recipe": "Pasta Alla Norma Eggplant Pasta",
+      "aisle": "Produce",
+      "ingredient": "Cannellini Beans",
+      "qty": 400,
+      "unit": "grams"
+    },
     {
       "recipe": "Swiss Mushroom Burger",
       "aisle": "Dairy, Eggs & Fridge",
