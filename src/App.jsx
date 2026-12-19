@@ -186,6 +186,15 @@ export default function App() {
   const [swapSearch, setSwapSearch] = useState('');
   const [bomOnlyFilter, setBomOnlyFilter] = useState(false);
 
+  // Recipe Ingredient (BOM) Editor modal state
+  const [editBomRecipeName, setEditBomRecipeName] = useState(null);
+  const [newIngForm, setNewIngForm] = useState({
+    aisle: 'Produce',
+    ingredient: '',
+    qty: '1',
+    unit: 'whole',
+  });
+
   // Vault state
   const [vaultSearch, setVaultSearch] = useState('');
   const [vaultFilter, setVaultFilter] = useState('All');
@@ -479,7 +488,14 @@ export default function App() {
       const initialNames = new Set(INITIAL_RECIPES.map((r) => r.name));
       const customRecipes = recipes.filter((r) => !initialNames.has(r.name));
       const customRecipeNames = new Set(customRecipes.map((r) => r.name));
-      const customBom = bom.filter((b) => customRecipeNames.has(b.recipe));
+      const initialBomKeys = new Set(
+        INITIAL_BOM.map((b) => `${b.recipe}|||${b.ingredient.toLowerCase()}`)
+      );
+      const customBom = bom.filter(
+        (b) =>
+          customRecipeNames.has(b.recipe) ||
+          !initialBomKeys.has(`${b.recipe}|||${b.ingredient.toLowerCase()}`)
+      );
 
       pushHouseholdState({
         updatedAt: new Date().toISOString(),
@@ -709,6 +725,31 @@ export default function App() {
         r.name === recipeName
           ? { ...r, baseServings: Math.max(1, Math.min(12, (r.baseServings || 4) + delta)) }
           : r
+      )
+    );
+  };
+  const handleAddBomItem = (e) => {
+    e.preventDefault();
+    if (!editBomRecipeName || !newIngForm.ingredient.trim()) return;
+    const entry = {
+      recipe: editBomRecipeName,
+      aisle: newIngForm.aisle,
+      ingredient: newIngForm.ingredient.trim(),
+      qty: parseFloat(newIngForm.qty) || 1,
+      unit: newIngForm.unit.trim() || 'whole',
+    };
+    setBom((prev) => [entry, ...prev]);
+    setNewIngForm((prev) => ({ ...prev, ingredient: '', qty: '1', unit: 'whole' }));
+  };
+
+  const handleRemoveBomItem = (recipeName, ingredientName) => {
+    setBom((prev) =>
+      prev.filter(
+        (b) =>
+          !(
+            b.recipe === recipeName &&
+            b.ingredient.toLowerCase() === ingredientName.toLowerCase()
+          )
       )
     );
   };
@@ -1079,15 +1120,16 @@ export default function App() {
                               : 'Dairy'}
                           </span>
                         )}
-                        <span
-                          className={`px-2 py-0.5 rounded-md ${
-                            bomCount > 0
-                              ? 'bg-stone-100 text-stone-600'
-                              : 'bg-amber-50 text-amber-700'
-                          }`}
-                        >
-                          {bomCount > 0 ? `${bomCount} items` : 'No BOM'}
-                        </span>
+<button
+                       onClick={() => setEditBomRecipeName(slot.recipeName)}
+                       className={`px-2 py-0.5 rounded-md font-semibold underline decoration-dotted underline-offset-2 active:scale-95 transition ${
+                         bomCount > 0
+                           ? 'bg-stone-100 text-stone-700 hover:bg-emerald-50 hover:text-emerald-800'
+                           : 'bg-amber-50 text-amber-800 hover:bg-amber-100'
+                       }`}
+                     >
+                       {bomCount > 0 ? `${bomCount} items (+)` : '+ Add items'}
+                     </button>
                         {perNight < 2 && (
                           <span className="inline-flex items-center gap-0.5 text-amber-700 font-semibold">
                             <AlertTriangle className="w-3 h-3" />
@@ -1687,6 +1729,126 @@ export default function App() {
           </div>
         </div>
       )}
+      {/* =================================================================== */}
+   {/* RECIPE INGREDIENT (BOM) EDITOR DRAWER                               */}
+   {/* =================================================================== */}
+   {editBomRecipeName && (
+     <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-end sm:items-center justify-center">
+       <div className="bg-white w-full max-w-xl rounded-t-3xl sm:rounded-2xl shadow-2xl overflow-hidden max-h-[85vh] flex flex-col">
+         <div className="px-4 py-3 border-b border-stone-200 flex items-center justify-between gap-2">
+           <div className="min-w-0">
+             <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-700">
+               Saved for All Future Plans
+             </div>
+             <h3 className="text-sm font-extrabold text-stone-900 truncate">
+               {editBomRecipeName}
+             </h3>
+           </div>
+           <button
+             onClick={() => setEditBomRecipeName(null)}
+             className="p-1.5 rounded-full bg-stone-100 text-stone-600 shrink-0"
+           >
+             <X className="w-4 h-4" />
+           </button>
+         </div>
+
+         {/* Add New Ingredient Form */}
+         <form
+           onSubmit={handleAddBomItem}
+           className="p-3.5 bg-stone-50 border-b border-stone-200 space-y-2 text-xs"
+         >
+           <div className="grid grid-cols-3 gap-2">
+             <input
+               type="text"
+               placeholder="Item (e.g. Avocado, Parmesan)"
+               value={newIngForm.ingredient}
+               onChange={(e) =>
+                 setNewIngForm({ ...newIngForm, ingredient: e.target.value })
+               }
+               className="col-span-2 px-3 py-2 rounded-xl bg-white border border-stone-300 focus:outline-none focus:border-emerald-700"
+               required
+             />
+             <select
+               value={newIngForm.aisle}
+               onChange={(e) =>
+                 setNewIngForm({ ...newIngForm, aisle: e.target.value })
+               }
+               className="px-2 py-2 rounded-xl bg-white border border-stone-300 text-[11px] focus:outline-none focus:border-emerald-700"
+             >
+               {AISLE_ORDER.map((a) => (
+                 <option key={a} value={a}>
+                   {a}
+                 </option>
+               ))}
+             </select>
+           </div>
+           <div className="flex items-center gap-2">
+             <input
+               type="number"
+               step="0.25"
+               min="0.25"
+               placeholder="Qty"
+               value={newIngForm.qty}
+               onChange={(e) =>
+                 setNewIngForm({ ...newIngForm, qty: e.target.value })
+               }
+               className="w-20 px-3 py-2 rounded-xl bg-white border border-stone-300 text-xs"
+             />
+             <input
+               type="text"
+               placeholder="Unit (g, whole, tbsp)"
+               value={newIngForm.unit}
+               onChange={(e) =>
+                 setNewIngForm({ ...newIngForm, unit: e.target.value })
+               }
+               className="flex-1 px-3 py-2 rounded-xl bg-white border border-stone-300 text-xs"
+             />
+             <button
+               type="submit"
+               className="px-4 py-2 rounded-xl bg-emerald-800 text-white font-bold active:bg-emerald-950 shrink-0"
+             >
+               + Add
+             </button>
+           </div>
+         </form>
+
+         {/* Current Ingredients List */}
+         <div className="overflow-y-auto divide-y divide-stone-100 flex-1">
+           {bom
+             .filter((b) => b.recipe === editBomRecipeName)
+             .map((b, i) => (
+               <div
+                 key={`${b.ingredient}-${i}`}
+                 className="px-4 py-2.5 flex items-center justify-between gap-2 text-xs"
+               >
+                 <div className="min-w-0">
+                   <div className="font-bold text-stone-900 truncate">
+                     {b.ingredient}
+                   </div>
+                   <div className="text-[11px] text-stone-500">
+                     {b.aisle} • {b.qty} {b.unit}
+                   </div>
+                 </div>
+                 <button
+                   onClick={() =>
+                     handleRemoveBomItem(editBomRecipeName, b.ingredient)
+                   }
+                   className="p-1.5 rounded-lg text-stone-400 hover:text-rose-600 hover:bg-rose-50 shrink-0"
+                   aria-label={`Remove ${b.ingredient}`}
+                 >
+                   <Trash2 className="w-3.5 h-3.5" />
+                 </button>
+               </div>
+             ))}
+           {bom.filter((b) => b.recipe === editBomRecipeName).length === 0 && (
+             <div className="p-6 text-center text-xs text-stone-400">
+               No ingredients saved for this recipe yet. Add your first item above.
+             </div>
+           )}
+         </div>
+       </div>
+     </div>
+   )}
 
       {/* =================================================================== */}
       {/* BRING! SETUP & 1-TAP MAGIC LINK MODAL                               */}
