@@ -27,7 +27,7 @@ import {
   CloudOff,
 } from 'lucide-react';
 import { INITIAL_RECIPES, INITIAL_BOM } from './seedData';
-
+import cutMeta from './cutMeta.json';
 const AISLE_ORDER = [
   'Produce',
   'Bakery',
@@ -209,6 +209,11 @@ export default function App() {
 
   // GitHub & Bring settings modal
   const [showSettings, setShowSettings] = useState(false);
+  const [showBudgetModal, setShowBudgetModal] = useState(false);
+  const [useSimpleBreakfast, setUseSimpleBreakfast] = useState(false);
+  const [addChickenAddon, setAddChickenAddon] = useState(true);
+  const [liftTarget, setLiftTarget] = useState(2500);
+  const [restTarget, setRestTarget] = useState(1950);
   const [ghConfig, setGhConfig] = useState(() => {
     const saved = localStorage.getItem('pf_gh_config');
     return saved
@@ -1212,6 +1217,14 @@ export default function App() {
                 Add Another Cook Slot
               </button>
             )}
+
+            <button
+              onClick={() => setShowBudgetModal(true)}
+              className="w-full py-3 rounded-2xl bg-emerald-800 active:bg-emerald-950 text-white text-xs font-extrabold flex items-center justify-center gap-1.5 shadow-xs transition active:scale-95"
+            >
+              <Check className="w-4 h-4" />
+              Confirm Week & View Calorie Budget
+            </button>
           </div>
         )}
 
@@ -1945,7 +1958,179 @@ export default function App() {
             </div>
           </div>
         </div>
-      )}
+      )}{/* =================================================================== */}
+      {/* WEEKLY DISCRETIONARY CALORIE BUDGET DRAWER                          */}
+      {/* =================================================================== */}
+      {showBudgetModal && (() => {
+        const baseKcal = useSimpleBreakfast ? 1060 : 1227;
+        const baseProt = useSimpleBreakfast ? 86.7 : 94.6;
+        const fixedKcal = baseKcal + (addChickenAddon ? 115 : 0);
+        const fixedProt = baseProt + (addChickenAddon ? 22.5 : 0);
+        const plannedNames = slots.map((s) => s.recipeName).filter(Boolean);
+
+        return (
+          <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-end sm:items-center justify-center">
+            <div className="bg-white w-full max-w-xl rounded-t-3xl sm:rounded-2xl shadow-2xl overflow-hidden max-h-[88vh] flex flex-col">
+              <div className="px-4 py-3 border-b border-stone-200 flex items-center justify-between">
+                <div>
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-700">
+                    Periodized Targets
+                  </div>
+                  <h3 className="text-sm font-extrabold text-stone-900">
+                    Weekly Calorie Budget
+                  </h3>
+                </div>
+                <button
+                  onClick={() => setShowBudgetModal(false)}
+                  className="p-1.5 rounded-full bg-stone-100 text-stone-600"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              <div className="p-4 overflow-y-auto space-y-3 text-xs">
+                {/* Toggles & Targets */}
+                <div className="p-3 rounded-2xl bg-stone-50 border border-stone-200 space-y-2.5">
+                  <label className="flex items-center gap-2 font-semibold text-stone-800 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={useSimpleBreakfast}
+                      onChange={(e) => setUseSimpleBreakfast(e.target.checked)}
+                      className="rounded text-emerald-700"
+                    />
+                    <span>Simplified breakfast (Weet-Bix + milk only, -167 kcal)</span>
+                  </label>
+                  <label className="flex items-center gap-2 font-semibold text-stone-800 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={addChickenAddon}
+                      onChange={(e) => setAddChickenAddon(e.target.checked)}
+                      className="rounded text-emerald-700"
+                    />
+                    <span>+100g raw poached chicken at dinner (+115 kcal / +22.5g P)</span>
+                  </label>
+
+                  <div className="grid grid-cols-2 gap-2 pt-1">
+                    <div>
+                      <label className="block text-[10px] font-bold uppercase text-stone-500 mb-1">
+                        Lift Day Target (kcal)
+                      </label>
+                      <input
+                        type="number"
+                        value={liftTarget}
+                        onChange={(e) => setLiftTarget(Number(e.target.value) || 0)}
+                        className="w-full px-2.5 py-1.5 rounded-xl bg-white border border-stone-300 font-bold text-stone-900"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[10px] font-bold uppercase text-stone-500 mb-1">
+                        Rest Day Target (kcal)
+                      </label>
+                      <input
+                        type="number"
+                        value={restTarget}
+                        onChange={(e) => setRestTarget(Number(e.target.value) || 0)}
+                        className="w-full px-2.5 py-1.5 rounded-xl bg-white border border-stone-300 font-bold text-stone-900"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between px-1 text-[11px] text-stone-500">
+                  <span>Fixed baseline (excl. family dinner)</span>
+                  <span className="font-bold text-stone-900">
+                    {fixedKcal} kcal • {fixedProt.toFixed(1)}g P
+                  </span>
+                </div>
+
+                {/* Planned Meal Cards */}
+                <div className="space-y-2">
+                  {plannedNames.map((name, idx) => {
+                    const meta = cutMeta[name] || {};
+                    const dKcal = meta.est_kcal_per_serve ?? 0;
+                    const dProt = meta.est_protein_g ?? 0;
+                    const liftRem = liftTarget - fixedKcal - dKcal;
+                    const restRem = restTarget - fixedKcal - dKcal;
+                    const protRem = 140 - fixedProt - dProt;
+
+                    return (
+                      <div
+                        key={`${name}-${idx}`}
+                        className="rounded-2xl border border-stone-200 p-3 bg-white space-y-2"
+                      >
+                        <div className="flex items-start justify-between gap-2">
+                          <div className="font-bold text-stone-900 text-[13px] leading-snug">
+                            {name}
+                          </div>
+                          <span className="px-2 py-0.5 rounded-full bg-stone-100 text-stone-600 text-[10px] font-bold shrink-0">
+                            ~{dKcal} kcal • ~{dProt}g P
+                          </span>
+                        </div>
+
+                        <div className="grid grid-cols-3 gap-1.5 text-center">
+                          <div className="rounded-xl bg-emerald-50 border border-emerald-100 py-1.5 px-1">
+                            <div className="text-[9px] font-bold uppercase text-emerald-700">
+                              Lift Left
+                            </div>
+                            <div className="text-xs font-extrabold text-emerald-950">
+                              {liftRem >= 0 ? `+${liftRem}` : liftRem}
+                            </div>
+                          </div>
+                          <div
+                            className={`rounded-xl border py-1.5 px-1 ${
+                              restRem < 100
+                                ? 'bg-amber-50 border-amber-200'
+                                : 'bg-stone-50 border-stone-200'
+                            }`}
+                          >
+                            <div
+                              className={`text-[9px] font-bold uppercase ${
+                                restRem < 100 ? 'text-amber-700' : 'text-stone-500'
+                              }`}
+                            >
+                              Rest Left
+                            </div>
+                            <div
+                              className={`text-xs font-extrabold ${
+                                restRem < 100 ? 'text-amber-900' : 'text-stone-900'
+                              }`}
+                            >
+                              {restRem >= 0 ? `+${restRem}` : restRem}
+                            </div>
+                          </div>
+                          <div className="rounded-xl bg-sky-50 border border-sky-100 py-1.5 px-1">
+                            <div className="text-[9px] font-bold uppercase text-sky-700">
+                              P to 140g
+                            </div>
+                            <div className="text-xs font-extrabold text-sky-950">
+                              {protRem > 0 ? `+${protRem.toFixed(1)}g` : 'Hit'}
+                            </div>
+                          </div>
+                        </div>
+
+                        {meta.cut_swap && (
+                          <div className="text-[11px] text-sky-800 bg-sky-50/60 rounded-lg px-2.5 py-1.5">
+                            <strong>Cut swap:</strong> {meta.cut_swap}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="p-3.5 border-t border-stone-200 bg-stone-50">
+                <button
+                  onClick={() => setShowBudgetModal(false)}
+                  className="w-full py-2.5 rounded-xl bg-stone-900 text-white font-bold text-xs"
+                >
+                  Done
+                </button>
+              </div>
+            </div>
+          </div>
+        );
+      })()}
 
       {/* =================================================================== */}
       {/* 4-TAB MOBILE BOTTOM NAVIGATION BAR                                  */}

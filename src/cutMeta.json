@@ -1,0 +1,1045 @@
+{
+  "Bánh Mì with Peanut Butter": {
+    "category": "main",
+    "est_kcal_per_serve": 880,
+    "est_protein_g": 37,
+    "best_day": "lift",
+    "cut_swap": "Serve yours over ~100g less rice/pasta/bread and bulk with extra greens."
+  },
+  "Family BBQ (Sausages & Grilled Veg)": {
+    "category": "main",
+    "est_kcal_per_serve": 630,
+    "est_protein_g": 34,
+    "best_day": "lift",
+    "cut_swap": "Serve yours over ~100g less rice/pasta/bread and bulk with extra greens."
+  },
+  "Fettuccine with Spiced Cherry Tomato Sauce": {
+    "category": "side_or_sauce",
+    "est_kcal_per_serve": 550,
+    "est_protein_g": 17,
+    "best_day": "n/a",
+    "cut_swap": "Treat as a side, sauce, or occasional extra rather than a main meal anchor."
+  },
+  "Okonomiyaki with Avocado": {
+    "category": "main",
+    "est_kcal_per_serve": 360,
+    "est_protein_g": 15,
+    "best_day": "rest",
+    "cut_swap": "Add ~150g firm tofu, edamame, or 2 eggs on the side (+15–20g protein)."
+  },
+  "Pumpkin & White Bean Soup": {
+    "category": "main",
+    "est_kcal_per_serve": 550,
+    "est_protein_g": 28,
+    "best_day": "lift",
+    "cut_swap": "Serve yours over ~100g less rice/pasta/bread and bulk with extra greens."
+  },
+  "Vegetarian Bean And Rice Burrito Recipe": {
+    "category": "main",
+    "est_kcal_per_serve": 740,
+    "est_protein_g": 18,
+    "best_day": "lift",
+    "cut_swap": "Serve yours over ~100g less rice/pasta/bread and bulk with extra greens; add ~150g firm tofu, edamame, or 2 eggs on the side (+15–20g protein)."
+  },
+  "Swiss Mushroom Burger": {
+    "category": "main",
+    "est_kcal_per_serve": 550,
+    "est_protein_g": 17,
+    "best_day": "lift",
+    "cut_swap": "Serve yours over ~100g less rice/pasta/bread and bulk with extra greens; add ~150g firm tofu, edamame, or 2 eggs on the side (+15–20g protein)."
+  },
+  "Easy Vegetarian Tacos": {
+    "category": "main",
+    "est_kcal_per_serve": 360,
+    "est_protein_g": 11,
+    "best_day": "rest",
+    "cut_swap": "Add ~150g firm tofu, edamame, or 2 eggs on the side (+15–20g protein)."
+  },
+  "One Pot Pumpkin Pasta": {
+    "category": "main",
+    "est_kcal_per_serve": 850,
+    "est_protein_g": 44,
+    "best_day": "lift",
+    "cut_swap": "Serve yours over ~100g less rice/pasta/bread and bulk with extra greens."
+  },
+  "Gnocchi Traybake With Lemony Ricotta": {
+    "category": "main",
+    "est_kcal_per_serve": 630,
+    "est_protein_g": 22,
+    "best_day": "lift",
+    "cut_swap": "Serve yours over ~100g less rice/pasta/bread and bulk with extra greens."
+  },
+  "Speedy Miso Rice Bowl": {
+    "category": "main",
+    "est_kcal_per_serve": 570,
+    "est_protein_g": 22,
+    "best_day": "lift",
+    "cut_swap": "Serve yours over ~100g less rice/pasta/bread and bulk with extra greens."
+  },
+  "Lemon Pasta": {
+    "category": "main",
+    "est_kcal_per_serve": 600,
+    "est_protein_g": 19,
+    "best_day": "lift",
+    "cut_swap": "Serve yours over ~100g less rice/pasta/bread and bulk with extra greens; add ~150g firm tofu, edamame, or 2 eggs on the side (+15–20g protein)."
+  },
+  "Pasta Alla Norma Eggplant Pasta": {
+    "category": "main",
+    "est_kcal_per_serve": 600,
+    "est_protein_g": 19,
+    "best_day": "lift",
+    "cut_swap": "Serve yours over ~100g less rice/pasta/bread and bulk with extra greens; add ~150g firm tofu, edamame, or 2 eggs on the side (+15–20g protein)."
+  },
+  "Peanut Tofu Buddha Bowl": {
+    "category": "main",
+    "est_kcal_per_serve": 740,
+    "est_protein_g": 25,
+    "best_day": "lift",
+    "cut_swap": "Serve yours over ~100g less rice/pasta/bread and bulk with extra greens."
+  },
+  "Italian Eggplant Parmesan Recipe": {
+    "category": "main",
+    "est_kcal_per_serve": 360,
+    "est_protein_g": 11,
+    "best_day": "rest",
+    "cut_swap": "Add ~150g firm tofu, edamame, or 2 eggs on the side (+15–20g protein)."
+  },
+  "Vegetarian Chili Recipe": {
+    "category": "main",
+    "est_kcal_per_serve": 860,
+    "est_protein_g": 23,
+    "best_day": "lift",
+    "cut_swap": "Serve yours over ~100g less rice/pasta/bread and bulk with extra greens."
+  },
+  "Healthy Parmesan Garlic Crumbed Fish": {
+    "category": "main",
+    "est_kcal_per_serve": 550,
+    "est_protein_g": 33,
+    "best_day": "lift",
+    "cut_swap": "Solid as-is—top up with your evening protein smoothie if short on protein."
+  },
+  "Hoisin Glazed Salmon With Broccoli And Sesame Rice Recipe": {
+    "category": "main",
+    "est_kcal_per_serve": 620,
+    "est_protein_g": 29,
+    "best_day": "lift",
+    "cut_swap": "Serve yours over ~100g less rice/pasta/bread and bulk with extra greens."
+  },
+  "Sundried Tomato Pasta": {
+    "category": "main",
+    "est_kcal_per_serve": 770,
+    "est_protein_g": 22,
+    "best_day": "lift",
+    "cut_swap": "Serve yours over ~100g less rice/pasta/bread and bulk with extra greens."
+  },
+  "Cauliflower Shawarma": {
+    "category": "main",
+    "est_kcal_per_serve": 720,
+    "est_protein_g": 20,
+    "best_day": "lift",
+    "cut_swap": "Serve yours over ~100g less rice/pasta/bread and bulk with extra greens; add ~150g firm tofu, edamame, or 2 eggs on the side (+15–20g protein)."
+  },
+  "Nasu Dengaku Recipe": {
+    "category": "main",
+    "est_kcal_per_serve": 220,
+    "est_protein_g": 3,
+    "best_day": "rest",
+    "cut_swap": "Add ~150g firm tofu, edamame, or 2 eggs on the side (+15–20g protein)."
+  },
+  "Vegetable Stir Fry": {
+    "category": "main",
+    "est_kcal_per_serve": 220,
+    "est_protein_g": 3,
+    "best_day": "rest",
+    "cut_swap": "Add ~150g firm tofu, edamame, or 2 eggs on the side (+15–20g protein)."
+  },
+  "Tofu Tacos": {
+    "category": "main",
+    "est_kcal_per_serve": 360,
+    "est_protein_g": 18,
+    "best_day": "rest",
+    "cut_swap": "Add ~150g firm tofu, edamame, or 2 eggs on the side (+15–20g protein)."
+  },
+  "Middle Eastern Roasted Eggplant Couscous": {
+    "category": "main",
+    "est_kcal_per_serve": 430,
+    "est_protein_g": 7,
+    "best_day": "rest",
+    "cut_swap": "Serve yours over ~100g less rice/pasta/bread and bulk with extra greens; add ~150g firm tofu, edamame, or 2 eggs on the side (+15–20g protein)."
+  },
+  "Garlic White Bean Mash Flash": {
+    "category": "side_or_sauce",
+    "est_kcal_per_serve": 300,
+    "est_protein_g": 9,
+    "best_day": "n/a",
+    "cut_swap": "Treat as a side, sauce, or occasional extra rather than a main meal anchor."
+  },
+  "Bangin Bolognese": {
+    "category": "main",
+    "est_kcal_per_serve": null,
+    "est_protein_g": null,
+    "best_day": "needs_ingredients",
+    "cut_swap": "Add ingredients (URL returned 404/410 or no structured data)."
+  },
+  "Falafel Bowl Recipe": {
+    "category": "main",
+    "est_kcal_per_serve": 480,
+    "est_protein_g": 19,
+    "best_day": "rest",
+    "cut_swap": "Add ~150g firm tofu, edamame, or 2 eggs on the side (+15–20g protein)."
+  },
+  "Sesame Peanut Soba Noodle Salad": {
+    "category": "main",
+    "est_kcal_per_serve": 630,
+    "est_protein_g": 14,
+    "best_day": "lift",
+    "cut_swap": "Serve yours over ~100g less rice/pasta/bread and bulk with extra greens; add ~150g firm tofu, edamame, or 2 eggs on the side (+15–20g protein)."
+  },
+  "Sheet Pan Gnocchi": {
+    "category": "main",
+    "est_kcal_per_serve": 740,
+    "est_protein_g": 22,
+    "best_day": "lift",
+    "cut_swap": "Serve yours over ~100g less rice/pasta/bread and bulk with extra greens."
+  },
+  "Lemon Garlic Salmon Tray Bake Easy Healthy": {
+    "category": "main",
+    "est_kcal_per_serve": 880,
+    "est_protein_g": 42,
+    "best_day": "lift",
+    "cut_swap": "Serve yours over ~100g less rice/pasta/bread and bulk with extra greens."
+  },
+  "Prawn Tacos Lime Avocado Salsa": {
+    "category": "side_or_sauce",
+    "est_kcal_per_serve": 360,
+    "est_protein_g": 23,
+    "best_day": "n/a",
+    "cut_swap": "Treat as a side, sauce, or occasional extra rather than a main meal anchor."
+  },
+  "Salmon Patties": {
+    "category": "main",
+    "est_kcal_per_serve": 690,
+    "est_protein_g": 45,
+    "best_day": "lift",
+    "cut_swap": "Solid as-is—top up with your evening protein smoothie if short on protein."
+  },
+  "Middle Eastern Rice Mejadra": {
+    "category": "main",
+    "est_kcal_per_serve": 430,
+    "est_protein_g": 7,
+    "best_day": "rest",
+    "cut_swap": "Serve yours over ~100g less rice/pasta/bread and bulk with extra greens; add ~150g firm tofu, edamame, or 2 eggs on the side (+15–20g protein)."
+  },
+  "Air Fryer Miso Eggplant": {
+    "category": "main",
+    "est_kcal_per_serve": 220,
+    "est_protein_g": 3,
+    "best_day": "rest",
+    "cut_swap": "Add ~150g firm tofu, edamame, or 2 eggs on the side (+15–20g protein)."
+  },
+  "Vegetarian Shepherds Pie": {
+    "category": "main",
+    "est_kcal_per_serve": 390,
+    "est_protein_g": 6,
+    "best_day": "rest",
+    "cut_swap": "Add ~150g firm tofu, edamame, or 2 eggs on the side (+15–20g protein)."
+  },
+  "Lime And Miso Glazed Salmon": {
+    "category": "main",
+    "est_kcal_per_serve": 300,
+    "est_protein_g": 25,
+    "best_day": "rest",
+    "cut_swap": "Solid as-is—top up with your evening protein smoothie if short on protein."
+  },
+  "Zucchini Corn Fritters": {
+    "category": "main",
+    "est_kcal_per_serve": 500,
+    "est_protein_g": 23,
+    "best_day": "rest",
+    "cut_swap": "Solid as-is—top up with your evening protein smoothie if short on protein."
+  },
+  "Vegetable Pasta": {
+    "category": "main",
+    "est_kcal_per_serve": 790,
+    "est_protein_g": 41,
+    "best_day": "lift",
+    "cut_swap": "Serve yours over ~100g less rice/pasta/bread and bulk with extra greens."
+  },
+  "Quick Vegetarian Mexican Bowl Recipe": {
+    "category": "main",
+    "est_kcal_per_serve": 1120,
+    "est_protein_g": 41,
+    "best_day": "lift",
+    "cut_swap": "Serve yours over ~100g less rice/pasta/bread and bulk with extra greens."
+  },
+  "Crispy Frozen Pea Fritters": {
+    "category": "main",
+    "est_kcal_per_serve": 500,
+    "est_protein_g": 23,
+    "best_day": "rest",
+    "cut_swap": "Solid as-is—top up with your evening protein smoothie if short on protein."
+  },
+  "Vegan Meatballs": {
+    "category": "main",
+    "est_kcal_per_serve": null,
+    "est_protein_g": null,
+    "best_day": "needs_ingredients",
+    "cut_swap": "Add ingredients (URL returned 404/410 or no structured data)."
+  },
+  "Tofu Stir Fry": {
+    "category": "main",
+    "est_kcal_per_serve": 810,
+    "est_protein_g": 30,
+    "best_day": "lift",
+    "cut_swap": "Serve yours over ~100g less rice/pasta/bread and bulk with extra greens."
+  },
+  "White Bean Sun Dried Tomato Gnocchi": {
+    "category": "main",
+    "est_kcal_per_serve": 840,
+    "est_protein_g": 44,
+    "best_day": "lift",
+    "cut_swap": "Serve yours over ~100g less rice/pasta/bread and bulk with extra greens."
+  },
+  "Baked Pumpkin Risotto": {
+    "category": "main",
+    "est_kcal_per_serve": 760,
+    "est_protein_g": 37,
+    "best_day": "lift",
+    "cut_swap": "Serve yours over ~100g less rice/pasta/bread and bulk with extra greens."
+  },
+  "Moroccan Vegetable Tray Bake": {
+    "category": "main",
+    "est_kcal_per_serve": 360,
+    "est_protein_g": 6,
+    "best_day": "rest",
+    "cut_swap": "Serve yours over ~100g less rice/pasta/bread and bulk with extra greens; add ~150g firm tofu, edamame, or 2 eggs on the side (+15–20g protein)."
+  },
+  "Grilled Veggie Burrito Bowls": {
+    "category": "main",
+    "est_kcal_per_serve": 740,
+    "est_protein_g": 13,
+    "best_day": "lift",
+    "cut_swap": "Serve yours over ~100g less rice/pasta/bread and bulk with extra greens; add ~150g firm tofu, edamame, or 2 eggs on the side (+15–20g protein)."
+  },
+  "Sichuan Pepper Chinese Vegies Cashews": {
+    "category": "main",
+    "est_kcal_per_serve": 220,
+    "est_protein_g": 3,
+    "best_day": "rest",
+    "cut_swap": "Add ~150g firm tofu, edamame, or 2 eggs on the side (+15–20g protein)."
+  },
+  "Miso Tofu Soup": {
+    "category": "main",
+    "est_kcal_per_serve": 960,
+    "est_protein_g": 50,
+    "best_day": "lift",
+    "cut_swap": "Serve yours over ~100g less rice/pasta/bread and bulk with extra greens."
+  },
+  "Giant Veg Rosti": {
+    "category": "main",
+    "est_kcal_per_serve": 500,
+    "est_protein_g": 23,
+    "best_day": "rest",
+    "cut_swap": "Solid as-is—top up with your evening protein smoothie if short on protein."
+  },
+  "Baked Ziti Recipe With Roasted Vegetables": {
+    "category": "main",
+    "est_kcal_per_serve": 740,
+    "est_protein_g": 22,
+    "best_day": "lift",
+    "cut_swap": "Serve yours over ~100g less rice/pasta/bread and bulk with extra greens."
+  },
+  "Mediterranean Baked Sweet Potatoes": {
+    "category": "main",
+    "est_kcal_per_serve": 390,
+    "est_protein_g": 6,
+    "best_day": "rest",
+    "cut_swap": "Add ~150g firm tofu, edamame, or 2 eggs on the side (+15–20g protein)."
+  },
+  "Baked White Fish Recipe": {
+    "category": "main",
+    "est_kcal_per_serve": 410,
+    "est_protein_g": 25,
+    "best_day": "rest",
+    "cut_swap": "Solid as-is—top up with your evening protein smoothie if short on protein."
+  },
+  "Speedy Lentil Bolognese": {
+    "category": "main",
+    "est_kcal_per_serve": 460,
+    "est_protein_g": 11,
+    "best_day": "lift",
+    "cut_swap": "Serve yours over ~100g less rice/pasta/bread and bulk with extra greens; add ~150g firm tofu, edamame, or 2 eggs on the side (+15–20g protein)."
+  },
+  "Roasted Chickpea Gyros": {
+    "category": "main",
+    "est_kcal_per_serve": 410,
+    "est_protein_g": 9,
+    "best_day": "rest",
+    "cut_swap": "Serve yours over ~100g less rice/pasta/bread and bulk with extra greens; add ~150g firm tofu, edamame, or 2 eggs on the side (+15–20g protein)."
+  },
+  "Easy Sweet Potato Black Bean Burrito Bowls": {
+    "category": "main",
+    "est_kcal_per_serve": 430,
+    "est_protein_g": 7,
+    "best_day": "rest",
+    "cut_swap": "Serve yours over ~100g less rice/pasta/bread and bulk with extra greens; add ~150g firm tofu, edamame, or 2 eggs on the side (+15–20g protein)."
+  },
+  "Mexican Red Rice": {
+    "category": "side_or_sauce",
+    "est_kcal_per_serve": 570,
+    "est_protein_g": 27,
+    "best_day": "n/a",
+    "cut_swap": "Treat as a side, sauce, or occasional extra rather than a main meal anchor."
+  },
+  "Satay Peanut Stir Fry": {
+    "category": "main",
+    "est_kcal_per_serve": 700,
+    "est_protein_g": 36,
+    "best_day": "lift",
+    "cut_swap": "Solid as-is—top up with your evening protein smoothie if short on protein."
+  },
+  "Baked Salmon Fajita Spread": {
+    "category": "main",
+    "est_kcal_per_serve": 720,
+    "est_protein_g": 31,
+    "best_day": "lift",
+    "cut_swap": "Serve yours over ~100g less rice/pasta/bread and bulk with extra greens."
+  },
+  "Thai Stir Fried Noodles Pad See Ew": {
+    "category": "main",
+    "est_kcal_per_serve": 1170,
+    "est_protein_g": 52,
+    "best_day": "lift",
+    "cut_swap": "Serve yours over ~100g less rice/pasta/bread and bulk with extra greens."
+  },
+  "Leftover Rice Fritters": {
+    "category": "main",
+    "est_kcal_per_serve": 430,
+    "est_protein_g": 7,
+    "best_day": "rest",
+    "cut_swap": "Serve yours over ~100g less rice/pasta/bread and bulk with extra greens; add ~150g firm tofu, edamame, or 2 eggs on the side (+15–20g protein)."
+  },
+  "1 Pot Vegan Minestrone Gluten Free": {
+    "category": "main",
+    "est_kcal_per_serve": 350,
+    "est_protein_g": 11,
+    "best_day": "rest",
+    "cut_swap": "Serve yours over ~100g less rice/pasta/bread and bulk with extra greens; add ~150g firm tofu, edamame, or 2 eggs on the side (+15–20g protein)."
+  },
+  "Oven Baked Rice And Vegetables": {
+    "category": "main",
+    "est_kcal_per_serve": 760,
+    "est_protein_g": 32,
+    "best_day": "lift",
+    "cut_swap": "Serve yours over ~100g less rice/pasta/bread and bulk with extra greens."
+  },
+  "Creamy Vegan Mushroom Risotto": {
+    "category": "main",
+    "est_kcal_per_serve": 570,
+    "est_protein_g": 15,
+    "best_day": "lift",
+    "cut_swap": "Serve yours over ~100g less rice/pasta/bread and bulk with extra greens; add ~150g firm tofu, edamame, or 2 eggs on the side (+15–20g protein)."
+  },
+  "Easy Vegetarian Laksa": {
+    "category": "main",
+    "est_kcal_per_serve": 870,
+    "est_protein_g": 33,
+    "best_day": "lift",
+    "cut_swap": "Serve yours over ~100g less rice/pasta/bread and bulk with extra greens."
+  },
+  "Vegan Tortilla Soup": {
+    "category": "main",
+    "est_kcal_per_serve": 860,
+    "est_protein_g": 23,
+    "best_day": "lift",
+    "cut_swap": "Serve yours over ~100g less rice/pasta/bread and bulk with extra greens."
+  },
+  "Dairy Free Alfredo Sauce": {
+    "category": "side_or_sauce",
+    "est_kcal_per_serve": 230,
+    "est_protein_g": 4,
+    "best_day": "n/a",
+    "cut_swap": "Treat as a side, sauce, or occasional extra rather than a main meal anchor."
+  },
+  "Dairy Free Salmon Pasta": {
+    "category": "main",
+    "est_kcal_per_serve": 650,
+    "est_protein_g": 33,
+    "best_day": "lift",
+    "cut_swap": "Serve yours over ~100g less rice/pasta/bread and bulk with extra greens."
+  },
+  "Easy Vegan Butter Chicken": {
+    "category": "main",
+    "est_kcal_per_serve": 390,
+    "est_protein_g": 6,
+    "best_day": "rest",
+    "cut_swap": "Add ~150g firm tofu, edamame, or 2 eggs on the side (+15–20g protein)."
+  },
+  "Chinese Eggplant With Garlic Sauce": {
+    "category": "side_or_sauce",
+    "est_kcal_per_serve": 340,
+    "est_protein_g": 4,
+    "best_day": "n/a",
+    "cut_swap": "Treat as a side, sauce, or occasional extra rather than a main meal anchor."
+  },
+  "Vegetarian Lettuce Wraps": {
+    "category": "main",
+    "est_kcal_per_serve": 360,
+    "est_protein_g": 18,
+    "best_day": "rest",
+    "cut_swap": "Add ~150g firm tofu, edamame, or 2 eggs on the side (+15–20g protein)."
+  },
+  "Chorizo Chickpea Stew": {
+    "category": "main",
+    "est_kcal_per_serve": 410,
+    "est_protein_g": 25,
+    "best_day": "rest",
+    "cut_swap": "Solid as-is—top up with your evening protein smoothie if short on protein."
+  },
+  "Prawn And Chorizo Spanish Style Rice": {
+    "category": "main",
+    "est_kcal_per_serve": null,
+    "est_protein_g": null,
+    "best_day": "needs_ingredients",
+    "cut_swap": "Add ingredients (URL returned 404/410 or no structured data)."
+  },
+  "Sweet Miso Glazed Eggplant Poke Bowl": {
+    "category": "main",
+    "est_kcal_per_serve": null,
+    "est_protein_g": null,
+    "best_day": "needs_ingredients",
+    "cut_swap": "Add ingredients (URL returned 404/410 or no structured data)."
+  },
+  "Asian Mushroom Ramen Noodle Recipe": {
+    "category": "main",
+    "est_kcal_per_serve": 460,
+    "est_protein_g": 11,
+    "best_day": "lift",
+    "cut_swap": "Serve yours over ~100g less rice/pasta/bread and bulk with extra greens; add ~150g firm tofu, edamame, or 2 eggs on the side (+15–20g protein)."
+  },
+  "Smoked Salmon Spaghetti": {
+    "category": "main",
+    "est_kcal_per_serve": 650,
+    "est_protein_g": 33,
+    "best_day": "lift",
+    "cut_swap": "Serve yours over ~100g less rice/pasta/bread and bulk with extra greens."
+  },
+  "Grilled Portobello Mushroom Burger": {
+    "category": "main",
+    "est_kcal_per_serve": 720,
+    "est_protein_g": 20,
+    "best_day": "lift",
+    "cut_swap": "Serve yours over ~100g less rice/pasta/bread and bulk with extra greens; add ~150g firm tofu, edamame, or 2 eggs on the side (+15–20g protein)."
+  },
+  "Easy Spinach Ricotta Cannelloni": {
+    "category": "main",
+    "est_kcal_per_serve": 490,
+    "est_protein_g": 19,
+    "best_day": "lift",
+    "cut_swap": "Serve yours over ~100g less rice/pasta/bread and bulk with extra greens; add ~150g firm tofu, edamame, or 2 eggs on the side (+15–20g protein)."
+  },
+  "Gnocchi Roasted Pumpkin Sauce Pinenuts Sage": {
+    "category": "side_or_sauce",
+    "est_kcal_per_serve": 690,
+    "est_protein_g": 20,
+    "best_day": "n/a",
+    "cut_swap": "Treat as a side, sauce, or occasional extra rather than a main meal anchor."
+  },
+  "Better Broccoli Casserole Recipe": {
+    "category": "main",
+    "est_kcal_per_serve": 930,
+    "est_protein_g": 24,
+    "best_day": "lift",
+    "cut_swap": "Serve yours over ~100g less rice/pasta/bread and bulk with extra greens."
+  },
+  "Classic Minestrone Soup Recipe": {
+    "category": "main",
+    "est_kcal_per_serve": 720,
+    "est_protein_g": 27,
+    "best_day": "lift",
+    "cut_swap": "Serve yours over ~100g less rice/pasta/bread and bulk with extra greens."
+  },
+  "Vegan Burrito Bowl Recipe": {
+    "category": "main",
+    "est_kcal_per_serve": 430,
+    "est_protein_g": 7,
+    "best_day": "rest",
+    "cut_swap": "Serve yours over ~100g less rice/pasta/bread and bulk with extra greens; add ~150g firm tofu, edamame, or 2 eggs on the side (+15–20g protein)."
+  },
+  "Cheesy Broccoli Pasta Bake": {
+    "category": "main",
+    "est_kcal_per_serve": 600,
+    "est_protein_g": 19,
+    "best_day": "lift",
+    "cut_swap": "Serve yours over ~100g less rice/pasta/bread and bulk with extra greens; add ~150g firm tofu, edamame, or 2 eggs on the side (+15–20g protein)."
+  },
+  "Honey Garlic Salmon 5 Ingredients 15 Minutes": {
+    "category": "main",
+    "est_kcal_per_serve": 410,
+    "est_protein_g": 25,
+    "best_day": "rest",
+    "cut_swap": "Solid as-is—top up with your evening protein smoothie if short on protein."
+  },
+  "Italian White Bean Soup": {
+    "category": "main",
+    "est_kcal_per_serve": 920,
+    "est_protein_g": 49,
+    "best_day": "lift",
+    "cut_swap": "Serve yours over ~100g less rice/pasta/bread and bulk with extra greens."
+  },
+  "Dumpling Soup": {
+    "category": "main",
+    "est_kcal_per_serve": 430,
+    "est_protein_g": 7,
+    "best_day": "rest",
+    "cut_swap": "Serve yours over ~100g less rice/pasta/bread and bulk with extra greens; add ~150g firm tofu, edamame, or 2 eggs on the side (+15–20g protein)."
+  },
+  "Easy Vegan Meatballs": {
+    "category": "main",
+    "est_kcal_per_serve": 620,
+    "est_protein_g": 13,
+    "best_day": "lift",
+    "cut_swap": "Serve yours over ~100g less rice/pasta/bread and bulk with extra greens; add ~150g firm tofu, edamame, or 2 eggs on the side (+15–20g protein)."
+  },
+  "Quick Vegan Pho": {
+    "category": "main",
+    "est_kcal_per_serve": 1160,
+    "est_protein_g": 63,
+    "best_day": "lift",
+    "cut_swap": "Serve yours over ~100g less rice/pasta/bread and bulk with extra greens."
+  },
+  "Spicy Baked Tofu Burrito Bowl": {
+    "category": "main",
+    "est_kcal_per_serve": 740,
+    "est_protein_g": 25,
+    "best_day": "lift",
+    "cut_swap": "Serve yours over ~100g less rice/pasta/bread and bulk with extra greens."
+  },
+  "Mushroom Rice": {
+    "category": "side_or_sauce",
+    "est_kcal_per_serve": 570,
+    "est_protein_g": 27,
+    "best_day": "n/a",
+    "cut_swap": "Treat as a side, sauce, or occasional extra rather than a main meal anchor."
+  },
+  "Special Pork Fennel Sausage Rolls": {
+    "category": "main",
+    "est_kcal_per_serve": 740,
+    "est_protein_g": 43,
+    "best_day": "lift",
+    "cut_swap": "Serve yours over ~100g less rice/pasta/bread and bulk with extra greens."
+  },
+  "Creamy Dreamy Cauliflower Soup": {
+    "category": "main",
+    "est_kcal_per_serve": 580,
+    "est_protein_g": 28,
+    "best_day": "lift",
+    "cut_swap": "Solid as-is—top up with your evening protein smoothie if short on protein."
+  },
+  "Best Lentil Soup Recipe": {
+    "category": "main",
+    "est_kcal_per_serve": 220,
+    "est_protein_g": 3,
+    "best_day": "rest",
+    "cut_swap": "Add ~150g firm tofu, edamame, or 2 eggs on the side (+15–20g protein)."
+  },
+  "Crispy Soy Garlic Tofu": {
+    "category": "main",
+    "est_kcal_per_serve": 570,
+    "est_protein_g": 22,
+    "best_day": "lift",
+    "cut_swap": "Serve yours over ~100g less rice/pasta/bread and bulk with extra greens."
+  },
+  "Carrot Soup": {
+    "category": "main",
+    "est_kcal_per_serve": 770,
+    "est_protein_g": 34,
+    "best_day": "lift",
+    "cut_swap": "Serve yours over ~100g less rice/pasta/bread and bulk with extra greens."
+  },
+  "Red Lentil Dal": {
+    "category": "main",
+    "est_kcal_per_serve": 790,
+    "est_protein_g": 16,
+    "best_day": "lift",
+    "cut_swap": "Serve yours over ~100g less rice/pasta/bread and bulk with extra greens; add ~150g firm tofu, edamame, or 2 eggs on the side (+15–20g protein)."
+  },
+  "Gado Gado Indonesian Salad With Peanut Sauce": {
+    "category": "side_or_sauce",
+    "est_kcal_per_serve": 760,
+    "est_protein_g": 34,
+    "best_day": "n/a",
+    "cut_swap": "Treat as a side, sauce, or occasional extra rather than a main meal anchor."
+  },
+  "Mexican Fried Rice": {
+    "category": "main",
+    "est_kcal_per_serve": 620,
+    "est_protein_g": 29,
+    "best_day": "lift",
+    "cut_swap": "Serve yours over ~100g less rice/pasta/bread and bulk with extra greens."
+  },
+  "Teriyaki Salmon Noodles": {
+    "category": "main",
+    "est_kcal_per_serve": 540,
+    "est_protein_g": 33,
+    "best_day": "lift",
+    "cut_swap": "Serve yours over ~100g less rice/pasta/bread and bulk with extra greens."
+  },
+  "Weeknight Tofu Satay Stir Fry": {
+    "category": "main",
+    "est_kcal_per_serve": 740,
+    "est_protein_g": 25,
+    "best_day": "lift",
+    "cut_swap": "Serve yours over ~100g less rice/pasta/bread and bulk with extra greens."
+  },
+  "Smoky Vegetarian Spanish Rice": {
+    "category": "main",
+    "est_kcal_per_serve": 570,
+    "est_protein_g": 10,
+    "best_day": "lift",
+    "cut_swap": "Serve yours over ~100g less rice/pasta/bread and bulk with extra greens; add ~150g firm tofu, edamame, or 2 eggs on the side (+15–20g protein)."
+  },
+  "Teriyaki Tofu Warm Udon Seaweed Salad": {
+    "category": "main",
+    "est_kcal_per_serve": 810,
+    "est_protein_g": 30,
+    "best_day": "lift",
+    "cut_swap": "Serve yours over ~100g less rice/pasta/bread and bulk with extra greens."
+  },
+  "Chickpea Curry Chhole": {
+    "category": "main",
+    "est_kcal_per_serve": 220,
+    "est_protein_g": 3,
+    "best_day": "rest",
+    "cut_swap": "Add ~150g firm tofu, edamame, or 2 eggs on the side (+15–20g protein)."
+  },
+  "Mozzarella Basil Zucchini Frittata": {
+    "category": "main",
+    "est_kcal_per_serve": 500,
+    "est_protein_g": 23,
+    "best_day": "rest",
+    "cut_swap": "Solid as-is—top up with your evening protein smoothie if short on protein."
+  },
+  "Mushroom Tofu Stir Fry": {
+    "category": "main",
+    "est_kcal_per_serve": 530,
+    "est_protein_g": 21,
+    "best_day": "lift",
+    "cut_swap": "Add ~150g firm tofu, edamame, or 2 eggs on the side (+15–20g protein)."
+  },
+  "Coconut Squash Dhansak": {
+    "category": "main",
+    "est_kcal_per_serve": 580,
+    "est_protein_g": 12,
+    "best_day": "lift",
+    "cut_swap": "Serve yours over ~100g less rice/pasta/bread and bulk with extra greens; add ~150g firm tofu, edamame, or 2 eggs on the side (+15–20g protein)."
+  },
+  "Microwave Sweet Potato Black Bean Chilli": {
+    "category": "main",
+    "est_kcal_per_serve": 530,
+    "est_protein_g": 9,
+    "best_day": "lift",
+    "cut_swap": "Serve yours over ~100g less rice/pasta/bread and bulk with extra greens; add ~150g firm tofu, edamame, or 2 eggs on the side (+15–20g protein)."
+  },
+  "Sweet Spicy Broccoli Noodles": {
+    "category": "main",
+    "est_kcal_per_serve": 560,
+    "est_protein_g": 15,
+    "best_day": "lift",
+    "cut_swap": "Serve yours over ~100g less rice/pasta/bread and bulk with extra greens; add ~150g firm tofu, edamame, or 2 eggs on the side (+15–20g protein)."
+  },
+  "Vegetarian Enchiladas Recipe": {
+    "category": "main",
+    "est_kcal_per_serve": 360,
+    "est_protein_g": 11,
+    "best_day": "rest",
+    "cut_swap": "Add ~150g firm tofu, edamame, or 2 eggs on the side (+15–20g protein)."
+  },
+  "Shakshuka Baked Eggs": {
+    "category": "main",
+    "est_kcal_per_serve": 740,
+    "est_protein_g": 43,
+    "best_day": "lift",
+    "cut_swap": "Serve yours over ~100g less rice/pasta/bread and bulk with extra greens."
+  },
+  "Cheesy Zucchini Fritters Pumpkin Buttermilk Mash": {
+    "category": "main",
+    "est_kcal_per_serve": 500,
+    "est_protein_g": 23,
+    "best_day": "rest",
+    "cut_swap": "Solid as-is—top up with your evening protein smoothie if short on protein."
+  },
+  "Maggi 2 Minute Noodles": {
+    "category": "main",
+    "est_kcal_per_serve": null,
+    "est_protein_g": null,
+    "best_day": "needs_ingredients",
+    "cut_swap": "Add ingredients (URL returned 404/410 or no structured data)."
+  },
+  "Chermoula Aubergine Bulgar Recipe Ottolenghi": {
+    "category": "main",
+    "est_kcal_per_serve": null,
+    "est_protein_g": null,
+    "best_day": "needs_ingredients",
+    "cut_swap": "Add ingredients (URL returned 404/410 or no structured data)."
+  },
+  "Roasted Pumpkin Rocket Feta Frittata": {
+    "category": "main",
+    "est_kcal_per_serve": 560,
+    "est_protein_g": 26,
+    "best_day": "lift",
+    "cut_swap": "Solid as-is—top up with your evening protein smoothie if short on protein."
+  },
+  "Cheesy Roasted Winter Veg Gnocchi": {
+    "category": "main",
+    "est_kcal_per_serve": 910,
+    "est_protein_g": 25,
+    "best_day": "lift",
+    "cut_swap": "Serve yours over ~100g less rice/pasta/bread and bulk with extra greens."
+  },
+  "Sticky Peanut Aubergine Flatbreads Vegan Recipe Meera Sodha": {
+    "category": "main",
+    "est_kcal_per_serve": 390,
+    "est_protein_g": 6,
+    "best_day": "rest",
+    "cut_swap": "Add ~150g firm tofu, edamame, or 2 eggs on the side (+15–20g protein)."
+  },
+  "Summer Couscous Salad": {
+    "category": "main",
+    "est_kcal_per_serve": 570,
+    "est_protein_g": 15,
+    "best_day": "lift",
+    "cut_swap": "Serve yours over ~100g less rice/pasta/bread and bulk with extra greens; add ~150g firm tofu, edamame, or 2 eggs on the side (+15–20g protein)."
+  },
+  "Easy Superfood Fried Rice": {
+    "category": "main",
+    "est_kcal_per_serve": 460,
+    "est_protein_g": 19,
+    "best_day": "lift",
+    "cut_swap": "Serve yours over ~100g less rice/pasta/bread and bulk with extra greens; add ~150g firm tofu, edamame, or 2 eggs on the side (+15–20g protein)."
+  },
+  "Healthier Yellow Chicken Curry Recipe": {
+    "category": "main",
+    "est_kcal_per_serve": 1080,
+    "est_protein_g": 47,
+    "best_day": "lift",
+    "cut_swap": "Serve yours over ~100g less rice/pasta/bread and bulk with extra greens."
+  },
+  "Lemon Garlic Pasta With Salmon": {
+    "category": "main",
+    "est_kcal_per_serve": 650,
+    "est_protein_g": 33,
+    "best_day": "lift",
+    "cut_swap": "Serve yours over ~100g less rice/pasta/bread and bulk with extra greens."
+  },
+  "Skillet Beef And Broccoli": {
+    "category": "main",
+    "est_kcal_per_serve": null,
+    "est_protein_g": null,
+    "best_day": "needs_ingredients",
+    "cut_swap": "Add ingredients (URL returned 404/410 or no structured data)."
+  },
+  "Chicken Burrito Bowl": {
+    "category": "main",
+    "est_kcal_per_serve": 620,
+    "est_protein_g": 29,
+    "best_day": "lift",
+    "cut_swap": "Serve yours over ~100g less rice/pasta/bread and bulk with extra greens."
+  },
+  "Lentil Curry Mega Flavour Lentil Recipe": {
+    "category": "main",
+    "est_kcal_per_serve": 600,
+    "est_protein_g": 10,
+    "best_day": "lift",
+    "cut_swap": "Serve yours over ~100g less rice/pasta/bread and bulk with extra greens; add ~150g firm tofu, edamame, or 2 eggs on the side (+15–20g protein)."
+  },
+  "Cauliflower Tzatziki Bowls": {
+    "category": "main",
+    "est_kcal_per_serve": 360,
+    "est_protein_g": 11,
+    "best_day": "rest",
+    "cut_swap": "Add ~150g firm tofu, edamame, or 2 eggs on the side (+15–20g protein)."
+  },
+  "Vegetable Curry": {
+    "category": "main",
+    "est_kcal_per_serve": 650,
+    "est_protein_g": 32,
+    "best_day": "lift",
+    "cut_swap": "Serve yours over ~100g less rice/pasta/bread and bulk with extra greens."
+  },
+  "Roasted Cauliflower And Lentil Tacos": {
+    "category": "main",
+    "est_kcal_per_serve": 220,
+    "est_protein_g": 3,
+    "best_day": "rest",
+    "cut_swap": "Add ~150g firm tofu, edamame, or 2 eggs on the side (+15–20g protein)."
+  },
+  "Vegan Miso Glazed Eggplant Nasu Dengaku": {
+    "category": "main",
+    "est_kcal_per_serve": 220,
+    "est_protein_g": 3,
+    "best_day": "rest",
+    "cut_swap": "Add ~150g firm tofu, edamame, or 2 eggs on the side (+15–20g protein)."
+  },
+  "Great Roasted Carrots": {
+    "category": "side_or_sauce",
+    "est_kcal_per_serve": 170,
+    "est_protein_g": 1,
+    "best_day": "n/a",
+    "cut_swap": "Treat as a side, sauce, or occasional extra rather than a main meal anchor."
+  },
+  "Chunky Oven Chips": {
+    "category": "side_or_sauce",
+    "est_kcal_per_serve": 200,
+    "est_protein_g": 4,
+    "best_day": "n/a",
+    "cut_swap": "Treat as a side, sauce, or occasional extra rather than a main meal anchor."
+  },
+  "Healthy Chocolate Muffins With Veggies": {
+    "category": "main",
+    "est_kcal_per_serve": 500,
+    "est_protein_g": 18,
+    "best_day": "lift",
+    "cut_swap": "Serve yours over ~100g less rice/pasta/bread and bulk with extra greens; add ~150g firm tofu, edamame, or 2 eggs on the side (+15–20g protein)."
+  },
+  "Broccolini Garlic Sesame": {
+    "category": "side_or_sauce",
+    "est_kcal_per_serve": 170,
+    "est_protein_g": 1,
+    "best_day": "n/a",
+    "cut_swap": "Treat as a side, sauce, or occasional extra rather than a main meal anchor."
+  },
+  "Sweet Potato Salmon Cakes Dill Yoghurt": {
+    "category": "main",
+    "est_kcal_per_serve": 550,
+    "est_protein_g": 28,
+    "best_day": "lift",
+    "cut_swap": "Serve yours over ~100g less rice/pasta/bread and bulk with extra greens."
+  },
+  "Dairy Free Waffles": {
+    "category": "main",
+    "est_kcal_per_serve": 250,
+    "est_protein_g": 15,
+    "best_day": "rest",
+    "cut_swap": "Add ~150g firm tofu, edamame, or 2 eggs on the side (+15–20g protein)."
+  },
+  "Savoury Waffles": {
+    "category": "main",
+    "est_kcal_per_serve": 530,
+    "est_protein_g": 26,
+    "best_day": "lift",
+    "cut_swap": "Serve yours over ~100g less rice/pasta/bread and bulk with extra greens."
+  },
+  "Choc Raspberry Weet Bix Slice": {
+    "category": "sweet_treat",
+    "est_kcal_per_serve": 170,
+    "est_protein_g": 1,
+    "best_day": "n/a",
+    "cut_swap": "Treat as a side, sauce, or occasional extra rather than a main meal anchor."
+  },
+  "Fresh Mango Salsa Recipe": {
+    "category": "side_or_sauce",
+    "est_kcal_per_serve": 60,
+    "est_protein_g": 1,
+    "best_day": "n/a",
+    "cut_swap": "Treat as a side, sauce, or occasional extra rather than a main meal anchor."
+  },
+  "Buttercream Icing": {
+    "category": "sweet_treat",
+    "est_kcal_per_serve": 170,
+    "est_protein_g": 1,
+    "best_day": "n/a",
+    "cut_swap": "Treat as a side, sauce, or occasional extra rather than a main meal anchor."
+  },
+  "Christmas Cookies Vanilla Biscuits": {
+    "category": "main",
+    "est_kcal_per_serve": 360,
+    "est_protein_g": 15,
+    "best_day": "rest",
+    "cut_swap": "Add ~150g firm tofu, edamame, or 2 eggs on the side (+15–20g protein)."
+  },
+  "Buttermilk Pancakes": {
+    "category": "main",
+    "est_kcal_per_serve": 360,
+    "est_protein_g": 15,
+    "best_day": "rest",
+    "cut_swap": "Add ~150g firm tofu, edamame, or 2 eggs on the side (+15–20g protein)."
+  },
+  "Pancake Recipe": {
+    "category": "sweet_treat",
+    "est_kcal_per_serve": 310,
+    "est_protein_g": 13,
+    "best_day": "n/a",
+    "cut_swap": "Treat as a side, sauce, or occasional extra rather than a main meal anchor."
+  },
+  "Chocolate Ganache": {
+    "category": "sweet_treat",
+    "est_kcal_per_serve": 230,
+    "est_protein_g": 4,
+    "best_day": "n/a",
+    "cut_swap": "Treat as a side, sauce, or occasional extra rather than a main meal anchor."
+  },
+  "Waffles Recipe": {
+    "category": "main",
+    "est_kcal_per_serve": 360,
+    "est_protein_g": 15,
+    "best_day": "rest",
+    "cut_swap": "Add ~150g firm tofu, edamame, or 2 eggs on the side (+15–20g protein)."
+  },
+  "Gingerbread Men": {
+    "category": "sweet_treat",
+    "est_kcal_per_serve": 310,
+    "est_protein_g": 13,
+    "best_day": "n/a",
+    "cut_swap": "Treat as a side, sauce, or occasional extra rather than a main meal anchor."
+  },
+  "Healthy Blueberry Muffins": {
+    "category": "main",
+    "est_kcal_per_serve": 360,
+    "est_protein_g": 15,
+    "best_day": "rest",
+    "cut_swap": "Add ~150g firm tofu, edamame, or 2 eggs on the side (+15–20g protein)."
+  },
+  "Oven Baked Sweet Potato Fries": {
+    "category": "side_or_sauce",
+    "est_kcal_per_serve": 170,
+    "est_protein_g": 1,
+    "best_day": "n/a",
+    "cut_swap": "Treat as a side, sauce, or occasional extra rather than a main meal anchor."
+  },
+  "Baked Sweet Potato Fries": {
+    "category": "side_or_sauce",
+    "est_kcal_per_serve": 170,
+    "est_protein_g": 1,
+    "best_day": "n/a",
+    "cut_swap": "Treat as a side, sauce, or occasional extra rather than a main meal anchor."
+  },
+  "My Very Best Vanilla Cake": {
+    "category": "sweet_treat",
+    "est_kcal_per_serve": 310,
+    "est_protein_g": 13,
+    "best_day": "n/a",
+    "cut_swap": "Treat as a side, sauce, or occasional extra rather than a main meal anchor."
+  },
+  "Simple Healthy Coleslaw Recipe": {
+    "category": "side_or_sauce",
+    "est_kcal_per_serve": 170,
+    "est_protein_g": 1,
+    "best_day": "n/a",
+    "cut_swap": "Treat as a side, sauce, or occasional extra rather than a main meal anchor."
+  },
+  "French Beans And Mangetout With Hazelnut And Orange Full": {
+    "category": "side_or_sauce",
+    "est_kcal_per_serve": 340,
+    "est_protein_g": 4,
+    "best_day": "n/a",
+    "cut_swap": "Treat as a side, sauce, or occasional extra rather than a main meal anchor."
+  },
+  "Tahini And Halva Brownies": {
+    "category": "main",
+    "est_kcal_per_serve": null,
+    "est_protein_g": null,
+    "best_day": "needs_ingredients",
+    "cut_swap": "Add ingredients (URL returned 404/410 or no structured data)."
+  }
+}
