@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T09:33:29.075Z",
+  "updatedAt": "2026-12-27T09:33:42.602Z",
   "slots": [
     {
       "id": "slot-4",
@@ -36,7 +36,10 @@
     "Dairy, Eggs & Fridge|||swiss cheese slices (side)|||slice": true,
     "Dairy, Eggs & Fridge|||ricotta salata or feta (side)|||g": true,
     "Condiments, Oils & Spices|||mayonnaise|||tbsp": true,
-    "Produce|||tablespoons lemon juice|||whole": true
+    "Produce|||tablespoons lemon juice|||whole": true,
+    "Produce|||- 12 lettuce leaves|||whole": true,
+    "Produce|||fresh dill)|||cup": true,
+    "Produce|||onion|||whole": true
   },
   "customRecipes": [],
   "customBom": [
