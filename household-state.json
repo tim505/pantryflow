@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T09:30:04.298Z",
+  "updatedAt": "2026-12-27T09:30:23.617Z",
   "slots": [
     {
       "id": "slot-4",
@@ -27,7 +27,8 @@
     "Pantry & Tins|||white beans (400g tin)|||tin": true,
     "Dairy, Eggs & Fridge|||swiss cheese slices (side)|||slice": true,
     "Dairy, Eggs & Fridge|||ricotta salata or feta (side)|||g": true,
-    "Condiments, Oils & Spices|||mayonnaise|||tbsp": true
+    "Condiments, Oils & Spices|||mayonnaise|||tbsp": true,
+    "Produce|||tablespoons lemon juice|||whole": true
   },
   "customRecipes": [],
   "customBom": [
