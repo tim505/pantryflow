@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T07:24:43.032Z",
+  "updatedAt": "2026-12-27T09:29:50.803Z",
   "slots": [
     {
       "id": "slot-4",
@@ -7,7 +7,7 @@
       "recipeName": "Swiss Mushroom Burger",
       "batchMult": 2,
       "nights": 2,
-      "locked": true
+      "locked": false
     },
     {
       "id": "slot-1797283985889",
@@ -15,7 +15,7 @@
       "recipeName": "Pasta Alla Norma Eggplant Pasta",
       "batchMult": 2,
       "nights": 2,
-      "locked": true
+      "locked": false
     }
   ],
   "inPantryMap": {
@@ -34,15 +34,15 @@
     {
       "recipe": "Swiss Mushroom Burger",
       "aisle": "Dairy, Eggs & Fridge",
-      "ingredient": "Unsalted Butter",
-      "qty": 30,
-      "unit": "Grams"
+      "ingredient": "Sweet Potato Fries",
+      "qty": 1,
+      "unit": "Packet"
     },
     {
       "recipe": "Swiss Mushroom Burger",
       "aisle": "Produce",
-      "ingredient": "Tomatoes",
-      "qty": 2,
+      "ingredient": "Onion",
+      "qty": 3,
       "unit": "whole"
     },
     {
@@ -54,14 +54,14 @@
     },
     {
       "recipe": "Swiss Mushroom Burger",
-      "aisle": "Produce",
-      "ingredient": "Onion",
-      "qty": 3,
-      "unit": "whole"
+      "aisle": "Dairy, Eggs & Fridge",
+      "ingredient": "Unsalted Butter",
+      "qty": 30,
+      "unit": "Grams"
     },
     {
       "recipe": "Pasta Alla Norma Eggplant Pasta",
-      "aisle": "Produce",
+      "aisle": "Pantry & Tins",
       "ingredient": "Cannellini Beans",
       "qty": 400,
       "unit": "grams"
@@ -69,7 +69,7 @@
     {
       "recipe": "Swiss Mushroom Burger",
       "aisle": "Dairy, Eggs & Fridge",
-      "ingredient": "Sweet Potato Fries",
+      "ingredient": "Sweet Potato Chips",
       "qty": 1,
       "unit": "Packet"
     }
