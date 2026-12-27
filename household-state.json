@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T09:33:24.971Z",
+  "updatedAt": "2026-12-27T09:33:26.541Z",
   "slots": [
     {
       "id": "slot-4",
@@ -15,6 +15,14 @@
       "recipeName": "Middle Eastern Roasted Eggplant Couscous",
       "batchMult": 2.5,
       "nights": 2,
+      "locked": false
+    },
+    {
+      "id": "slot-1798364005036",
+      "label": "Cook 3",
+      "recipeName": "Salmon Patties",
+      "batchMult": 1,
+      "nights": 1,
       "locked": false
     }
   ],
