@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-27T09:33:21.818Z",
+  "updatedAt": "2026-12-27T09:33:24.971Z",
   "slots": [
     {
       "id": "slot-4",
       "label": "Cook 4 (BBQ / Flex)",
       "recipeName": "Swiss Mushroom Burger",
       "batchMult": 1,
-      "nights": 3,
+      "nights": 2,
       "locked": false
     },
     {
@@ -14,7 +14,7 @@
       "label": "Cook 3",
       "recipeName": "Middle Eastern Roasted Eggplant Couscous",
       "batchMult": 2.5,
-      "nights": 3,
+      "nights": 2,
       "locked": false
     }
   ],
