@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T09:30:23.617Z",
+  "updatedAt": "2026-12-27T09:33:17.958Z",
   "slots": [
     {
       "id": "slot-4",
@@ -12,7 +12,7 @@
     {
       "id": "slot-1797283985889",
       "label": "Cook 3",
-      "recipeName": "Lemon Pasta",
+      "recipeName": "Middle Eastern Roasted Eggplant Couscous",
       "batchMult": 2.5,
       "nights": 3,
       "locked": false
