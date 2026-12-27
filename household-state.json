@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T09:33:26.541Z",
+  "updatedAt": "2026-12-27T09:33:29.075Z",
   "slots": [
     {
       "id": "slot-4",
@@ -22,7 +22,7 @@
       "label": "Cook 3",
       "recipeName": "Salmon Patties",
       "batchMult": 1,
-      "nights": 1,
+      "nights": 2,
       "locked": false
     }
   ],
