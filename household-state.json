@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T09:29:50.803Z",
+  "updatedAt": "2026-12-27T09:30:04.298Z",
   "slots": [
     {
       "id": "slot-4",
@@ -12,9 +12,9 @@
     {
       "id": "slot-1797283985889",
       "label": "Cook 3",
-      "recipeName": "Pasta Alla Norma Eggplant Pasta",
-      "batchMult": 2,
-      "nights": 2,
+      "recipeName": "Lemon Pasta",
+      "batchMult": 2.5,
+      "nights": 3,
       "locked": false
     }
   ],
