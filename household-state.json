@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-28T23:08:40.322Z",
+  "updatedAt": "2026-12-28T23:09:43.310Z",
   "slots": [
     {
       "id": "slot-1797283985889",
       "label": "Cook 3",
       "recipeName": "Grilled Eggplant Tahini Satay Kebabs",
-      "batchMult": 2.5,
+      "batchMult": 3,
       "nights": 2,
       "locked": false
     }
@@ -42,88 +42,18 @@
   ],
   "customBom": [
     {
-      "recipe": "Swiss Mushroom Burger",
-      "aisle": "Dairy, Eggs & Fridge",
-      "ingredient": "Sweet Potato Chips",
-      "qty": 1,
-      "unit": "Packet"
-    },
-    {
-      "recipe": "Pasta Alla Norma Eggplant Pasta",
-      "aisle": "Pantry & Tins",
-      "ingredient": "Cannellini Beans",
-      "qty": 400,
-      "unit": "grams"
-    },
-    {
-      "recipe": "Swiss Mushroom Burger",
-      "aisle": "Produce",
-      "ingredient": "Eggs",
-      "qty": 3,
-      "unit": "whole"
-    },
-    {
-      "recipe": "Swiss Mushroom Burger",
-      "aisle": "Produce",
-      "ingredient": "Onion",
-      "qty": 3,
-      "unit": "whole"
-    },
-    {
-      "recipe": "Swiss Mushroom Burger",
-      "aisle": "Dairy, Eggs & Fridge",
-      "ingredient": "Sweet Potato Fries",
-      "qty": 1,
-      "unit": "Packet"
-    },
-    {
-      "recipe": "Grilled Eggplant Tahini Satay Kebabs",
-      "aisle": "Produce",
-      "qty": 60,
-      "unit": "g",
-      "ingredient": "tahini"
-    },
-    {
-      "recipe": "Grilled Eggplant Tahini Satay Kebabs",
-      "aisle": "Produce",
-      "qty": 75.33,
-      "unit": "ml",
-      "ingredient": "coconut milk"
-    },
-    {
       "recipe": "Grilled Eggplant Tahini Satay Kebabs",
       "aisle": "Produce",
       "qty": 1,
-      "unit": "tbs",
-      "ingredient": "kecap manis"
+      "unit": "large",
+      "ingredient": "eggplant"
     },
     {
       "recipe": "Grilled Eggplant Tahini Satay Kebabs",
       "aisle": "Produce",
       "qty": 2,
       "unit": "tsp",
-      "ingredient": "soy sauce, gluten-free variety if needed"
-    },
-    {
-      "recipe": "Grilled Eggplant Tahini Satay Kebabs",
-      "aisle": "Produce",
-      "qty": 1,
-      "unit": "whole",
-      "ingredient": "juice of ½ a lime"
-    },
-    {
-      "recipe": "Grilled Eggplant Tahini Satay Kebabs",
-      "aisle": "Produce",
-      "qty": 2,
-      "unit": "tsp",
-      "ingredient": "grated ginger"
-    },
-    {
-      "recipe": "Grilled Eggplant Tahini Satay Kebabs",
-      "aisle": "Produce",
-      "qty": 2,
-      "unit": "tsp",
-      "ingredient": "sesame oil"
+      "ingredient": "finely chopped shallot"
     },
     {
       "recipe": "Grilled Eggplant Tahini Satay Kebabs",
@@ -137,14 +67,420 @@
       "aisle": "Produce",
       "qty": 2,
       "unit": "tsp",
-      "ingredient": "finely chopped shallot"
+      "ingredient": "sesame oil"
+    },
+    {
+      "recipe": "Grilled Eggplant Tahini Satay Kebabs",
+      "aisle": "Produce",
+      "qty": 2,
+      "unit": "tsp",
+      "ingredient": "grated ginger"
     },
     {
       "recipe": "Grilled Eggplant Tahini Satay Kebabs",
       "aisle": "Produce",
       "qty": 1,
-      "unit": "large",
-      "ingredient": "eggplant"
+      "unit": "whole",
+      "ingredient": "juice of ½ a lime"
+    },
+    {
+      "recipe": "Grilled Eggplant Tahini Satay Kebabs",
+      "aisle": "Produce",
+      "qty": 2,
+      "unit": "tsp",
+      "ingredient": "soy sauce, gluten-free variety if needed"
+    },
+    {
+      "recipe": "Grilled Eggplant Tahini Satay Kebabs",
+      "aisle": "Produce",
+      "qty": 1,
+      "unit": "tbs",
+      "ingredient": "kecap manis"
+    },
+    {
+      "recipe": "Grilled Eggplant Tahini Satay Kebabs",
+      "aisle": "Produce",
+      "qty": 75.33,
+      "unit": "ml",
+      "ingredient": "coconut milk"
+    },
+    {
+      "recipe": "Grilled Eggplant Tahini Satay Kebabs",
+      "aisle": "Produce",
+      "qty": 60,
+      "unit": "g",
+      "ingredient": "tahini"
+    },
+    {
+      "recipe": "Swiss Mushroom Burger",
+      "aisle": "Dairy, Eggs & Fridge",
+      "ingredient": "Sweet Potato Chips",
+      "qty": 1,
+      "unit": "Packet"
+    },
+    {
+      "recipe": "Swiss Mushroom Burger",
+      "aisle": "Dairy, Eggs & Fridge",
+      "ingredient": "Sweet Potato Fries",
+      "qty": 1,
+      "unit": "Packet"
+    },
+    {
+      "recipe": "Pasta Alla Norma Eggplant Pasta",
+      "aisle": "Produce",
+      "ingredient": "Cannellini Beans",
+      "qty": 400,
+      "unit": "grams"
+    },
+    {
+      "recipe": "Swiss Mushroom Burger",
+      "aisle": "Produce",
+      "ingredient": "Onion",
+      "qty": 3,
+      "unit": "whole"
+    },
+    {
+      "recipe": "Swiss Mushroom Burger",
+      "aisle": "Produce",
+      "ingredient": "Eggs",
+      "qty": 3,
+      "unit": "whole"
+    },
+    {
+      "recipe": "Vegetarian Bean And Rice Burrito Recipe",
+      "aisle": "Pantry & Tins",
+      "ingredient": "Black beans (400g tin)",
+      "qty": 2,
+      "unit": "tin"
+    },
+    {
+      "recipe": "Vegetarian Bean And Rice Burrito Recipe",
+      "aisle": "Pantry & Tins",
+      "ingredient": "Brown or white rice",
+      "qty": 300,
+      "unit": "g"
+    },
+    {
+      "recipe": "Vegetarian Bean And Rice Burrito Recipe",
+      "aisle": "Pantry & Tins",
+      "ingredient": "Salsa / crushed tomatoes",
+      "qty": 1,
+      "unit": "jar"
+    },
+    {
+      "recipe": "Vegetarian Bean And Rice Burrito Recipe",
+      "aisle": "Bakery",
+      "ingredient": "Large flour tortillas",
+      "qty": 8,
+      "unit": "whole"
+    },
+    {
+      "recipe": "Vegetarian Bean And Rice Burrito Recipe",
+      "aisle": "Produce",
+      "ingredient": "Avocado",
+      "qty": 2,
+      "unit": "whole"
+    },
+    {
+      "recipe": "Vegetarian Bean And Rice Burrito Recipe",
+      "aisle": "Produce",
+      "ingredient": "Brown onions",
+      "qty": 1,
+      "unit": "whole"
+    },
+    {
+      "recipe": "Vegetarian Bean And Rice Burrito Recipe",
+      "aisle": "Produce",
+      "ingredient": "Capsicum",
+      "qty": 1,
+      "unit": "whole"
+    },
+    {
+      "recipe": "Vegetarian Bean And Rice Burrito Recipe",
+      "aisle": "Produce",
+      "ingredient": "Coriander",
+      "qty": 1,
+      "unit": "bunch"
+    },
+    {
+      "recipe": "Vegetarian Bean And Rice Burrito Recipe",
+      "aisle": "Dairy, Eggs & Fridge",
+      "ingredient": "Grated cheddar / sour cream (side)",
+      "qty": 150,
+      "unit": "g"
+    },
+    {
+      "recipe": "Vegetarian Bean And Rice Burrito Recipe",
+      "aisle": "Condiments, Oils & Spices",
+      "ingredient": "Ground cumin & smoked paprika",
+      "qty": 2,
+      "unit": "tsp"
+    },
+    {
+      "recipe": "Swiss Mushroom Burger",
+      "aisle": "Produce",
+      "ingredient": "Portobello / flat mushrooms",
+      "qty": 4,
+      "unit": "whole"
+    },
+    {
+      "recipe": "Swiss Mushroom Burger",
+      "aisle": "Produce",
+      "ingredient": "Salad leaves",
+      "qty": 1,
+      "unit": "bag"
+    },
+    {
+      "recipe": "Swiss Mushroom Burger",
+      "aisle": "Bakery",
+      "ingredient": "Burger buns",
+      "qty": 4,
+      "unit": "whole"
+    },
+    {
+      "recipe": "Swiss Mushroom Burger",
+      "aisle": "Dairy, Eggs & Fridge",
+      "ingredient": "Swiss cheese slices (side)",
+      "qty": 4,
+      "unit": "slice"
+    },
+    {
+      "recipe": "Swiss Mushroom Burger",
+      "aisle": "Condiments, Oils & Spices",
+      "ingredient": "Balsamic vinegar",
+      "qty": 2,
+      "unit": "tbsp"
+    },
+    {
+      "recipe": "Swiss Mushroom Burger",
+      "aisle": "Condiments, Oils & Spices",
+      "ingredient": "Japanese soy sauce",
+      "qty": 1,
+      "unit": "tbsp"
+    },
+    {
+      "recipe": "Easy Vegetarian Tacos",
+      "aisle": "Pantry & Tins",
+      "ingredient": "Black beans (400g tin)",
+      "qty": 1,
+      "unit": "tin"
+    },
+    {
+      "recipe": "Easy Vegetarian Tacos",
+      "aisle": "Pantry & Tins",
+      "ingredient": "Corn kernels (400g tin)",
+      "qty": 1,
+      "unit": "tin"
+    },
+    {
+      "recipe": "Easy Vegetarian Tacos",
+      "aisle": "Bakery",
+      "ingredient": "Small taco tortillas",
+      "qty": 10,
+      "unit": "whole"
+    },
+    {
+      "recipe": "Easy Vegetarian Tacos",
+      "aisle": "Produce",
+      "ingredient": "Avocado",
+      "qty": 2,
+      "unit": "whole"
+    },
+    {
+      "recipe": "Easy Vegetarian Tacos",
+      "aisle": "Produce",
+      "ingredient": "Cherry tomatoes",
+      "qty": 250,
+      "unit": "g"
+    },
+    {
+      "recipe": "Easy Vegetarian Tacos",
+      "aisle": "Produce",
+      "ingredient": "Coriander",
+      "qty": 1,
+      "unit": "bunch"
+    },
+    {
+      "recipe": "Easy Vegetarian Tacos",
+      "aisle": "Produce",
+      "ingredient": "Lime",
+      "qty": 2,
+      "unit": "whole"
+    },
+    {
+      "recipe": "Easy Vegetarian Tacos",
+      "aisle": "Dairy, Eggs & Fridge",
+      "ingredient": "Feta or cheddar (side)",
+      "qty": 100,
+      "unit": "g"
+    },
+    {
+      "recipe": "One Pot Pumpkin Pasta",
+      "aisle": "Produce",
+      "ingredient": "Pumpkin (diced)",
+      "qty": 600,
+      "unit": "g"
+    },
+    {
+      "recipe": "One Pot Pumpkin Pasta",
+      "aisle": "Produce",
+      "ingredient": "Brown onions",
+      "qty": 1,
+      "unit": "whole"
+    },
+    {
+      "recipe": "One Pot Pumpkin Pasta",
+      "aisle": "Produce",
+      "ingredient": "Baby spinach",
+      "qty": 120,
+      "unit": "g"
+    },
+    {
+      "recipe": "One Pot Pumpkin Pasta",
+      "aisle": "Pantry & Tins",
+      "ingredient": "Penne or rigatoni pasta",
+      "qty": 400,
+      "unit": "g"
+    },
+    {
+      "recipe": "One Pot Pumpkin Pasta",
+      "aisle": "Pantry & Tins",
+      "ingredient": "Vegetable or chicken stock",
+      "qty": 1,
+      "unit": "L"
+    },
+    {
+      "recipe": "One Pot Pumpkin Pasta",
+      "aisle": "Pantry & Tins",
+      "ingredient": "Coconut milk (400ml tin)",
+      "qty": 1,
+      "unit": "tin"
+    },
+    {
+      "recipe": "One Pot Pumpkin Pasta",
+      "aisle": "Condiments, Oils & Spices",
+      "ingredient": "Nutritional yeast / parmesan (side)",
+      "qty": 3,
+      "unit": "tbsp"
+    },
+    {
+      "recipe": "Speedy Miso Rice Bowl",
+      "aisle": "Pantry & Tins",
+      "ingredient": "Brown or white rice",
+      "qty": 300,
+      "unit": "g"
+    },
+    {
+      "recipe": "Speedy Miso Rice Bowl",
+      "aisle": "Dairy, Eggs & Fridge",
+      "ingredient": "Firm tofu",
+      "qty": 300,
+      "unit": "g"
+    },
+    {
+      "recipe": "Speedy Miso Rice Bowl",
+      "aisle": "Produce",
+      "ingredient": "Broccoli",
+      "qty": 1,
+      "unit": "head"
+    },
+    {
+      "recipe": "Speedy Miso Rice Bowl",
+      "aisle": "Produce",
+      "ingredient": "Carrots",
+      "qty": 2,
+      "unit": "whole"
+    },
+    {
+      "recipe": "Speedy Miso Rice Bowl",
+      "aisle": "Produce",
+      "ingredient": "Avocado",
+      "qty": 1,
+      "unit": "whole"
+    },
+    {
+      "recipe": "Speedy Miso Rice Bowl",
+      "aisle": "Condiments, Oils & Spices",
+      "ingredient": "Japanese soy sauce",
+      "qty": 2,
+      "unit": "tbsp"
+    },
+    {
+      "recipe": "Pasta Alla Norma Eggplant Pasta",
+      "aisle": "Produce",
+      "ingredient": "Basil leaves (fresh)",
+      "qty": 20,
+      "unit": "g"
+    },
+    {
+      "recipe": "Pasta Alla Norma Eggplant Pasta",
+      "aisle": "Pantry & Tins",
+      "ingredient": "Crushed tomatoes (400g tin)",
+      "qty": 2,
+      "unit": "tin"
+    },
+    {
+      "recipe": "Pasta Alla Norma Eggplant Pasta",
+      "aisle": "Pantry & Tins",
+      "ingredient": "Rigatoni or penne pasta",
+      "qty": 400,
+      "unit": "g"
+    },
+    {
+      "recipe": "Pasta Alla Norma Eggplant Pasta",
+      "aisle": "Pantry & Tins",
+      "ingredient": "Olive oil",
+      "qty": 60,
+      "unit": "ml"
+    },
+    {
+      "recipe": "Pasta Alla Norma Eggplant Pasta",
+      "aisle": "Dairy, Eggs & Fridge",
+      "ingredient": "Ricotta salata or feta (side)",
+      "qty": 100,
+      "unit": "g"
+    },
+    {
+      "recipe": "Hoisin Glazed Salmon With Broccoli And Sesame Rice Recipe",
+      "aisle": "Meat & Seafood",
+      "ingredient": "Salmon fillets",
+      "qty": 4,
+      "unit": "fillet"
+    },
+    {
+      "recipe": "Hoisin Glazed Salmon With Broccoli And Sesame Rice Recipe",
+      "aisle": "Produce",
+      "ingredient": "Broccoli",
+      "qty": 2,
+      "unit": "head"
+    },
+    {
+      "recipe": "Hoisin Glazed Salmon With Broccoli And Sesame Rice Recipe",
+      "aisle": "Produce",
+      "ingredient": "Leeks or spring onions",
+      "qty": 100,
+      "unit": "g"
+    },
+    {
+      "recipe": "Hoisin Glazed Salmon With Broccoli And Sesame Rice Recipe",
+      "aisle": "Pantry & Tins",
+      "ingredient": "Brown or white rice",
+      "qty": 300,
+      "unit": "g"
+    },
+    {
+      "recipe": "Hoisin Glazed Salmon With Broccoli And Sesame Rice Recipe",
+      "aisle": "Condiments, Oils & Spices",
+      "ingredient": "Japanese soy sauce",
+      "qty": 2,
+      "unit": "tbsp"
+    },
+    {
+      "recipe": "Hoisin Glazed Salmon With Broccoli And Sesame Rice Recipe",
+      "aisle": "Condiments, Oils & Spices",
+      "ingredient": "Sesame oil",
+      "qty": 2,
+      "unit": "tsp"
     }
   ],
   "deletedBomKeys": []
