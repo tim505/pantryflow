@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T09:33:42.602Z",
+  "updatedAt": "2026-12-28T23:08:37.564Z",
   "slots": [
     {
       "id": "slot-4",
@@ -12,16 +12,8 @@
     {
       "id": "slot-1797283985889",
       "label": "Cook 3",
-      "recipeName": "Middle Eastern Roasted Eggplant Couscous",
+      "recipeName": "Grilled Eggplant Tahini Satay Kebabs",
       "batchMult": 2.5,
-      "nights": 2,
-      "locked": false
-    },
-    {
-      "id": "slot-1798364005036",
-      "label": "Cook 3",
-      "recipeName": "Salmon Patties",
-      "batchMult": 1,
       "nights": 2,
       "locked": false
     }
@@ -41,35 +33,28 @@
     "Produce|||fresh dill)|||cup": true,
     "Produce|||onion|||whole": true
   },
-  "customRecipes": [],
+  "customRecipes": [
+    {
+      "id": 151,
+      "name": "Grilled Eggplant Tahini Satay Kebabs",
+      "category": "Traybakes, Rice & Mains",
+      "protein": "Veggie / Grain / Pasta",
+      "dairyFree": "Naturally Dairy-Free",
+      "shares": 1,
+      "lastShared": "2026-12-28",
+      "source": "ohmyveggies.com",
+      "url": "https://ohmyveggies.com/grilled-eggplant-tahini-satay-kebabs/?hl=en-AU",
+      "dinnerEligible": true,
+      "baseServings": 4
+    }
+  ],
   "customBom": [
     {
       "recipe": "Swiss Mushroom Burger",
       "aisle": "Dairy, Eggs & Fridge",
-      "ingredient": "Sweet Potato Fries",
+      "ingredient": "Sweet Potato Chips",
       "qty": 1,
       "unit": "Packet"
-    },
-    {
-      "recipe": "Swiss Mushroom Burger",
-      "aisle": "Produce",
-      "ingredient": "Onion",
-      "qty": 3,
-      "unit": "whole"
-    },
-    {
-      "recipe": "Swiss Mushroom Burger",
-      "aisle": "Produce",
-      "ingredient": "Eggs",
-      "qty": 3,
-      "unit": "whole"
-    },
-    {
-      "recipe": "Swiss Mushroom Burger",
-      "aisle": "Dairy, Eggs & Fridge",
-      "ingredient": "Unsalted Butter",
-      "qty": 30,
-      "unit": "Grams"
     },
     {
       "recipe": "Pasta Alla Norma Eggplant Pasta",
@@ -80,10 +65,95 @@
     },
     {
       "recipe": "Swiss Mushroom Burger",
+      "aisle": "Produce",
+      "ingredient": "Eggs",
+      "qty": 3,
+      "unit": "whole"
+    },
+    {
+      "recipe": "Swiss Mushroom Burger",
+      "aisle": "Produce",
+      "ingredient": "Onion",
+      "qty": 3,
+      "unit": "whole"
+    },
+    {
+      "recipe": "Swiss Mushroom Burger",
       "aisle": "Dairy, Eggs & Fridge",
-      "ingredient": "Sweet Potato Chips",
+      "ingredient": "Sweet Potato Fries",
       "qty": 1,
       "unit": "Packet"
+    },
+    {
+      "recipe": "Grilled Eggplant Tahini Satay Kebabs",
+      "aisle": "Produce",
+      "qty": 60,
+      "unit": "g",
+      "ingredient": "tahini"
+    },
+    {
+      "recipe": "Grilled Eggplant Tahini Satay Kebabs",
+      "aisle": "Produce",
+      "qty": 75.33,
+      "unit": "ml",
+      "ingredient": "coconut milk"
+    },
+    {
+      "recipe": "Grilled Eggplant Tahini Satay Kebabs",
+      "aisle": "Produce",
+      "qty": 1,
+      "unit": "tbs",
+      "ingredient": "kecap manis"
+    },
+    {
+      "recipe": "Grilled Eggplant Tahini Satay Kebabs",
+      "aisle": "Produce",
+      "qty": 2,
+      "unit": "tsp",
+      "ingredient": "soy sauce, gluten-free variety if needed"
+    },
+    {
+      "recipe": "Grilled Eggplant Tahini Satay Kebabs",
+      "aisle": "Produce",
+      "qty": 1,
+      "unit": "whole",
+      "ingredient": "juice of ½ a lime"
+    },
+    {
+      "recipe": "Grilled Eggplant Tahini Satay Kebabs",
+      "aisle": "Produce",
+      "qty": 2,
+      "unit": "tsp",
+      "ingredient": "grated ginger"
+    },
+    {
+      "recipe": "Grilled Eggplant Tahini Satay Kebabs",
+      "aisle": "Produce",
+      "qty": 2,
+      "unit": "tsp",
+      "ingredient": "sesame oil"
+    },
+    {
+      "recipe": "Grilled Eggplant Tahini Satay Kebabs",
+      "aisle": "Produce",
+      "qty": 4,
+      "unit": "g",
+      "ingredient": "coriander (cilantro), finely chopped"
+    },
+    {
+      "recipe": "Grilled Eggplant Tahini Satay Kebabs",
+      "aisle": "Produce",
+      "qty": 2,
+      "unit": "tsp",
+      "ingredient": "finely chopped shallot"
+    },
+    {
+      "recipe": "Grilled Eggplant Tahini Satay Kebabs",
+      "aisle": "Produce",
+      "qty": 1,
+      "unit": "large",
+      "ingredient": "eggplant"
     }
-  ]
+  ],
+  "deletedBomKeys": []
 }
