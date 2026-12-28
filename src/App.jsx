@@ -28,6 +28,7 @@ import {
 } from 'lucide-react';
 import { INITIAL_RECIPES, INITIAL_BOM } from './seedData';
 import cutMeta from './cutMeta.json';
+
 const AISLE_ORDER = [
   'Produce',
   'Bakery',
@@ -154,19 +155,71 @@ function decodeUtf8Base64(b64) {
   return new TextDecoder().decode(bytes);
 }
 
+// Compute a deterministic key for BOM items (case-insensitive ingredient match)
+const bomKey = (recipe, ingredient) => `${recipe}|||${String(ingredient || '').trim().toLowerCase()}`;
+
+// Lightweight signature of seedData.js so browsers auto-refresh stale localStorage caches
+function getSeedSignature() {
+  const raw = JSON.stringify({ INITIAL_RECIPES, INITIAL_BOM });
+  let hash = 5381;
+  for (let i = 0; i < raw.length; i++) {
+    hash = ((hash << 5) + hash) ^ raw.charCodeAt(i);
+  }
+  return `v2_${INITIAL_RECIPES.length}_${INITIAL_BOM.length}_${(hash >>> 0).toString(36)}`;
+}
+
+const SEED_SIGNATURE = getSeedSignature();
 const SYNC_BRANCH = 'sync-data';
 const SYNC_PATH = 'household-state.json';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('plan');
+
+  // Auto-detect updated seedData.js and merge cleanly without losing custom entries
+  const [deletedBomKeys, setDeletedBomKeys] = useState(() => {
+    const saved = localStorage.getItem('pf_deleted_bom_v2');
+    return saved ? JSON.parse(saved) : [];
+  });
+
   const [recipes, setRecipes] = useState(() => {
+    const savedSig = localStorage.getItem('pf_seed_sig');
     const saved = localStorage.getItem('pf_recipes_v2');
-    return saved ? JSON.parse(saved) : INITIAL_RECIPES;
+    if (!saved) return INITIAL_RECIPES;
+    const parsed = JSON.parse(saved);
+    if (savedSig === SEED_SIGNATURE) return parsed;
+
+    // Seed updated: start from fresh INITIAL_RECIPES and keep user-added custom recipes
+    const initialNames = new Set(INITIAL_RECIPES.map((r) => r.name));
+    const customRecipes = parsed.filter((r) => !initialNames.has(r.name));
+    return [...customRecipes, ...INITIAL_RECIPES];
   });
+
   const [bom, setBom] = useState(() => {
+    const savedSig = localStorage.getItem('pf_seed_sig');
     const saved = localStorage.getItem('pf_bom_v2');
-    return saved ? JSON.parse(saved) : INITIAL_BOM;
+    if (!saved) return INITIAL_BOM;
+    const parsed = JSON.parse(saved);
+    if (savedSig === SEED_SIGNATURE) return parsed;
+
+    // Seed updated: refresh base BOM from INITIAL_BOM while keeping custom additions & respecting deletions
+    const deletedSet = new Set(JSON.parse(localStorage.getItem('pf_deleted_bom_v2') || '[]'));
+    const savedRecipes = JSON.parse(localStorage.getItem('pf_recipes_v2') || '[]');
+    const initialRecipeNames = new Set(INITIAL_RECIPES.map((r) => r.name));
+    const customRecipeNames = new Set(
+      savedRecipes.filter((r) => !initialRecipeNames.has(r.name)).map((r) => r.name)
+    );
+    const initialBomKeys = new Set(INITIAL_BOM.map((b) => bomKey(b.recipe, b.ingredient)));
+    const customBom = parsed.filter(
+      (b) =>
+        customRecipeNames.has(b.recipe) ||
+        !initialBomKeys.has(bomKey(b.recipe, b.ingredient))
+    );
+    const baseFiltered = INITIAL_BOM.filter(
+      (b) => !deletedSet.has(bomKey(b.recipe, b.ingredient))
+    );
+    return [...customBom, ...baseFiltered];
   });
+
   const [slots, setSlots] = useState(() => {
     const saved = localStorage.getItem('pf_slots_v2');
     return saved ? JSON.parse(saved) : DEFAULT_SLOTS;
@@ -270,7 +323,6 @@ export default function App() {
     );
     if (refResp.ok) return true;
 
-    // Get main branch SHA
     const mainResp = await fetch(
       `https://api.github.com/repos/${owner}/${repo}/git/ref/heads/main`,
       { headers }
@@ -315,7 +367,6 @@ export default function App() {
         );
 
         if (resp.status === 404) {
-          // Branch or file doesn't exist yet; mark initial pull done so first save initializes it
           initialPullDoneRef.current = true;
           setSyncState('synced');
           return;
@@ -337,6 +388,15 @@ export default function App() {
             if (parsed.inPantryMap && typeof parsed.inPantryMap === 'object') {
               setInPantryMap(parsed.inPantryMap);
             }
+
+            const incomingDeleted = Array.isArray(parsed.deletedBomKeys)
+              ? parsed.deletedBomKeys
+              : [];
+            const incomingDeletedSet = new Set(incomingDeleted);
+            if (incomingDeleted.length > 0) {
+              setDeletedBomKeys((prev) => Array.from(new Set([...prev, ...incomingDeleted])));
+            }
+
             if (Array.isArray(parsed.customRecipes) && parsed.customRecipes.length > 0) {
               setRecipes((prev) => {
                 const existingNames = new Set(prev.map((r) => r.name));
@@ -347,17 +407,29 @@ export default function App() {
                 return merged;
               });
             }
-            if (Array.isArray(parsed.customBom) && parsed.customBom.length > 0) {
-              setBom((prev) => {
-                const existingKeys = new Set(prev.map((b) => `${b.recipe}|||${b.ingredient}`));
-                const merged = [...prev];
+
+            setBom((prev) => {
+              // Remove any items marked deleted on either phone
+              const filtered = prev.filter(
+                (b) => !incomingDeletedSet.has(bomKey(b.recipe, b.ingredient))
+              );
+              const existingKeys = new Set(
+                filtered.map((b) => bomKey(b.recipe, b.ingredient))
+              );
+              const merged = [...filtered];
+
+              if (Array.isArray(parsed.customBom) && parsed.customBom.length > 0) {
                 parsed.customBom.forEach((cb) => {
-                  if (!existingKeys.has(`${cb.recipe}|||${cb.ingredient}`)) merged.unshift(cb);
+                  const key = bomKey(cb.recipe, cb.ingredient);
+                  if (!incomingDeletedSet.has(key) && !existingKeys.has(key)) {
+                    existingKeys.add(key);
+                    merged.unshift(cb);
+                  }
                 });
-                return merged;
-              });
-            }
-            // Allow state setters to flush before re-enabling auto-push
+              }
+              return merged;
+            });
+
             setTimeout(() => {
               isApplyingRemoteRef.current = false;
             }, 300);
@@ -388,7 +460,6 @@ export default function App() {
       try {
         await ensureSyncBranch(owner, repo, token);
 
-        // If we don't know the remote SHA yet, fetch it first so we don't hit 422/409
         if (!remoteShaRef.current) {
           const checkResp = await fetch(
             `https://api.github.com/repos/${owner}/${repo}/contents/${SYNC_PATH}?ref=${SYNC_BRANCH}&t=${Date.now()}`,
@@ -428,7 +499,6 @@ export default function App() {
         );
 
         if (putResp.status === 409 && retryCount < 2) {
-          // Concurrent edit happened on the other phone; grab latest SHA and retry
           remoteShaRef.current = null;
           return pushHouseholdState(snapshot, retryCount + 1);
         }
@@ -463,14 +533,20 @@ export default function App() {
     return () => document.removeEventListener('visibilitychange', handleVisibility);
   }, [ghConfig.token, pullHouseholdState]);
 
-  // Persist to localStorage + debounced push to shared GitHub file
+  // Persist to localStorage (including current seedData signature)
   useEffect(() => {
+    localStorage.setItem('pf_seed_sig', SEED_SIGNATURE);
     localStorage.setItem('pf_recipes_v2', JSON.stringify(recipes));
   }, [recipes]);
 
   useEffect(() => {
+    localStorage.setItem('pf_seed_sig', SEED_SIGNATURE);
     localStorage.setItem('pf_bom_v2', JSON.stringify(bom));
   }, [bom]);
+
+  useEffect(() => {
+    localStorage.setItem('pf_deleted_bom_v2', JSON.stringify(deletedBomKeys));
+  }, [deletedBomKeys]);
 
   useEffect(() => {
     localStorage.setItem('pf_slots_v2', JSON.stringify(slots));
@@ -494,12 +570,12 @@ export default function App() {
       const customRecipes = recipes.filter((r) => !initialNames.has(r.name));
       const customRecipeNames = new Set(customRecipes.map((r) => r.name));
       const initialBomKeys = new Set(
-        INITIAL_BOM.map((b) => `${b.recipe}|||${b.ingredient.toLowerCase()}`)
+        INITIAL_BOM.map((b) => bomKey(b.recipe, b.ingredient))
       );
       const customBom = bom.filter(
         (b) =>
           customRecipeNames.has(b.recipe) ||
-          !initialBomKeys.has(`${b.recipe}|||${b.ingredient.toLowerCase()}`)
+          !initialBomKeys.has(bomKey(b.recipe, b.ingredient))
       );
 
       pushHouseholdState({
@@ -508,13 +584,14 @@ export default function App() {
         inPantryMap,
         customRecipes,
         customBom,
+        deletedBomKeys,
       });
     }, 1500);
 
     return () => {
       if (saveTimerRef.current) clearTimeout(saveTimerRef.current);
     };
-  }, [slots, inPantryMap, recipes, bom, ghConfig.token, pushHouseholdState]);
+  }, [slots, inPantryMap, recipes, bom, deletedBomKeys, ghConfig.token, pushHouseholdState]);
 
   const recipeMap = useMemo(() => {
     const map = {};
@@ -733,6 +810,7 @@ export default function App() {
       )
     );
   };
+
   const handleAddBomItem = (e) => {
     e.preventDefault();
     if (!editBomRecipeName || !newIngForm.ingredient.trim()) return;
@@ -743,11 +821,15 @@ export default function App() {
       qty: parseFloat(newIngForm.qty) || 1,
       unit: newIngForm.unit.trim() || 'whole',
     };
+    const key = bomKey(entry.recipe, entry.ingredient);
+    setDeletedBomKeys((prev) => prev.filter((k) => k !== key));
     setBom((prev) => [entry, ...prev]);
     setNewIngForm((prev) => ({ ...prev, ingredient: '', qty: '1', unit: 'whole' }));
   };
 
   const handleRemoveBomItem = (recipeName, ingredientName) => {
+    const key = bomKey(recipeName, ingredientName);
+    setDeletedBomKeys((prev) => (prev.includes(key) ? prev : [...prev, key]));
     setBom((prev) =>
       prev.filter(
         (b) =>
@@ -939,7 +1021,6 @@ export default function App() {
           </div>
 
           <div className="flex items-center gap-1.5">
-            {/* Household Sync Status / Manual Refresh Button */}
             {ghConfig.token && (
               <button
                 onClick={() => pullHouseholdState(false)}
@@ -989,12 +1070,9 @@ export default function App() {
 
       {/* Main Content */}
       <main className="max-w-xl mx-auto px-3.5 pt-3">
-        {/* ================================================================= */}
-        {/* TAB 1: PLAN (STICKY COVERAGE BAR + INDEPENDENT STEPPER CARDS)     */}
-        {/* ================================================================= */}
+        {/* TAB 1: PLAN */}
         {activeTab === 'plan' && (
           <div className="space-y-3">
-            {/* Slim Sticky Weekly Coverage & Shuffle Bar */}
             <div className="sticky top-[53px] z-20 bg-white/95 backdrop-blur rounded-2xl border border-stone-200 p-3 shadow-xs">
               <div className="flex items-center justify-between gap-2 mb-2">
                 <div className="flex items-baseline gap-2">
@@ -1035,7 +1113,6 @@ export default function App() {
               </div>
             </div>
 
-            {/* Compact Cook Slot Cards */}
             <div className="space-y-2.5">
               {slots.map((slot, idx) => {
                 const rec = recipeMap[slot.recipeName];
@@ -1055,7 +1132,6 @@ export default function App() {
                     }`}
                   >
                     <div className="p-3.5">
-                      {/* Top Row: Tap-to-Swap Title + Big Pin/Lock Button */}
                       <div className="flex items-start justify-between gap-2.5">
                         <button
                           onClick={() => {
@@ -1076,7 +1152,7 @@ export default function App() {
                           </h3>
                         </button>
 
-<div className="flex items-center gap-1.5 shrink-0">
+                        <div className="flex items-center gap-1.5 shrink-0">
                           <button
                             onClick={() => updateSlot(slot.id, { locked: !slot.locked })}
                             className={`w-9 h-9 rounded-xl flex items-center justify-center transition active:scale-90 ${
@@ -1105,7 +1181,6 @@ export default function App() {
                         </div>
                       </div>
 
-                      {/* Subtle Metadata + Per-Night Portion Yield */}
                       <div className="flex flex-wrap items-center gap-1.5 mt-2 text-[11px]">
                         <span
                           className={`px-2 py-0.5 rounded-md font-semibold ${
@@ -1125,16 +1200,16 @@ export default function App() {
                               : 'Dairy'}
                           </span>
                         )}
-<button
-                       onClick={() => setEditBomRecipeName(slot.recipeName)}
-                       className={`px-2 py-0.5 rounded-md font-semibold underline decoration-dotted underline-offset-2 active:scale-95 transition ${
-                         bomCount > 0
-                           ? 'bg-stone-100 text-stone-700 hover:bg-emerald-50 hover:text-emerald-800'
-                           : 'bg-amber-50 text-amber-800 hover:bg-amber-100'
-                       }`}
-                     >
-                       {bomCount > 0 ? `${bomCount} items (+)` : '+ Add items'}
-                     </button>
+                        <button
+                          onClick={() => setEditBomRecipeName(slot.recipeName)}
+                          className={`px-2 py-0.5 rounded-md font-semibold underline decoration-dotted underline-offset-2 active:scale-95 transition ${
+                            bomCount > 0
+                              ? 'bg-stone-100 text-stone-700 hover:bg-emerald-50 hover:text-emerald-800'
+                              : 'bg-amber-50 text-amber-800 hover:bg-amber-100'
+                          }`}
+                        >
+                          {bomCount > 0 ? `${bomCount} items (+)` : '+ Add items'}
+                        </button>
                         {perNight < 2 && (
                           <span className="inline-flex items-center gap-0.5 text-amber-700 font-semibold">
                             <AlertTriangle className="w-3 h-3" />
@@ -1143,9 +1218,7 @@ export default function App() {
                         )}
                       </div>
 
-                      {/* Side-by-Side Thumb Steppers: Dinner Nights vs. Servings to Make */}
                       <div className="grid grid-cols-2 gap-2 mt-3 pt-2.5 border-t border-stone-100">
-                        {/* Left: Dinner Nights */}
                         <div className="bg-stone-50 rounded-xl p-1.5 border border-stone-200/70">
                           <div className="text-[10px] font-bold uppercase tracking-wider text-stone-400 text-center mb-1">
                             Dinner Nights
@@ -1171,7 +1244,6 @@ export default function App() {
                           </div>
                         </div>
 
-                        {/* Right: Servings / Batch Multiplier */}
                         <div className="bg-stone-50 rounded-xl p-1.5 border border-stone-200/70">
                           <div className="text-[10px] font-bold uppercase tracking-wider text-stone-400 text-center mb-1">
                             Servings to Make
@@ -1228,9 +1300,7 @@ export default function App() {
           </div>
         )}
 
-        {/* ================================================================= */}
-        {/* TAB 2: SHOP (UNIFIED PANTRY CHECK + FLOATING BRING! ACTION BAR)   */}
-        {/* ================================================================= */}
+        {/* TAB 2: SHOP */}
         {activeTab === 'shop' && (
           <div className="space-y-3">
             <div className="bg-white rounded-2xl border border-stone-200 px-3.5 py-2.5 flex items-center justify-between">
@@ -1247,7 +1317,6 @@ export default function App() {
               </span>
             </div>
 
-            {/* Items Still Needed (Grouped by Supermarket Aisle) */}
             {AISLE_ORDER.map((aisle) => {
               const itemsInAisle = toBuyItems.filter((i) => i.aisle === aisle);
               if (itemsInAisle.length === 0) return null;
@@ -1297,7 +1366,6 @@ export default function App() {
               );
             })}
 
-            {/* Collapsible "Already in Pantry" Section */}
             {pantryCheckedItems.length > 0 && (
               <div className="bg-white rounded-2xl border border-stone-200 overflow-hidden">
                 <button
@@ -1342,9 +1410,7 @@ export default function App() {
           </div>
         )}
 
-        {/* ================================================================= */}
-        {/* TAB 3: DISCOVER (REAL VERIFIED RECIPE URLS + QUICK-ADD IMPORTER)   */}
-        {/* ================================================================= */}
+        {/* TAB 3: DISCOVER */}
         {activeTab === 'discover' && (
           <div className="space-y-3.5">
             <div className="bg-white rounded-2xl border border-stone-200 p-3.5 shadow-xs">
@@ -1414,7 +1480,6 @@ export default function App() {
               </div>
             </div>
 
-            {/* Quick URL / Recipe Importer */}
             <form
               onSubmit={handleManualImport}
               className="bg-white rounded-2xl border border-stone-200 p-3.5 shadow-xs space-y-2.5"
@@ -1470,9 +1535,7 @@ export default function App() {
           </div>
         )}
 
-        {/* ================================================================= */}
-        {/* TAB 4: VAULT (150 RECIPES WITH CLICKABLE TITLES & SERVING STEPPER) */}
-        {/* ================================================================= */}
+        {/* TAB 4: VAULT */}
         {activeTab === 'vault' && (
           <div className="space-y-3">
             <div className="bg-white rounded-2xl border border-stone-200 p-3 shadow-xs space-y-2">
@@ -1553,7 +1616,6 @@ export default function App() {
                         </div>
                       </div>
 
-                      {/* Base Servings Stepper */}
                       <div className="flex items-center gap-1 bg-stone-100 px-1.5 py-1 rounded-xl shrink-0">
                         <button
                           onClick={() => updateRecipeServings(r.name, -1)}
@@ -1582,9 +1644,7 @@ export default function App() {
         )}
       </main>
 
-      {/* =================================================================== */}
-      {/* FLOATING PUSH TO BRING! BAR (ANCHORED ABOVE NAV ON SHOP TAB)        */}
-      {/* =================================================================== */}
+      {/* FLOATING PUSH TO BRING! BAR */}
       {activeTab === 'shop' && (
         <div className="fixed bottom-[62px] inset-x-0 z-20 px-3.5 pb-2 pointer-events-none">
           <div className="max-w-xl mx-auto bg-emerald-950 text-white rounded-2xl p-3 shadow-xl border border-emerald-800 pointer-events-auto">
@@ -1647,9 +1707,7 @@ export default function App() {
         </div>
       )}
 
-      {/* =================================================================== */}
-      {/* BOTTOM-SHEET SWAP & SLOT ACTIONS DRAWER                             */}
-      {/* =================================================================== */}
+      {/* BOTTOM-SHEET SWAP & SLOT ACTIONS DRAWER */}
       {swapSlotId && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-end sm:items-center justify-center">
           <div className="bg-white w-full max-w-xl rounded-t-3xl sm:rounded-2xl shadow-2xl overflow-hidden max-h-[85vh] flex flex-col">
@@ -1663,7 +1721,6 @@ export default function App() {
               </button>
             </div>
 
-            {/* Quick Slot Actions */}
             <div className="px-3.5 py-2.5 bg-stone-50 border-b border-stone-200/80 flex items-center gap-2">
               <button
                 onClick={() => {
@@ -1742,130 +1799,125 @@ export default function App() {
           </div>
         </div>
       )}
-      {/* =================================================================== */}
-   {/* RECIPE INGREDIENT (BOM) EDITOR DRAWER                               */}
-   {/* =================================================================== */}
-   {editBomRecipeName && (
-     <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-end sm:items-center justify-center">
-       <div className="bg-white w-full max-w-xl rounded-t-3xl sm:rounded-2xl shadow-2xl overflow-hidden max-h-[85vh] flex flex-col">
-         <div className="px-4 py-3 border-b border-stone-200 flex items-center justify-between gap-2">
-           <div className="min-w-0">
-             <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-700">
-               Saved for All Future Plans
-             </div>
-             <h3 className="text-sm font-extrabold text-stone-900 truncate">
-               {editBomRecipeName}
-             </h3>
-           </div>
-           <button
-             onClick={() => setEditBomRecipeName(null)}
-             className="p-1.5 rounded-full bg-stone-100 text-stone-600 shrink-0"
-           >
-             <X className="w-4 h-4" />
-           </button>
-         </div>
 
-         {/* Add New Ingredient Form */}
-         <form
-           onSubmit={handleAddBomItem}
-           className="p-3.5 bg-stone-50 border-b border-stone-200 space-y-2 text-xs"
-         >
-           <div className="grid grid-cols-3 gap-2">
-             <input
-               type="text"
-               placeholder="Item (e.g. Avocado, Parmesan)"
-               value={newIngForm.ingredient}
-               onChange={(e) =>
-                 setNewIngForm({ ...newIngForm, ingredient: e.target.value })
-               }
-               className="col-span-2 px-3 py-2 rounded-xl bg-white border border-stone-300 focus:outline-none focus:border-emerald-700"
-               required
-             />
-             <select
-               value={newIngForm.aisle}
-               onChange={(e) =>
-                 setNewIngForm({ ...newIngForm, aisle: e.target.value })
-               }
-               className="px-2 py-2 rounded-xl bg-white border border-stone-300 text-[11px] focus:outline-none focus:border-emerald-700"
-             >
-               {AISLE_ORDER.map((a) => (
-                 <option key={a} value={a}>
-                   {a}
-                 </option>
-               ))}
-             </select>
-           </div>
-           <div className="flex items-center gap-2">
-             <input
-               type="number"
-               step="0.25"
-               min="0.25"
-               placeholder="Qty"
-               value={newIngForm.qty}
-               onChange={(e) =>
-                 setNewIngForm({ ...newIngForm, qty: e.target.value })
-               }
-               className="w-20 px-3 py-2 rounded-xl bg-white border border-stone-300 text-xs"
-             />
-             <input
-               type="text"
-               placeholder="Unit (g, whole, tbsp)"
-               value={newIngForm.unit}
-               onChange={(e) =>
-                 setNewIngForm({ ...newIngForm, unit: e.target.value })
-               }
-               className="flex-1 px-3 py-2 rounded-xl bg-white border border-stone-300 text-xs"
-             />
-             <button
-               type="submit"
-               className="px-4 py-2 rounded-xl bg-emerald-800 text-white font-bold active:bg-emerald-950 shrink-0"
-             >
-               + Add
-             </button>
-           </div>
-         </form>
+      {/* RECIPE INGREDIENT (BOM) EDITOR DRAWER */}
+      {editBomRecipeName && (
+        <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-end sm:items-center justify-center">
+          <div className="bg-white w-full max-w-xl rounded-t-3xl sm:rounded-2xl shadow-2xl overflow-hidden max-h-[85vh] flex flex-col">
+            <div className="px-4 py-3 border-b border-stone-200 flex items-center justify-between gap-2">
+              <div className="min-w-0">
+                <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-700">
+                  Saved for All Future Plans
+                </div>
+                <h3 className="text-sm font-extrabold text-stone-900 truncate">
+                  {editBomRecipeName}
+                </h3>
+              </div>
+              <button
+                onClick={() => setEditBomRecipeName(null)}
+                className="p-1.5 rounded-full bg-stone-100 text-stone-600 shrink-0"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
 
-         {/* Current Ingredients List */}
-         <div className="overflow-y-auto divide-y divide-stone-100 flex-1">
-           {bom
-             .filter((b) => b.recipe === editBomRecipeName)
-             .map((b, i) => (
-               <div
-                 key={`${b.ingredient}-${i}`}
-                 className="px-4 py-2.5 flex items-center justify-between gap-2 text-xs"
-               >
-                 <div className="min-w-0">
-                   <div className="font-bold text-stone-900 truncate">
-                     {b.ingredient}
-                   </div>
-                   <div className="text-[11px] text-stone-500">
-                     {b.aisle} • {b.qty} {b.unit}
-                   </div>
-                 </div>
-                 <button
-                   onClick={() =>
-                     handleRemoveBomItem(editBomRecipeName, b.ingredient)
-                   }
-                   className="p-1.5 rounded-lg text-stone-400 hover:text-rose-600 hover:bg-rose-50 shrink-0"
-                   aria-label={`Remove ${b.ingredient}`}
-                 >
-                   <Trash2 className="w-3.5 h-3.5" />
-                 </button>
-               </div>
-             ))}
-           {bom.filter((b) => b.recipe === editBomRecipeName).length === 0 && (
-             <div className="p-6 text-center text-xs text-stone-400">
-               No ingredients saved for this recipe yet. Add your first item above.
-             </div>
-           )}
-         </div>
-       </div>
-     </div>
-   )}
+            <form
+              onSubmit={handleAddBomItem}
+              className="p-3.5 bg-stone-50 border-b border-stone-200 space-y-2 text-xs"
+            >
+              <div className="grid grid-cols-3 gap-2">
+                <input
+                  type="text"
+                  placeholder="Item (e.g. Avocado, Parmesan)"
+                  value={newIngForm.ingredient}
+                  onChange={(e) =>
+                    setNewIngForm({ ...newIngForm, ingredient: e.target.value })
+                  }
+                  className="col-span-2 px-3 py-2 rounded-xl bg-white border border-stone-300 focus:outline-none focus:border-emerald-700"
+                  required
+                />
+                <select
+                  value={newIngForm.aisle}
+                  onChange={(e) =>
+                    setNewIngForm({ ...newIngForm, aisle: e.target.value })
+                  }
+                  className="px-2 py-2 rounded-xl bg-white border border-stone-300 text-[11px] focus:outline-none focus:border-emerald-700"
+                >
+                  {AISLE_ORDER.map((a) => (
+                    <option key={a} value={a}>
+                      {a}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div className="flex items-center gap-2">
+                <input
+                  type="number"
+                  step="0.25"
+                  min="0.25"
+                  placeholder="Qty"
+                  value={newIngForm.qty}
+                  onChange={(e) =>
+                    setNewIngForm({ ...newIngForm, qty: e.target.value })
+                  }
+                  className="w-20 px-3 py-2 rounded-xl bg-white border border-stone-300 text-xs"
+                />
+                <input
+                  type="text"
+                  placeholder="Unit (g, whole, tbsp)"
+                  value={newIngForm.unit}
+                  onChange={(e) =>
+                    setNewIngForm({ ...newIngForm, unit: e.target.value })
+                  }
+                  className="flex-1 px-3 py-2 rounded-xl bg-white border border-stone-300 text-xs"
+                />
+                <button
+                  type="submit"
+                  className="px-4 py-2 rounded-xl bg-emerald-800 text-white font-bold active:bg-emerald-950 shrink-0"
+                >
+                  + Add
+                </button>
+              </div>
+            </form>
 
-      {/* =================================================================== */}
-      {/* BRING! SETUP & 1-TAP MAGIC LINK MODAL                               */}
-      {/* =================================================================== */}
+            <div className="overflow-y-auto divide-y divide-stone-100 flex-1">
+              {bom
+                .filter((b) => b.recipe === editBomRecipeName)
+                .map((b, i) => (
+                  <div
+                    key={`${b.ingredient}-${i}`}
+                    className="px-4 py-2.5 flex items-center justify-between gap-2 text-xs"
+                  >
+                    <div className="min-w-0">
+                      <div className="font-bold text-stone-900 truncate">
+                        {b.ingredient}
+                      </div>
+                      <div className="text-[11px] text-stone-500">
+                        {b.aisle} • {b.qty} {b.unit}
+                      </div>
+                    </div>
+                    <button
+                      onClick={() =>
+                        handleRemoveBomItem(editBomRecipeName, b.ingredient)
+                      }
+                      className="p-1.5 rounded-lg text-stone-400 hover:text-rose-600 hover:bg-rose-50 shrink-0"
+                      aria-label={`Remove ${b.ingredient}`}
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                ))}
+              {bom.filter((b) => b.recipe === editBomRecipeName).length === 0 && (
+                <div className="p-6 text-center text-xs text-stone-400">
+                  No ingredients saved for this recipe yet. Add your first item above.
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* BRING! SETUP & 1-TAP MAGIC LINK MODAL */}
       {showSettings && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-end sm:items-center justify-center">
           <div className="bg-white w-full max-w-xl rounded-t-3xl sm:rounded-2xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
@@ -1958,9 +2010,9 @@ export default function App() {
             </div>
           </div>
         </div>
-      )}{/* =================================================================== */}
-      {/* WEEKLY DISCRETIONARY CALORIE BUDGET DRAWER                          */}
-      {/* =================================================================== */}
+      )}
+
+      {/* WEEKLY DISCRETIONARY CALORIE BUDGET DRAWER */}
       {showBudgetModal && (() => {
         const baseKcal = useSimpleBreakfast ? 1060 : 1227;
         const baseProt = useSimpleBreakfast ? 86.7 : 94.6;
@@ -1989,7 +2041,6 @@ export default function App() {
               </div>
 
               <div className="p-4 overflow-y-auto space-y-3 text-xs">
-                {/* Toggles & Targets */}
                 <div className="p-3 rounded-2xl bg-stone-50 border border-stone-200 space-y-2.5">
                   <label className="flex items-center gap-2 font-semibold text-stone-800 cursor-pointer">
                     <input
@@ -2043,7 +2094,6 @@ export default function App() {
                   </span>
                 </div>
 
-                {/* Planned Meal Cards */}
                 <div className="space-y-2">
                   {plannedNames.map((name, idx) => {
                     const meta = cutMeta[name] || {};
@@ -2132,9 +2182,7 @@ export default function App() {
         );
       })()}
 
-      {/* =================================================================== */}
-      {/* 4-TAB MOBILE BOTTOM NAVIGATION BAR                                  */}
-      {/* =================================================================== */}
+      {/* 4-TAB MOBILE BOTTOM NAVIGATION BAR */}
       <nav className="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur border-t border-stone-200 px-2 py-1">
         <div className="max-w-xl mx-auto grid grid-cols-4 gap-1">
           {[
