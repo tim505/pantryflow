@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T03:12:16.905Z",
+  "updatedAt": "2026-12-29T03:12:24.166Z",
   "slots": [
     {
       "id": "slot-1797283985889",
@@ -25,7 +25,8 @@
     "Produce|||fresh dill)|||cup": true,
     "Produce|||onion|||whole": true,
     "Produce|||eggplant|||large": true,
-    "Produce|||grated ginger|||tsp": true
+    "Produce|||grated ginger|||tsp": true,
+    "Produce|||coriander (cilantro), finely chopped|||g": true
   },
   "customRecipes": [
     {
