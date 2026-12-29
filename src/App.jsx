@@ -841,12 +841,32 @@ export default function App() {
     );
   };
 
+    const cleanForBring = (name) => {
+        return String(name || '')
+          // Remove parenthetical notes like "(400g tin)" or "(optional)"
+          .replace(/\(.*?\)/g, '')
+          // Remove leading prep/state descriptors Bring! can't match
+          .replace(
+            /^(finely|roughly|thinly|lightly|freshly)?\s*(chopped|diced|minced|sliced|grated|crushed|peeled|deseeded|halved|quartered|trimmed|washed|drained|rinsed|cooked|uncooked|raw|frozen|fresh|dried|large|medium|small|whole|clove[s]? of)\s+/gi,
+            ''
+          )
+          // Run once more in case two descriptors are stacked (e.g. "fresh finely chopped")
+          .replace(
+            /^(finely|roughly|thinly|lightly|freshly)?\s*(chopped|diced|minced|sliced|grated|crushed|peeled|deseeded|halved|quartered|trimmed|washed|drained|rinsed|cooked|uncooked|raw|frozen|fresh|dried|large|medium|small|whole|clove[s]? of)\s+/gi,
+            ''
+          )
+          .replace(/\s+/g, ' ')
+          .trim()
+          // Capitalize first letter to match Bring! catalog nicely
+          .replace(/^./, (c) => c.toUpperCase());
+      };
+
   // Push to Bring! via GitHub Actions repository_dispatch
   const handlePushToBring = async () => {
     if (toBuyItems.length === 0) return;
 
     const payloadItems = toBuyItems.map((i) => ({
-      ingredient: i.ingredient,
+      ingredient: cleanForBring(i.ingredient),
       qty: Math.round(i.totalQty * 100) / 100,
       unit: i.unit,
       meals: i.meals,
