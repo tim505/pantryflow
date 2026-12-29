@@ -1220,16 +1220,33 @@ export default function App() {
                               : 'Dairy'}
                           </span>
                         )}
-                        <button
-                          onClick={() => setEditBomRecipeName(slot.recipeName)}
-                          className={`px-2 py-0.5 rounded-md font-semibold underline decoration-dotted underline-offset-2 active:scale-95 transition ${
-                            bomCount > 0
-                              ? 'bg-stone-100 text-stone-700 hover:bg-emerald-50 hover:text-emerald-800'
-                              : 'bg-amber-50 text-amber-800 hover:bg-amber-100'
-                          }`}
-                        >
-                          {bomCount > 0 ? `${bomCount} items (+)` : '+ Add items'}
-                        </button>
+<button
+  onClick={() => setEditBomRecipeName(slot.recipeName)}
+  className={`px-2 py-0.5 rounded-md font-semibold underline decoration-dotted underline-offset-2 active:scale-95 transition ${
+    bomCount > 0
+      ? 'bg-stone-100 text-stone-700 hover:bg-emerald-50 hover:text-emerald-800'
+      : 'bg-amber-50 text-amber-800 hover:bg-amber-100'
+  }`}
+>
+  {bomCount > 0 ? `${bomCount} items (+)` : '+ Add items'}
+</button>
+
+{rec?.url?.startsWith('http') ? (
+  <a
+    href={rec.url}
+    target="_blank"
+    rel="noopener noreferrer"
+    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md font-semibold bg-sky-50 text-sky-800 hover:bg-sky-100 active:scale-95 transition"
+  >
+    <ExternalLink className="w-3 h-3" />
+    Recipe
+  </a>
+) : rec?.source ? (
+  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md font-semibold bg-stone-100 text-stone-600">
+    <BookOpen className="w-3 h-3" />
+    {rec.source}
+  </span>
+) : null}
                         {perNight < 2 && (
                           <span className="inline-flex items-center gap-0.5 text-amber-700 font-semibold">
                             <AlertTriangle className="w-3 h-3" />
