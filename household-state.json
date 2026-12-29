@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T03:12:32.069Z",
+  "updatedAt": "2026-12-29T03:12:33.607Z",
   "slots": [
     {
       "id": "slot-1797283985889",
@@ -28,7 +28,8 @@
     "Produce|||grated ginger|||tsp": true,
     "Produce|||coriander (cilantro), finely chopped|||g": true,
     "Produce|||kecap manis|||tbs": true,
-    "Produce|||sesame oil|||tsp": true
+    "Produce|||sesame oil|||tsp": true,
+    "Produce|||soy sauce, gluten-free variety if needed|||tsp": true
   },
   "customRecipes": [
     {
