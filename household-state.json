@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T03:11:13.477Z",
+  "updatedAt": "2026-12-29T03:12:16.905Z",
   "slots": [
     {
       "id": "slot-1797283985889",
@@ -24,7 +24,8 @@
     "Produce|||- 12 lettuce leaves|||whole": true,
     "Produce|||fresh dill)|||cup": true,
     "Produce|||onion|||whole": true,
-    "Produce|||eggplant|||large": true
+    "Produce|||eggplant|||large": true,
+    "Produce|||grated ginger|||tsp": true
   },
   "customRecipes": [
     {
