@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T10:51:21.189Z",
+  "updatedAt": "2027-01-02T10:53:44.341Z",
   "slots": [
     {
       "id": "slot-1797283985889",
@@ -14,7 +14,7 @@
       "label": "Cook 2",
       "recipeName": "Vegetable Stir Fry",
       "batchMult": 1,
-      "nights": 1,
+      "nights": 2,
       "locked": true
     }
   ],
