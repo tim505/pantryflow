@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2027-01-02T10:48:30.515Z",
+  "updatedAt": "2027-01-02T10:48:43.934Z",
   "slots": [
     {
       "id": "slot-1797283985889",
       "label": "Cook 3",
-      "recipeName": "Grilled Eggplant Tahini Satay Kebabs",
+      "recipeName": "Mexican Fried Rice",
       "batchMult": 3,
       "nights": 2,
       "locked": false
