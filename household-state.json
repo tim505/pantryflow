@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T10:49:00.515Z",
+  "updatedAt": "2027-01-02T10:49:11.586Z",
   "slots": [
     {
       "id": "slot-1797283985889",
@@ -12,7 +12,7 @@
     {
       "id": "slot-1798886931236",
       "label": "Cook 2",
-      "recipeName": "Special Pork Fennel Sausage Rolls",
+      "recipeName": "Sichuan Pepper Chinese Vegies Cashews",
       "batchMult": 1,
       "nights": 1,
       "locked": false
