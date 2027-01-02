@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T10:48:43.934Z",
+  "updatedAt": "2027-01-02T10:48:52.745Z",
   "slots": [
     {
       "id": "slot-1797283985889",
@@ -7,6 +7,14 @@
       "recipeName": "Mexican Fried Rice",
       "batchMult": 3,
       "nights": 2,
+      "locked": false
+    },
+    {
+      "id": "slot-1798886931236",
+      "label": "Cook 2",
+      "recipeName": "Crispy Frozen Pea Fritters",
+      "batchMult": 1,
+      "nights": 1,
       "locked": false
     }
   ],
