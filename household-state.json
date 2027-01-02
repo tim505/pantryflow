@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T10:51:07.042Z",
+  "updatedAt": "2027-01-02T10:51:21.189Z",
   "slots": [
     {
       "id": "slot-1797283985889",
@@ -15,7 +15,7 @@
       "recipeName": "Vegetable Stir Fry",
       "batchMult": 1,
       "nights": 1,
-      "locked": false
+      "locked": true
     }
   ],
   "inPantryMap": {
