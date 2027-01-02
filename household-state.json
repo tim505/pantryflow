@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T10:48:54.274Z",
+  "updatedAt": "2027-01-02T10:49:00.515Z",
   "slots": [
     {
       "id": "slot-1797283985889",
@@ -7,7 +7,7 @@
       "recipeName": "Lime And Miso Glazed Salmon",
       "batchMult": 3,
       "nights": 2,
-      "locked": false
+      "locked": true
     },
     {
       "id": "slot-1798886931236",
