@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2027-01-02T10:48:52.745Z",
+  "updatedAt": "2027-01-02T10:48:54.274Z",
   "slots": [
     {
       "id": "slot-1797283985889",
       "label": "Cook 3",
-      "recipeName": "Mexican Fried Rice",
+      "recipeName": "Lime And Miso Glazed Salmon",
       "batchMult": 3,
       "nights": 2,
       "locked": false
@@ -12,7 +12,7 @@
     {
       "id": "slot-1798886931236",
       "label": "Cook 2",
-      "recipeName": "Crispy Frozen Pea Fritters",
+      "recipeName": "Special Pork Fennel Sausage Rolls",
       "batchMult": 1,
       "nights": 1,
       "locked": false
